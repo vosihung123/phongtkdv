@@ -44,6 +44,7 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <style>
         body {
@@ -117,13 +118,32 @@
     <div id="accessGate" class="fixed inset-0 z-[100] bg-[#F8F7F5] overflow-y-auto">
       <div class="min-h-screen flex items-center justify-center px-4 py-8"><div class="w-full max-w-4xl">
         <div class="text-center mb-7"><div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#9E1422] text-[#F5C542] shadow-lg mb-3"><i data-lucide="car-front" class="w-8 h-8"></i></div><div class="font-serifbrand font-black text-2xl text-[#9E1422] tracking-widest">SGC FLEET</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
-        <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Giám sát</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe và theo dõi phiếu của mình.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
-          <button type="button" onclick="showAccessForm('admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin / Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và cấp tài khoản Giám sát.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập quản trị →</span></button>
+          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
+          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
           <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
         </div>
-        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Giám sát</div><p class="text-xs text-slate-500 mt-1 mb-4">Sử dụng tên đăng nhập và mật khẩu do Trưởng phòng cấp.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Tên đăng nhập</label><input id="supervisorUsername" autocomplete="username" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tên đăng nhập"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form></div>
-        <div id="adminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin</div><p class="text-xs text-slate-500 mt-1 mb-4">Dành riêng cho Trưởng phòng TKDV.</p><form id="adminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="adminAccessPassword">Mật khẩu Admin</label><input id="adminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu quản trị"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập quản trị</button></form></div>
+        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Giám sát</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
+        <div class="text-center pt-2">
+          <span class="text-xs text-slate-500">Chưa có tài khoản?</span>
+          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Giám sát</button>
+        </div>
+        <div id="supervisorRegisterPanel" class="hidden border-t border-[#E5E7EB] pt-4 mt-3">
+          <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Giám sát</h3>
+          <p class="text-xs text-slate-500 mb-3">Số điện thoại sẽ được dùng làm tài khoản đăng nhập.</p>
+          <form id="supervisorRegisterForm" class="space-y-3">
+            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorName">Họ và tên *</label><input id="registerSupervisorName" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập họ và tên"></div>
+            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorPhone">Số điện thoại *</label><input id="registerSupervisorPhone" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="09xx xxx xxx"></div>
+            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorProject">Dự án quản lý *</label><input id="registerSupervisorProject" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tên dự án quản lý"></div>
+            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorPassword">Mật khẩu *</label><input id="registerSupervisorPassword" type="password" minlength="6" autocomplete="new-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
+            <button type="submit" class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm">Tạo tài khoản</button>
+          </form>
+          <div class="text-center mt-3"><button type="button" onclick="toggleSupervisorRegistration(false)" class="text-xs text-slate-500 hover:text-[#9E1422]">Quay lại đăng nhập</button></div>
+        </div>
+      </div>
+        <div id="managerAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Trưởng phòng</div><p class="text-xs text-slate-500 mt-1 mb-4">Tài khoản xử lý phê duyệt và điều hành đội xe.</p><form id="managerAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="managerAccessPassword">Mật khẩu Trưởng phòng</label><input id="managerAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Trưởng phòng"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Trưởng phòng</button></form></div>
+        <div id="systemAdminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin hệ thống</div><p class="text-xs text-slate-500 mt-1 mb-4">Quyền quản trị toàn hệ thống.</p><form id="systemAdminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="systemAdminAccessPassword">Mật khẩu Admin</label><input id="systemAdminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Admin"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Admin hệ thống</button></form></div>
         <p class="text-center text-[11px] text-slate-400 mt-6">SGC Fleet • Phòng TKDV SGC</p>
       </div></div>
     </div>
@@ -233,6 +253,14 @@
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings-2" class="w-4 h-4"></i>
                         <span>Quản Lý Đội Xe</span>
+                    </button>
+                    <button type="button" id="navTabHours" onclick="switchMainTab('hours')"
+                        class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>
+                        <span>Giờ Xe Chạy &amp; Thống Kê</span>
+                    </button>
+                    <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="settings" class="w-4 h-4"></i><span>Admin hệ thống</span>
                     </button>
                 </nav>
             </div>
@@ -857,11 +885,11 @@
                 <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
                 <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Giám sát</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Giám sát sử dụng tên đăng nhập và mật khẩu riêng.</p></div>
+                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Giám sát</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Giám sát đăng nhập bằng số điện thoại và mật khẩu riêng.</p></div>
                   <form id="createSupervisorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorUsername">Tên đăng nhập *</label><input id="newSupervisorUsername" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="giam_sat_01"></div>
+                    
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorName">Họ và tên *</label><input id="newSupervisorName" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
-                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorPhone">Số điện thoại *</label><input id="newSupervisorPhone" type="tel" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorPhone">Số điện thoại (dùng để đăng nhập) *</label><input id="newSupervisorPhone" type="tel" inputmode="tel" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorProject">Dự án quản lý *</label><input id="newSupervisorProject" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorPassword">Mật khẩu *</label><input id="newSupervisorPassword" type="password" minlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
                     <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-sm">+ Tạo tài khoản</button></div>
@@ -869,6 +897,44 @@
                   <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Giám sát</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
                 </div>
             </div>
+        </section>
+
+        <section id="tabHours" class="hidden space-y-5 animate-fade-up">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Thống kê giờ xe chạy</h2><p class="text-xs text-slate-500 mt-1">Tính theo các phiếu đã được Trưởng phòng duyệt; mỗi khung giờ đăng ký tương đương 30 phút.</p></div>
+              <div class="flex flex-wrap gap-2">
+                <select id="hoursPeriod" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="week">Tuần này</option><option value="month" selected>Tháng này</option></select>
+                <select id="hoursVehicle" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="all">Tất cả xe</option></select>
+              </div>
+            </div>
+            <div id="hoursRangeLabel" class="text-xs font-bold text-slate-500"></div>
+            <div id="hoursSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-4"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Chi tiết theo từng xe</h3><p class="text-xs text-slate-500 mt-1">Số chuyến, số khung giờ và tổng giờ chạy quy đổi.</p></div><button type="button" onclick="exportVehicleHoursCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/25 text-xs font-bold"><i data-lucide="download" class="w-3.5 h-3.5"></i>Xuất thống kê</button></div>
+            <div id="hoursVehicleTable" class="overflow-x-auto"></div>
+          </div>
+        </section>
+
+        <section id="tabSystem" class="hidden space-y-5 animate-fade-up">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div><span class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Quản trị toàn hệ thống</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Theo dõi tác vụ &amp; tài khoản</h2><p class="text-xs text-slate-500 mt-1">Xem toàn bộ phiếu đăng ký, trạng thái xử lý, lịch sử thao tác và hỗ trợ đặt lại mật khẩu.</p></div>
+              <button type="button" onclick="exportBookingsXLSX()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold"><i data-lucide="file-spreadsheet" class="w-4 h-4 inline mr-1"></i>Xuất Excel (.xlsx)</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+              <div><label class="block text-xs font-bold mb-1">Từ ngày</label><input type="date" id="systemFromDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+              <div><label class="block text-xs font-bold mb-1">Đến ngày</label><input type="date" id="systemToDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+              <div><label class="block text-xs font-bold mb-1">Trạng thái</label><select id="systemStatusFilter" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="approved">Đã duyệt</option><option value="rejected">Từ chối</option></select></div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3"><button type="button" onclick="renderSystemAdminTab()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Lọc dữ liệu</button><button type="button" onclick="resetSystemFilters()" class="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-bold">Bỏ lọc</button></div>
+            <div class="overflow-x-auto mt-4 border border-[#E5E7EB] rounded-xl"><table class="w-full text-left min-w-[1050px]"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Người đăng ký</th><th class="p-3">Dự án</th><th class="p-3">Xe / lái xe</th><th class="p-3">Lộ trình / mục đích</th><th class="p-3">Trạng thái</th><th class="p-3">Thao tác</th></tr></thead><tbody id="systemBookingsBody" class="divide-y divide-slate-100 text-xs"></tbody></table></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5"><h3 class="font-display font-extrabold text-base">Đặt lại mật khẩu</h3><p class="text-xs text-slate-500 mt-1">Mật khẩu mặc định sau khi reset là <b>sgc2026</b>.</p><div class="space-y-2 mt-4"><div class="flex items-center justify-between gap-2 p-3 bg-slate-50 rounded-xl"><div><b class="text-sm">Trưởng phòng</b><p class="text-[11px] text-slate-500">Đặt lại mật khẩu đăng nhập Trưởng phòng</p></div><button type="button" onclick="resetManagerPassword()" class="px-3 py-2 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Reset về sgc2026</button></div><div class="p-3 bg-slate-50 rounded-xl"><b class="text-sm">Giám sát</b><div id="systemSupervisorResetList" class="space-y-2 mt-2"></div></div></div></div>
+            <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5"><h3 class="font-display font-extrabold text-base">Nhật ký tác vụ</h3><p class="text-xs text-slate-500 mt-1">Lịch sử thao tác được ghi nhận trên hệ thống.</p><div id="systemAuditLogList" class="space-y-2 mt-3 max-h-[430px] overflow-y-auto"></div></div>
+          </div>
         </section>
     </main>
 
@@ -1158,7 +1224,8 @@
         const LOCAL_STORAGE_KEY = 'sgc_tkdv_spa_fleet_v1';
         const SESSION_ADMIN_KEY = 'sgc_tkdv_admin_unlocked';
         const SESSION_USER_KEY = 'sgc_tkdv_active_user';
-        const DEFAULT_ADMIN_PWD = 'admin';
+        const DEFAULT_ADMIN_PWD = 'sgc2026';
+        const SYSTEM_ADMIN_PWD = 'admin';
 
         // 6 chiếc xe cố định của Phòng TKDV SGC (biển số bổ sung sau tại Tab 4 - ứng với lái xe)
         const DEFAULT_VEHICLES = [
@@ -1199,7 +1266,8 @@
         const state = {
             vehicles: JSON.parse(JSON.stringify(DEFAULT_VEHICLES)),
             bookings: [],
-            adminPassword: DEFAULT_ADMIN_PWD,
+            managerPassword: DEFAULT_ADMIN_PWD,
+            auditLogs: [],
             supervisorUsers: [],
             currentMonth: nowObj.getMonth(),
             currentYear: nowObj.getFullYear(),
@@ -1333,7 +1401,8 @@
                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
                     vehicles: state.vehicles,
                     bookings: state.bookings,
-                    adminPassword: state.adminPassword,
+                    managerPassword: state.managerPassword,
+                    auditLogs: state.auditLogs,
                     supervisorUsers: state.supervisorUsers
                 }));
             } catch (e) { /* Bỏ qua nếu đầy bộ nhớ */ }
@@ -1346,7 +1415,8 @@
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed.vehicles) && parsed.vehicles.length > 0) state.vehicles = parsed.vehicles;
                     if (Array.isArray(parsed.bookings)) state.bookings = parsed.bookings;
-                    if (parsed.adminPassword) state.adminPassword = parsed.adminPassword;
+                    if (parsed.managerPassword) state.managerPassword = parsed.managerPassword; else if (parsed.adminPassword) state.managerPassword = parsed.adminPassword;
+                    if (Array.isArray(parsed.auditLogs)) state.auditLogs = parsed.auditLogs;
                     if (Array.isArray(parsed.supervisorUsers)) state.supervisorUsers = parsed.supervisorUsers;
                     return true;
                 }
@@ -1361,7 +1431,8 @@
                 const payload = {
                     vehicles: state.vehicles,
                     bookings: state.bookings,
-                    adminPassword: state.adminPassword,
+                    managerPassword: state.managerPassword,
+                    auditLogs: state.auditLogs,
                     supervisorUsers: state.supervisorUsers,
                     updatedAt: new Date().toISOString()
                 };
@@ -1410,9 +1481,9 @@
                 }
             }
 
-            if (data.adminPassword && data.adminPassword !== state.adminPassword) state.adminPassword = data.adminPassword;
-            if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
-
+            if (data.managerPassword && data.managerPassword !== state.managerPassword) { state.managerPassword = data.managerPassword; changed = true; }
+            else if (data.adminPassword && data.adminPassword !== state.managerPassword) { state.managerPassword = data.adminPassword; changed = true; }
+            if (Array.isArray(data.auditLogs) && JSON.stringify(state.auditLogs) !== JSON.stringify(data.auditLogs)) { state.auditLogs = data.auditLogs; changed = true; }
             saveToLocalCache();
             return changed;
         }
@@ -1582,13 +1653,16 @@
         function switchMainTab(tab) {
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
-            if (role === 'supervisor' && (tab === 'approve' || tab === 'fleet')) tab = 'calendar';
+            if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
+            if (role === 'supervisor' && ['approve', 'fleet', 'hours', 'system'].includes(tab)) tab = 'calendar';
             if (!role && tab !== 'calendar') tab = 'calendar';
             const map = {
                 calendar: { sec: 'tabCalendar', btn: 'navTabCalendar' },
                 list: { sec: 'tabList', btn: 'navTabList' },
                 approve: { sec: 'tabApprove', btn: 'navTabApprove' },
-                fleet: { sec: 'tabFleet', btn: 'navTabFleet' }
+                fleet: { sec: 'tabFleet', btn: 'navTabFleet' },
+                hours: { sec: 'tabHours', btn: 'navTabHours' },
+                system: { sec: 'tabSystem', btn: 'navTabSystem' }
             };
             Object.keys(map).forEach(k => {
                 const isActive = k === tab;
@@ -1602,6 +1676,8 @@
             if (tab === 'list') renderDriverScheduleTab();
             if (tab === 'approve') renderApproveTab();
             if (tab === 'fleet') renderFleetTab();
+            if (tab === 'hours') renderVehicleHoursTab();
+            if (tab === 'system') renderSystemAdminTab();
             lucide.createIcons();
         }
 
@@ -2356,29 +2432,49 @@
         // ---------------------------------------------------------
         // 9. TAB 3: DUYỆT LỊCH (TRƯỞNG PHÒNG - BẢO VỆ MẬT KHẨU)
         // ---------------------------------------------------------
+        function normalizePhone(value) { return String(value || '').replace(/[^0-9]/g, ''); }
+        function toggleSupervisorRegistration(show) {
+            document.getElementById('supervisorRegisterPanel').classList.toggle('hidden', !show);
+            document.getElementById('supervisorLoginForm').classList.toggle('hidden', show);
+            const row = document.querySelector('#supervisorLoginPanel > .text-center');
+            if (row) row.classList.toggle('hidden', show);
+        }
+
         function getActiveUser() { try { return JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || 'null'); } catch (e) { return null; } }
-        function setActiveUser(user) { sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user)); if (user.role === 'admin') sessionStorage.setItem(SESSION_ADMIN_KEY, 'true'); else sessionStorage.removeItem(SESSION_ADMIN_KEY); }
+        function setActiveUser(user) { sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user)); if (user.role === 'admin' || user.role === 'system_admin' || user.role === 'manager') sessionStorage.setItem(SESSION_ADMIN_KEY, 'true'); else sessionStorage.removeItem(SESSION_ADMIN_KEY); }
         async function hashPassword(password) {
             if (!window.crypto || !crypto.subtle) throw new Error('Trình duyệt cần HTTPS để xác thực mật khẩu.');
             const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
             return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-        function showAccessForm(role) { document.getElementById('accessRolePicker').classList.add('hidden'); document.getElementById('supervisorLoginPanel').classList.toggle('hidden', role !== 'supervisor'); document.getElementById('adminAccessPanel').classList.toggle('hidden', role !== 'admin'); }
-        function backToAccessRoles() { document.getElementById('accessRolePicker').classList.remove('hidden'); document.getElementById('supervisorLoginPanel').classList.add('hidden'); document.getElementById('adminAccessPanel').classList.add('hidden'); }
+        function showAccessForm(role) {
+            document.getElementById('accessRolePicker').classList.add('hidden');
+            document.getElementById('supervisorLoginPanel').classList.toggle('hidden', role !== 'supervisor');
+            document.getElementById('managerAccessPanel').classList.toggle('hidden', role !== 'manager');
+            document.getElementById('systemAdminAccessPanel').classList.toggle('hidden', role !== 'system_admin');
+        }
+        function backToAccessRoles() {
+            document.getElementById('accessRolePicker').classList.remove('hidden');
+            ['supervisorLoginPanel','managerAccessPanel','systemAdminAccessPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        }
         function finishAccess(user) {
             setActiveUser(user); document.getElementById('accessGate').classList.add('hidden');
-            document.getElementById('headerAdminStatusText').textContent = user.role === 'admin' ? 'Admin • Đăng xuất' : user.role === 'supervisor' ? user.name + ' • Đăng xuất' : 'Lái xe • Đăng xuất';
+            document.getElementById('headerAdminStatusText').textContent = user.role === 'system_admin' ? 'Admin hệ thống • Đăng xuất' : user.role === 'manager' ? 'Trưởng phòng • Đăng xuất' : user.role === 'supervisor' ? user.name + ' • Đăng xuất' : 'Lái xe • Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
-            applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : 'calendar'); renderAll();
-            showToast(user.role === 'admin' ? 'Đăng nhập Admin thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
+            applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
+            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
         function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
-            const u = getActiveUser(), role = u?.role, admin = role === 'admin', driver = role === 'driver';
+            const u = getActiveUser(), role = u?.role, admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
+            document.getElementById('navTabHours').classList.toggle('hidden', !admin);
+            document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
+            const listLabel = document.querySelector('#navTabList span');
+            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver);
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
@@ -2388,7 +2484,8 @@
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
         }
-        function isAdminUnlocked() { return getActiveUser()?.role === 'admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
+        function isAdminUnlocked() { return ['manager','system_admin','admin'].includes(getActiveUser()?.role) && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
+        function isSystemAdmin() { return getActiveUser()?.role === 'system_admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
 
         function toggleAdminPwdVisibility() {
             const inp = document.getElementById('adminPwdInput');
@@ -2506,6 +2603,9 @@
             const b = state.bookings.find(item => item.id === id);
             if (!b) return;
             b.status = 'approved';
+            b.approvedAt = new Date().toISOString();
+            b.approvedBy = getActiveUser()?.name || 'Trưởng phòng';
+            addAuditLog('Duyệt phiếu đăng ký', `${b.dispatchCode || b.id} • ${b.requester || ''} • ${b.date || ''}`);
             if (!b.dispatchCode) {
                 b.dispatchCode = 'SGC-' + String(Math.floor(10000 + Math.random() * 90000));
             }
@@ -2528,6 +2628,8 @@
         }
 
         async function deleteBooking(id) {
+            const deletedBooking = state.bookings.find(b => b.id === id);
+            addAuditLog('Xóa phiếu đăng ký', `${deletedBooking?.dispatchCode || id} • ${deletedBooking?.requester || ''}`);
             state.bookings = state.bookings.filter(b => b.id !== id);
             renderAll();
             await pushStateToCloud();
@@ -2691,11 +2793,11 @@
         function renderSupervisorUsers() {
             const box = document.getElementById('supervisorUsersList'); if (!box) return;
             if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Giám sát.</p>'; return; }
-            box.innerHTML = state.supervisorUsers.map(u => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E5E7EB] bg-[#FCFCFB]"><div><div class="font-bold text-sm text-[#111827]">${escapeHtml(u.name)} <span class="text-xs text-slate-400">(@${escapeHtml(u.username)})</span></div><div class="text-xs text-slate-500">${escapeHtml(u.phone)} • ${escapeHtml(u.project)}</div><div class="text-[10px] mt-1 ${u.active === false ? 'text-rose-600' : 'text-emerald-700'}">${u.active === false ? 'Đã khóa' : 'Đang hoạt động'}</div></div><div class="flex gap-2"><button type="button" onclick="toggleSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">${u.active === false ? 'Mở khóa' : 'Khóa'}</button><button type="button" onclick="deleteSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Xóa</button></div></div>`).join('');
+            box.innerHTML = state.supervisorUsers.map(u => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E5E7EB] bg-[#FCFCFB]"><div><div class="font-bold text-sm text-[#111827]">${escapeHtml(u.name)} <span class="text-xs text-slate-400">(${escapeHtml(u.phone || u.username || '')})</span></div><div class="text-xs text-slate-500">${escapeHtml(u.phone)} • ${escapeHtml(u.project)}</div><div class="text-[10px] mt-1 ${u.active === false ? 'text-rose-600' : 'text-emerald-700'}">${u.active === false ? 'Đã khóa' : 'Đang hoạt động'}</div></div><div class="flex gap-2"><button type="button" onclick="toggleSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">${u.active === false ? 'Mở khóa' : 'Khóa'}</button><button type="button" onclick="deleteSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Xóa</button></div></div>`).join('');
         }
 
-        async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; renderSupervisorUsers(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
-        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); renderSupervisorUsers(); await pushStateToCloud(); showToast('Đã xóa tài khoản Giám sát.','success'); }
+        async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; addAuditLog(u.active ? 'Mở khóa tài khoản Giám sát' : 'Khóa tài khoản Giám sát', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
+        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Giám sát', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Giám sát.','success'); }
 
         async function saveFleetVehicle(vehicleId) {
             const v = getVehicleById(vehicleId);
@@ -2795,6 +2897,142 @@
         // ---------------------------------------------------------
         // 12. RENDER TỔNG & KHỞI TẠO SỰ KIỆN
         // ---------------------------------------------------------
+
+        function getHoursDateRange(period) {
+            const now = new Date();
+            let start, end;
+            if (period === 'week') {
+                const day = (now.getDay() + 6) % 7;
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
+                end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+            } else {
+                start = new Date(now.getFullYear(), now.getMonth(), 1);
+                end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            }
+            const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            return {start:fmt(start), end:fmt(end)};
+        }
+
+        function renderVehicleHoursTab() {
+            const sel = document.getElementById('hoursVehicle');
+            if (!sel) return;
+            const prior = sel.value || 'all';
+            sel.innerHTML = '<option value="all">Tất cả xe</option>' + state.vehicles.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}${v.plate ? ' • ' + escapeHtml(v.plate) : ''}</option>`).join('');
+            sel.value = state.vehicles.some(v => v.id === prior) || prior === 'all' ? prior : 'all';
+            const range = getHoursDateRange(document.getElementById('hoursPeriod').value);
+            const selectedVehicle = sel.value;
+            const approved = state.bookings.filter(b => b.status === 'approved' && b.date >= range.start && b.date <= range.end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle));
+            const slots = approved.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
+            const hours = slots * 0.5;
+            const activeVehicles = new Set(approved.map(b => b.vehicleId)).size;
+            document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(range.start)} – ${formatDisplayDate(range.end)} • Chỉ tính phiếu đã duyệt`;
+            document.getElementById('hoursSummaryCards').innerHTML = `
+              <div class="rounded-xl bg-[#FDF2F3] border border-[#9E1422]/15 p-4"><div class="text-xs font-bold text-[#9E1422]">Tổng giờ xe chạy</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${hours.toLocaleString('vi-VN')} <span class="text-base">giờ</span></div></div>
+              <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số chuyến đã duyệt</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${approved.length} <span class="text-base">chuyến</span></div></div>
+              <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số xe có hoạt động</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${activeVehicles} <span class="text-base">xe</span></div></div>`;
+            const rows = state.vehicles.filter(v => selectedVehicle === 'all' || v.id === selectedVehicle).map(v => {
+                const list = approved.filter(b => b.vehicleId === v.id);
+                const slotCount = list.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
+                return `<tr class="border-b border-[#E5E7EB] last:border-0"><td class="py-3 pr-4"><div class="font-bold text-[#111827]">${escapeHtml(v.name)}</div><div class="text-xs text-slate-500">${escapeHtml(v.plate || 'Chưa cập nhật biển số')}</div></td><td class="py-3 px-3 text-right tabular-nums">${list.length}</td><td class="py-3 px-3 text-right tabular-nums">${slotCount}</td><td class="py-3 pl-3 text-right font-extrabold text-[#9E1422] tabular-nums">${(slotCount*0.5).toLocaleString('vi-VN')} giờ</td></tr>`;
+            }).join('');
+            document.getElementById('hoursVehicleTable').innerHTML = `<table class="min-w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#E5E7EB]"><th class="py-3 pr-4">Xe</th><th class="py-3 px-3 text-right">Số chuyến</th><th class="py-3 px-3 text-right">Khung 30 phút</th><th class="py-3 pl-3 text-right">Tổng giờ</th></tr></thead><tbody>${rows}</tbody></table>`;
+            lucide.createIcons();
+        }
+
+        function exportVehicleHoursCSV() {
+            const range = getHoursDateRange(document.getElementById('hoursPeriod').value);
+            const selected = document.getElementById('hoursVehicle').value;
+            const rows = [['Xe','Biển số','Số chuyến đã duyệt','Số khung 30 phút','Tổng giờ','Từ ngày','Đến ngày']];
+            state.vehicles.filter(v => selected === 'all' || v.id === selected).forEach(v => {
+                const list = state.bookings.filter(b => b.status === 'approved' && b.vehicleId === v.id && b.date >= range.start && b.date <= range.end);
+                const slotCount = list.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
+                rows.push([v.name, v.plate || '', list.length, slotCount, slotCount*0.5, range.start, range.end]);
+            });
+            const csv = '\\ufeff' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\\r\\n');
+            const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `SGC_Thong_ke_gio_xe_${range.start}.csv`; a.click(); URL.revokeObjectURL(url);
+        }
+
+
+        function addAuditLog(action, detail) {
+            state.auditLogs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+            const u = getActiveUser();
+            state.auditLogs.unshift({ id: 'log-' + Date.now() + '-' + Math.random().toString(16).slice(2,7), at: new Date().toISOString(), actor: u?.name || 'Hệ thống', role: u?.role || 'system', action, detail: String(detail || '') });
+            state.auditLogs = state.auditLogs.slice(0, 500);
+        }
+        function getSystemFilteredBookings() {
+            const from = document.getElementById('systemFromDate')?.value || '';
+            const to = document.getElementById('systemToDate')?.value || '';
+            const status = document.getElementById('systemStatusFilter')?.value || 'all';
+            return [...state.bookings].filter(b => (!from || b.date >= from) && (!to || b.date <= to) && (status === 'all' || b.status === status)).sort((a,b) => (b.date || '').localeCompare(a.date || '') || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        }
+        function renderSystemAdminTab() {
+            if (!isSystemAdmin()) return;
+            const body = document.getElementById('systemBookingsBody');
+            if (!body) return;
+            const list = getSystemFilteredBookings();
+            body.innerHTML = list.length ? list.map(b => {
+                const v = getVehicleById(b.vehicleId), range = getSlotRangeText(b.slots);
+                const route = `${b.fromLocation || ''} → ${b.toLocation || ''}`;
+                const purpose = b.purpose || '';
+                return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}</td><td class="p-3"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button></td></tr>`;
+            }).join('') : '<tr><td colspan="7" class="p-6 text-center text-slate-400">Không có phiếu phù hợp bộ lọc.</td></tr>';
+            const resetBox = document.getElementById('systemSupervisorResetList');
+            resetBox.innerHTML = state.supervisorUsers.length ? state.supervisorUsers.map(u => `<div class="flex items-center justify-between gap-2 border-t border-slate-200 pt-2"><div class="min-w-0"><b class="text-xs">${escapeHtml(u.name)}</b><div class="text-[10px] text-slate-500">${escapeHtml(u.phone || '')} • ${escapeHtml(u.project || '')}</div></div><button type="button" onclick="resetSupervisorPassword('${u.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-blue-100 text-blue-800 text-[10px] font-bold">Reset mật khẩu</button></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có tài khoản Giám sát.</p>';
+            const logBox = document.getElementById('systemAuditLogList');
+            logBox.innerHTML = (state.auditLogs || []).length ? state.auditLogs.slice(0,100).map(log => `<div class="border-b border-slate-100 pb-2"><div class="flex justify-between gap-2"><b class="text-xs">${escapeHtml(log.action)}</b><span class="text-[10px] text-slate-400 whitespace-nowrap">${escapeHtml(new Date(log.at).toLocaleString('vi-VN'))}</span></div><div class="text-[11px] text-slate-600 mt-1">${escapeHtml(log.detail)}</div><div class="text-[10px] text-slate-400">${escapeHtml(log.actor)} • ${escapeHtml(log.role)}</div></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có nhật ký tác vụ mới.</p>';
+            lucide.createIcons({root: document.getElementById('tabSystem')});
+        }
+        function resetSystemFilters() {
+            ['systemFromDate','systemToDate'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('systemStatusFilter').value = 'all';
+            renderSystemAdminTab();
+        }
+        async function resetSupervisorPassword(id) {
+            if (!isSystemAdmin()) return;
+            const u = state.supervisorUsers.find(x => x.id === id);
+            if (!u || !confirm(`Đặt lại mật khẩu của ${u.name} về sgc2026?`)) return;
+            u.passwordHash = await hashPassword('sgc2026');
+            u.passwordResetAt = new Date().toISOString();
+            addAuditLog('Reset mật khẩu Giám sát', `${u.name} (${u.phone})`);
+            await pushStateToCloud(); renderSystemAdminTab();
+            showToast(`Đã reset mật khẩu ${u.name} về sgc2026.`, 'success');
+        }
+        async function resetManagerPassword() {
+            if (!isSystemAdmin() || !confirm('Đặt lại mật khẩu Trưởng phòng về sgc2026?')) return;
+            state.managerPassword = 'sgc2026';
+            addAuditLog('Reset mật khẩu Trưởng phòng', 'Mật khẩu Trưởng phòng được đặt lại về sgc2026');
+            await pushStateToCloud(); renderSystemAdminTab();
+            showToast('Đã reset mật khẩu Trưởng phòng về sgc2026.', 'success');
+        }
+        function exportBookingsXLSX() {
+            if (!isSystemAdmin()) return;
+            if (!window.XLSX) { showToast('Không tải được thư viện Excel. Kiểm tra kết nối Internet rồi thử lại.', 'error'); return; }
+            const rows = getSystemFilteredBookings().map(b => {
+                const v = getVehicleById(b.vehicleId);
+                return {
+                    'Mã phiếu': b.dispatchCode || b.id, 'Ngày đăng ký': b.date || '',
+                    'Giờ đăng ký': getSlotRangeText(b.slots), 'Số khung 30 phút': Array.isArray(b.slots) ? b.slots.length : 0,
+                    'Người đăng ký': b.requester || '', 'Số điện thoại': b.requesterPhone || '',
+                    'Dự án': b.project || '', 'Xe': v.name || '', 'Biển số': v.plate || '',
+                    'Lái xe': v.driver || '', 'SĐT lái xe': v.phone || '',
+                    'Điểm đi': b.fromLocation || '', 'Điểm đến': b.toLocation || '',
+                    'Mục đích': b.purpose || '', 'Trạng thái': b.status === 'approved' ? 'Đã duyệt' : b.status === 'rejected' ? 'Từ chối' : 'Chờ duyệt',
+                    'Lý do từ chối': b.rejectReason || '', 'Thời điểm tạo phiếu': b.createdAt || '',
+                    'Người duyệt / từ chối': b.approvedBy || b.rejectedBy || '', 'Thời điểm xử lý': b.approvedAt || b.rejectedAt || ''
+                };
+            });
+            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{'Thông tin':'Không có dữ liệu trong khoảng lọc'}]);
+            ws['!cols'] = Object.keys(rows[0] || {'Thông tin':''}).map(k => ({wch: Math.min(32, Math.max(14, k.length + 4))}));
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Chi tiet dang ky');
+            const logRows = (state.auditLogs || []).map(x => ({'Thời điểm':x.at,'Người thao tác':x.actor,'Vai trò':x.role,'Tác vụ':x.action,'Chi tiết':x.detail}));
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows.length ? logRows : [{'Thông tin':'Chưa có nhật ký'}]), 'Nhat ky tac vu');
+            XLSX.writeFile(wb, `SGC_Dang_ky_xe_${getLocalDateStr()}.xlsx`);
+            addAuditLog('Xuất báo cáo Excel', `Xuất ${rows.length} phiếu đăng ký theo bộ lọc hiện tại`);
+            pushStateToCloud();
+        }
+
         function renderAll() {
             populateVehicleDropdowns();
             updateHeroStats();
@@ -2803,6 +3041,8 @@
             if (!document.getElementById('tabList').classList.contains('hidden')) renderDriverScheduleTab();
             if (!document.getElementById('tabApprove').classList.contains('hidden')) renderApproveTab();
             if (!document.getElementById('tabFleet').classList.contains('hidden')) renderFleetTab();
+            if (!document.getElementById('tabHours').classList.contains('hidden')) renderVehicleHoursTab();
+            if (!document.getElementById('tabSystem').classList.contains('hidden')) renderSystemAdminTab();
             lucide.createIcons();
         }
 
@@ -2871,6 +3111,7 @@
                 };
 
                 state.bookings.push(newBooking);
+                addAuditLog('Tạo phiếu đăng ký', `${newBooking.requester || ''} • ${newBooking.date || ''} • ${newBooking.project || ''}`);
                 document.getElementById('bookingForm').reset();
                 applyRoleAccess();
                 state.selection = { vehicleId: '', slots: [] };
@@ -2890,23 +3131,69 @@
             });
             document.getElementById('filterListStatus').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListSearch').addEventListener('input', renderDriverScheduleTab);
+            document.getElementById('hoursPeriod').addEventListener('change', renderVehicleHoursTab);
+            document.getElementById('hoursVehicle').addEventListener('change', renderVehicleHoursTab);
+            ['systemFromDate','systemToDate','systemStatusFilter'].forEach(id => document.getElementById(id).addEventListener('change', renderSystemAdminTab));
 
             document.getElementById('adminLoginForm').addEventListener('submit', e => { e.preventDefault(); showToast(isAdminUnlocked() ? 'Admin đã đăng nhập.' : 'Vui lòng đăng nhập từ màn hình truy cập.', isAdminUnlocked() ? 'success' : 'error'); });
             document.getElementById('fleetLoginForm').addEventListener('submit', e => { e.preventDefault(); showToast(isAdminUnlocked() ? 'Admin đã đăng nhập.' : 'Vui lòng đăng nhập từ màn hình truy cập.', isAdminUnlocked() ? 'success' : 'error'); });
             document.getElementById('supervisorLoginForm').addEventListener('submit', async e => {
-                e.preventDefault(); const username=document.getElementById('supervisorUsername').value.trim().toLowerCase(), password=document.getElementById('supervisorPassword').value;
-                try { const hash=await hashPassword(password); const u=state.supervisorUsers.find(x=>x.username.toLowerCase()===username && x.passwordHash===hash && x.active!==false); if(!u){showToast('Thông tin đăng nhập không đúng hoặc tài khoản đã bị khóa.','error');return;} document.getElementById('supervisorLoginForm').reset(); finishAccess({id:u.id,role:'supervisor',username:u.username,name:u.name,phone:u.phone,project:u.project}); }
-                catch(err){showToast(err.message||'Không thể xác thực tài khoản.','error');}
+                e.preventDefault();
+                const phone = normalizePhone(document.getElementById('supervisorUsername').value);
+                const password = document.getElementById('supervisorPassword').value;
+                try {
+                    const hash = await hashPassword(password);
+                    const u = state.supervisorUsers.find(x => normalizePhone(x.phone || '') === phone && x.passwordHash === hash && x.active !== false);
+                    if (!u) { showToast('Số điện thoại hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.', 'error'); return; }
+                    document.getElementById('supervisorLoginForm').reset();
+                    finishAccess({id:u.id, role:'supervisor', name:u.name, phone:u.phone, project:u.project});
+                } catch(err) { showToast(err.message || 'Không thể xác thực tài khoản.', 'error'); }
             });
-            document.getElementById('adminAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('adminAccessPassword').value; if(pwd!==state.adminPassword){showToast('Mật khẩu Admin không chính xác.','error');return;} document.getElementById('adminAccessForm').reset(); finishAccess({id:'admin',role:'admin',name:'Trưởng phòng TKDV'}); });
+            document.getElementById('managerAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('managerAccessPassword').value; if(pwd!==state.managerPassword){showToast('Mật khẩu Trưởng phòng không chính xác.','error');return;} document.getElementById('managerAccessForm').reset(); finishAccess({id:'manager',role:'manager',name:'Trưởng phòng TKDV'}); });
+            document.getElementById('systemAdminAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('systemAdminAccessPassword').value; if(pwd!==SYSTEM_ADMIN_PWD){showToast('Mật khẩu Admin không chính xác.','error');return;} document.getElementById('systemAdminAccessForm').reset(); finishAccess({id:'system-admin',role:'system_admin',name:'Admin hệ thống'}); });
             document.getElementById('createSupervisorForm').addEventListener('submit', async e => {
-                e.preventDefault(); if(!isAdminUnlocked()){showToast('Chỉ Admin mới được cấp tài khoản.','error');return;}
-                const username=document.getElementById('newSupervisorUsername').value.trim().toLowerCase(), name=document.getElementById('newSupervisorName').value.trim(), phone=document.getElementById('newSupervisorPhone').value.trim(), project=document.getElementById('newSupervisorProject').value.trim(), password=document.getElementById('newSupervisorPassword').value;
-                if(!/^[a-z0-9._-]{4,30}$/.test(username)){showToast('Tên đăng nhập cần 4–30 ký tự chữ thường, số, dấu chấm, gạch dưới hoặc gạch ngang.','error');return;}
-                if(state.supervisorUsers.some(x=>x.username.toLowerCase()===username)){showToast('Tên đăng nhập đã tồn tại.','error');return;}
-                try { const passwordHash=await hashPassword(password); state.supervisorUsers.push({id:'sup-'+Date.now(),username,name,phone,project,passwordHash,active:true,createdAt:new Date().toISOString()}); document.getElementById('createSupervisorForm').reset(); renderSupervisorUsers(); await pushStateToCloud(); showToast('Đã tạo tài khoản Giám sát.','success'); }
-                catch(err){showToast(err.message||'Không thể tạo tài khoản.','error');}
+                e.preventDefault();
+                if (!isAdminUnlocked()) { showToast('Chỉ Admin mới được cấp tài khoản.', 'error'); return; }
+                const name = document.getElementById('newSupervisorName').value.trim();
+                const phone = document.getElementById('newSupervisorPhone').value.trim();
+                const project = document.getElementById('newSupervisorProject').value.trim();
+                const password = document.getElementById('newSupervisorPassword').value;
+                const normalizedPhone = normalizePhone(phone);
+                if (!/^0[0-9]{9,10}$/.test(normalizedPhone)) { showToast('Số điện thoại chưa đúng định dạng.', 'error'); return; }
+                if (state.supervisorUsers.some(x => normalizePhone(x.phone || '') === normalizedPhone)) { showToast('Số điện thoại đã được đăng ký.', 'error'); return; }
+                try {
+                    const passwordHash = await hashPassword(password);
+                    state.supervisorUsers.push({id:'sup-'+Date.now(), name, phone:normalizedPhone, project, passwordHash, active:true, createdAt:new Date().toISOString()});
+                    addAuditLog('Tạo tài khoản Giám sát', `${name} (${normalizedPhone})`);
+                    document.getElementById('createSupervisorForm').reset();
+                    renderSupervisorUsers(); await pushStateToCloud();
+                    showToast('Đã tạo tài khoản Giám sát. Đăng nhập bằng số điện thoại.', 'success');
+                } catch(err) { showToast(err.message || 'Không thể tạo tài khoản.', 'error'); }
             });
+
+            document.getElementById('supervisorRegisterForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const name = document.getElementById('registerSupervisorName').value.trim();
+                const phone = document.getElementById('registerSupervisorPhone').value.trim();
+                const project = document.getElementById('registerSupervisorProject').value.trim();
+                const password = document.getElementById('registerSupervisorPassword').value;
+                const normalizedPhone = normalizePhone(phone);
+                if (!/^0[0-9]{9,10}$/.test(normalizedPhone)) { showToast('Vui lòng nhập số điện thoại Việt Nam hợp lệ.', 'error'); return; }
+                if (password.length < 6) { showToast('Mật khẩu cần tối thiểu 6 ký tự.', 'error'); return; }
+                if (state.supervisorUsers.some(x => normalizePhone(x.phone || '') === normalizedPhone)) { showToast('Số điện thoại này đã có tài khoản. Vui lòng đăng nhập.', 'error'); return; }
+                try {
+                    const passwordHash = await hashPassword(password);
+                    const user = {id:'sup-'+Date.now(), name, phone:normalizedPhone, project, passwordHash, active:true, createdAt:new Date().toISOString()};
+                    state.supervisorUsers.push(user);
+                    addAuditLog('Giám sát tự đăng ký tài khoản', `${name} (${normalizedPhone})`);
+                    await pushStateToCloud();
+                    document.getElementById('supervisorRegisterForm').reset();
+                    toggleSupervisorRegistration(false);
+                    document.getElementById('supervisorUsername').value = normalizedPhone;
+                    showToast('Đăng ký tài khoản thành công. Bạn có thể đăng nhập ngay.', 'success');
+                } catch(err) { showToast(err.message || 'Không thể đăng ký tài khoản.', 'error'); }
+            });
+
 
             // Form Thêm xe mới
             document.getElementById('addVehicleForm').addEventListener('submit', async (e) => {
@@ -2930,6 +3217,7 @@
                 };
 
                 state.vehicles.push(newVeh);
+                addAuditLog('Thêm xe', `${newVeh.name} • ${newVeh.plate}`);
                 closeAddVehicleModal();
                 renderAll();
                 await pushStateToCloud();
@@ -2943,7 +3231,10 @@
                 const b = state.bookings.find(item => item.id === state.activeRejectId);
                 if (b) {
                     b.status = 'rejected';
+                    b.rejectedAt = new Date().toISOString();
+                    b.rejectedBy = getActiveUser()?.name || 'Trưởng phòng';
                     b.rejectReason = document.getElementById('rejectReasonInput').value.trim();
+                    addAuditLog('Từ chối phiếu đăng ký', `${b.dispatchCode || b.id} • ${b.requester || ''} • ${b.rejectReason || ''}`);
                 }
                 closeRejectModal();
                 renderAll();
@@ -2958,7 +3249,7 @@
                 const newP = document.getElementById('newPwdInput').value;
                 const confP = document.getElementById('confirmPwdInput').value;
 
-                if (oldP !== state.adminPassword) {
+                if (oldP !== state.managerPassword) {
                     showToast('Mật khẩu hiện tại không đúng!', 'error');
                     return;
                 }
@@ -2966,7 +3257,8 @@
                     showToast('Mật khẩu mới nhập lại không khớp!', 'error');
                     return;
                 }
-                state.adminPassword = newP;
+                state.managerPassword = newP;
+                addAuditLog('Đổi mật khẩu Trưởng phòng', 'Trưởng phòng tự đổi mật khẩu');
                 closeChangePwdModal();
                 await pushStateToCloud();
                 showToast('Đã đổi mật khẩu Trưởng phòng & đồng bộ lên Firebase!', 'success');
@@ -2975,7 +3267,7 @@
             // Khởi chạy đồng bộ Firebase, sau đó khôi phục phiên đăng nhập nếu còn hợp lệ.
             initRealtimeSync().then(() => {
                 const u=getActiveUser();
-                if (u && (u.role==='admin' || u.role==='driver' || (u.role==='supervisor' && state.supervisorUsers.some(x=>x.id===u.id && x.active!==false)))) finishAccess(u);
+                if (u && (u.role==='admin' || u.role==='manager' || u.role==='system_admin' || u.role==='driver' || (u.role==='supervisor' && state.supervisorUsers.some(x=>x.id===u.id && x.active!==false)))) finishAccess(u);
                 else { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); applyRoleAccess(); }
                 lucide.createIcons();
             });
