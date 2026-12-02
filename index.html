@@ -45,6 +45,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
     <style>
         body {
@@ -169,7 +170,7 @@
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">PHÒNG THIẾT KẾ DỊCH VỤ SGC</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
         <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
-          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe và theo dõi phiếu của mình.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
           <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
           <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
@@ -1099,6 +1100,67 @@
             </div>
           </div>
 
+          <!-- Biểu Đồ Trực Quan Tiến Độ Thi Công (Biểu đồ cột & Biểu đồ tròn & Biểu đồ đường lũy kế) -->
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="text-[10.5px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Biểu Đồ Trực Quan Hóa Tiến Độ</span>
+                <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111827]">Biểu Đồ Cột Tỷ Lệ Hoàn Thành &amp; Sản Lượng Lũy Kế</h3>
+              </div>
+              <div class="inline-flex p-1 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] self-start sm:self-auto">
+                <button type="button" id="btnChartByItem" onclick="setProgressChartMode('item')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs cursor-pointer">
+                  Theo Hạng Mục
+                </button>
+                <button type="button" id="btnChartByProject" onclick="setProgressChartMode('project')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] cursor-pointer">
+                  Theo Dự Án
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- Biểu đồ cột chính (8 cột) -->
+              <div class="lg:col-span-8 p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span id="barChartTitle" class="text-xs font-display font-extrabold text-[#111827]">Biểu đồ cột tỷ lệ % hoàn thành từng hạng mục</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Đơn vị: %</span>
+                </div>
+                <div class="relative w-full h-[270px] sm:h-[300px]">
+                  <canvas id="progressBarChartCanvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Biểu đồ tròn cơ cấu trạng thái (4 cột) -->
+              <div class="lg:col-span-4 p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-display font-extrabold text-[#111827]">Cơ cấu trạng thái hạng mục</span>
+                  <span id="doughnutTotalLabel" class="text-[11px] font-bold text-[#9E1422]">0 hạng mục</span>
+                </div>
+                <div class="relative w-full h-[210px] flex items-center justify-center">
+                  <canvas id="progressStatusDoughnutCanvas"></canvas>
+                </div>
+                <div id="doughnutLegendBox" class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200/80 text-center text-[11px]"></div>
+              </div>
+            </div>
+
+            <!-- Biểu đồ cột lũy kế sản lượng theo ngày -->
+            <div class="p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-display font-extrabold text-[#111827]">Biểu Đồ Cột Khối Lượng Thực Hiện Theo Ngày</span>
+                  <p class="text-[11px] text-slate-500">Hiển thị sản lượng phát sinh hàng ngày và đường lũy kế cộng dồn theo bộ lọc hiện tại.</p>
+                </div>
+                <span id="dailyChartRangeBadge" class="text-[11px] font-display font-bold px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-slate-700 self-start sm:self-auto">
+                  Chưa có dữ liệu ngày
+                </span>
+              </div>
+              <div class="relative w-full h-[220px] sm:h-[240px]">
+                <canvas id="progressDailyTrendCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
           <!-- Bảng Chi Tiết Tiến Độ Thi Công -->
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1663,6 +1725,7 @@
             auditLogs: [],
             supervisorUsers: [],
             constructionProgress: [],
+            progressChartMode: 'item',
             currentMonth: nowObj.getMonth(),
             currentYear: nowObj.getFullYear(),
             selectedDate: todayStr,
@@ -2161,7 +2224,10 @@
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
             if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
-            if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'progress', 'system'].includes(tab)) {
+            if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'system'].includes(tab)) {
+                tab = role === 'driver' ? 'list' : 'calendar';
+            }
+            if (tab === 'progress' && !['manager', 'system_admin', 'admin', 'supervisor'].includes(role)) {
                 tab = role === 'driver' ? 'list' : 'calendar';
             }
             if (!role && tab !== 'calendar') tab = 'calendar';
@@ -3123,7 +3189,7 @@
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
-            document.getElementById('navTabProgress').classList.toggle('hidden', !admin);
+            document.getElementById('navTabProgress').classList.toggle('hidden', !(admin || role === 'supervisor'));
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
@@ -4089,10 +4155,12 @@
         }
 
         function renderProgressTab() {
-            const role = getActiveUser()?.role;
-            if (!['manager', 'system_admin', 'admin'].includes(role)) return;
+            const activeUser = getActiveUser();
+            const role = activeUser?.role;
+            if (!['manager', 'system_admin', 'admin', 'supervisor'].includes(role)) return;
 
             const canEdit = isSystemAdmin();
+            const isSup = role === 'supervisor';
             const addBtn = document.getElementById('btnAddProgressItem');
             if (addBtn) addBtn.classList.toggle('hidden', !canEdit);
 
@@ -4100,15 +4168,25 @@
             const heading = document.getElementById('progressMainHeading');
             const subDesc = document.getElementById('progressSubDesc');
             if (roleBadge) {
-                roleBadge.textContent = canEdit ? 'Phân Hệ Admin • Cập Nhật Tiến Độ Thi Công' : 'Báo Cáo Điều Hành Trưởng Phòng • Tiến Độ Thi Công';
+                roleBadge.textContent = canEdit
+                    ? 'Phân Hệ Admin • Cập Nhật Tiến Độ Thi Công'
+                    : isSup
+                        ? 'Khách Hàng Theo Dõi Dự Án • Tiến Độ Thi Công'
+                        : 'Báo Cáo Điều Hành Trưởng Phòng • Tiến Độ Thi Công';
             }
             if (heading) {
-                heading.textContent = canEdit ? 'Cập Nhật Tiến Độ Thi Công Lũy Kế Theo Ngày' : 'Báo Cáo Chi Tiết Tiến Độ Thi Công Các Dự Án';
+                heading.textContent = canEdit
+                    ? 'Cập Nhật Tiến Độ Thi Công Lũy Kế Theo Ngày'
+                    : isSup
+                        ? 'Theo Dõi Tiến Độ Thi Công Dự Án'
+                        : 'Báo Cáo Chi Tiết Tiến Độ Thi Công Các Dự Án';
             }
             if (subDesc) {
                 subDesc.textContent = canEdit
-                    ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Trưởng phòng.'
-                    : 'Trưởng phòng theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
+                    ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Trưởng phòng & Khách hàng.'
+                    : isSup
+                        ? 'Khách hàng theo dõi khối lượng kế hoạch, lũy kế đã thực hiện, khối lượng còn lại và tỷ lệ % hoàn thành theo thời gian thực.'
+                        : 'Trưởng phòng theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
             }
 
             const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
@@ -4317,7 +4395,276 @@
                 }
             }
 
+            renderProgressCharts(filtered, allDailyLogs);
             lucide.createIcons({ root: document.getElementById('tabProgress') });
+        }
+
+
+        let progressBarChartInstance = null;
+        let progressDoughnutChartInstance = null;
+        let progressDailyTrendInstance = null;
+
+        function setProgressChartMode(mode) {
+            state.progressChartMode = mode === 'project' ? 'project' : 'item';
+            const btnItem = document.getElementById('btnChartByItem');
+            const btnProj = document.getElementById('btnChartByProject');
+            if (btnItem && btnProj) {
+                btnItem.className = state.progressChartMode === 'item'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs cursor-pointer'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] cursor-pointer';
+                btnProj.className = state.progressChartMode === 'project'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs cursor-pointer'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] cursor-pointer';
+            }
+            renderProgressTab();
+        }
+
+        function renderProgressCharts(filtered, allDailyLogs) {
+            if (typeof Chart === 'undefined') return;
+
+            // 1. Bar Chart (% hoàn thành theo hạng mục hoặc theo dự án)
+            const barCanvas = document.getElementById('progressBarChartCanvas');
+            const barTitleEl = document.getElementById('barChartTitle');
+            if (barCanvas) {
+                if (progressBarChartInstance) {
+                    progressBarChartInstance.destroy();
+                    progressBarChartInstance = null;
+                }
+
+                let labels = [];
+                let pctData = [];
+                let remainData = [];
+                let barColors = [];
+                let metaTooltips = [];
+
+                if (state.progressChartMode === 'project') {
+                    if (barTitleEl) barTitleEl.textContent = 'Biểu đồ cột tỷ lệ % hoàn thành bình quân theo từng dự án';
+                    const grouped = new Map();
+                    filtered.forEach(it => {
+                        const key = (it.project || 'Khác').trim();
+                        if (!grouped.has(key)) grouped.set(key, []);
+                        grouped.get(key).push(it);
+                    });
+                    Array.from(grouped.entries()).forEach(([projName, list]) => {
+                        const avg = +(list.reduce((s, x) => s + calcProgressMetrics(x).pct, 0) / list.length).toFixed(1);
+                        const rem = +(100 - Math.min(100, avg)).toFixed(1);
+                        const hasOverdue = list.some(x => calcProgressMetrics(x).isOverdue);
+                        labels.push(projName.length > 22 ? projName.slice(0, 20) + '…' : projName);
+                        pctData.push(avg);
+                        remainData.push(rem);
+                        barColors.push(avg >= 100 ? '#10B981' : hasOverdue ? '#E11D48' : '#9E1422');
+                        metaTooltips.push(`${projName} (${list.length} hạng mục)`);
+                    });
+                } else {
+                    if (barTitleEl) barTitleEl.textContent = 'Biểu đồ cột tỷ lệ % hoàn thành từng hạng mục (Đã thực hiện vs Còn lại)';
+                    filtered.forEach(it => {
+                        const m = calcProgressMetrics(it);
+                        const shortLabel = (it.name || '').length > 20 ? it.name.slice(0, 18) + '…' : (it.name || '');
+                        labels.push(shortLabel);
+                        pctData.push(m.pct);
+                        remainData.push(+(100 - m.pct).toFixed(1));
+                        barColors.push(m.rawPct >= 100 ? '#10B981' : m.isOverdue ? '#E11D48' : '#9E1422');
+                        metaTooltips.push(`${it.name} (${it.project}) • ${formatNumberVN(m.done)}/${formatNumberVN(m.plan)} ${it.unit || ''}`);
+                    });
+                }
+
+                progressBarChartInstance = new Chart(barCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels.length ? labels : ['Chưa có dữ liệu'],
+                        datasets: [
+                            {
+                                label: 'Đã hoàn thành (%)',
+                                data: pctData.length ? pctData : [0],
+                                backgroundColor: barColors.length ? barColors : ['#9E1422'],
+                                borderRadius: 6,
+                                maxBarThickness: 42
+                            },
+                            {
+                                label: 'Còn lại (%)',
+                                data: remainData.length ? remainData : [0],
+                                backgroundColor: '#E5E7EB',
+                                borderRadius: 6,
+                                maxBarThickness: 42
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 12, font: { family: 'Be Vietnam Pro', size: 11, weight: '600' } }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: (items) => {
+                                        const idx = items[0]?.dataIndex ?? 0;
+                                        return metaTooltips[idx] || items[0]?.label || '';
+                                    },
+                                    label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                                grid: { display: false },
+                                ticks: { font: { family: 'Be Vietnam Pro', size: 11, weight: '600' }, color: '#334155' }
+                            },
+                            y: {
+                                stacked: true,
+                                min: 0,
+                                max: 100,
+                                ticks: {
+                                    callback: (val) => val + '%',
+                                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                                    color: '#64748B'
+                                },
+                                grid: { color: '#E2E8F0', borderDash: [4, 4] }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. Doughnut Chart (Cơ cấu trạng thái: Hoàn thành / Đang thi công / Quá hạn)
+            const doughnutCanvas = document.getElementById('progressStatusDoughnutCanvas');
+            const totalLbl = document.getElementById('doughnutTotalLabel');
+            const legendBox = document.getElementById('doughnutLegendBox');
+            if (doughnutCanvas) {
+                if (progressDoughnutChartInstance) {
+                    progressDoughnutChartInstance.destroy();
+                    progressDoughnutChartInstance = null;
+                }
+                let doneCnt = 0, overdueCnt = 0, activeCnt = 0;
+                filtered.forEach(it => {
+                    const m = calcProgressMetrics(it);
+                    if (m.rawPct >= 100) doneCnt++;
+                    else if (m.isOverdue) overdueCnt++;
+                    else activeCnt++;
+                });
+                if (totalLbl) totalLbl.textContent = `${filtered.length} hạng mục`;
+                if (legendBox) {
+                    legendBox.innerHTML = `
+                        <div class="p-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold">Xong: ${doneCnt}</div>
+                        <div class="p-1.5 rounded-lg bg-amber-50 text-amber-800 font-bold">Đang làm: ${activeCnt}</div>
+                        <div class="p-1.5 rounded-lg bg-rose-50 text-rose-800 font-bold">Quá hạn: ${overdueCnt}</div>
+                    `;
+                }
+
+                const hasData = filtered.length > 0;
+                progressDoughnutChartInstance = new Chart(doughnutCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: hasData ? ['Đã hoàn thành (100%)', 'Đang thi công', 'Quá hạn Deadline'] : ['Chưa có dữ liệu'],
+                        datasets: [{
+                            data: hasData ? [doneCnt, activeCnt, overdueCnt] : [1],
+                            backgroundColor: hasData ? ['#10B981', '#F5C542', '#E11D48'] : ['#E5E7EB'],
+                            borderWidth: 2,
+                            borderColor: '#FFFFFF'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '64%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: hasData,
+                                callbacks: {
+                                    label: (ctx) => `${ctx.label}: ${ctx.parsed} hạng mục`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 3. Daily Column + Cumulative Line Chart
+            const dailyCanvas = document.getElementById('progressDailyTrendCanvas');
+            const rangeBadge = document.getElementById('dailyChartRangeBadge');
+            if (dailyCanvas) {
+                if (progressDailyTrendInstance) {
+                    progressDailyTrendInstance.destroy();
+                    progressDailyTrendInstance = null;
+                }
+                const byDate = new Map();
+                allDailyLogs.forEach(lg => {
+                    const d = lg.date || '';
+                    if (!d) return;
+                    byDate.set(d, (byDate.get(d) || 0) + (Number(lg.delta) || 0));
+                });
+                const sortedDates = Array.from(byDate.keys()).sort();
+                let runningSum = 0;
+                const dailyDeltas = [];
+                const cumSeries = [];
+                sortedDates.forEach(d => {
+                    const val = +(byDate.get(d) || 0).toFixed(2);
+                    runningSum = +(runningSum + val).toFixed(2);
+                    dailyDeltas.push(val);
+                    cumSeries.push(runningSum);
+                });
+
+                if (rangeBadge) {
+                    rangeBadge.textContent = sortedDates.length
+                        ? `${formatDisplayDate(sortedDates[0])} → ${formatDisplayDate(sortedDates[sortedDates.length - 1])} (${sortedDates.length} ngày)`
+                        : 'Chưa có nhật ký theo ngày';
+                }
+
+                progressDailyTrendInstance = new Chart(dailyCanvas.getContext('2d'), {
+                    data: {
+                        labels: sortedDates.length ? sortedDates.map(formatDisplayDate) : ['Chưa có dữ liệu'],
+                        datasets: [
+                            {
+                                type: 'bar',
+                                label: 'Khối lượng phát sinh ngày',
+                                data: dailyDeltas.length ? dailyDeltas : [0],
+                                backgroundColor: '#9E1422',
+                                borderRadius: 5,
+                                maxBarThickness: 36,
+                                order: 2
+                            },
+                            {
+                                type: 'line',
+                                label: 'Lũy kế cộng dồn',
+                                data: cumSeries.length ? cumSeries : [0],
+                                borderColor: '#F59E0B',
+                                backgroundColor: 'rgba(245, 197, 66, 0.2)',
+                                borderWidth: 2.5,
+                                pointBackgroundColor: '#111827',
+                                pointRadius: 3.5,
+                                tension: 0.25,
+                                fill: false,
+                                order: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 12, font: { family: 'Be Vietnam Pro', size: 11, weight: '600' } }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#334155' }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#64748B' },
+                                grid: { color: '#E2E8F0', borderDash: [4, 4] }
+                            }
+                        }
+                    }
+                });
+            }
         }
 
         function exportProgressXLSX() {
