@@ -168,11 +168,12 @@
                 <circle cx="35.5" cy="34.5" r="1.2" fill="#F5C542"/>
             </svg>
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">PHÒNG THIẾT KẾ DỊCH VỤ SGC</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
-        <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
-          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
-          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
-          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
+        <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài Công ty</div><p class="text-xs text-slate-500 mt-1">Vào thẳng trang đăng ký thuê/đặt xe và tra cứu kết quả phê duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
+          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
+          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
         <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
         <div class="text-center pt-2">
@@ -621,26 +622,17 @@
                             </div>
                         </div>
 
-                        <!-- Dự án đăng ký -->
-                        <div>
-                            <label for="inputProject" class="block text-xs font-bold text-[#111827] mb-1.5">
-                                Dự án đăng ký <span class="text-[#9E1422]">*</span>
-                            </label>
-                            <input type="text" id="inputProject" required placeholder="VD: DA Bà Nà / Công viên Châu Á"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
-                        </div>
-
-                        <!-- Người đăng ký & SĐT liên hệ -->
+                        <!-- Người đăng ký / Họ và tên & SĐT liên hệ -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div>
-                                <label for="inputRequester" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                <label id="labelRequester" for="inputRequester" class="block text-xs font-bold text-[#111827] mb-1.5">
                                     Người đăng ký <span class="text-[#9E1422]">*</span>
                                 </label>
                                 <input type="text" id="inputRequester" required placeholder="Họ và tên người đặt"
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
                             </div>
                             <div>
-                                <label for="inputRequesterPhone" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                <label id="labelRequesterPhone" for="inputRequesterPhone" class="block text-xs font-bold text-[#111827] mb-1.5">
                                     SĐT liên hệ
                                 </label>
                                 <input type="tel" id="inputRequesterPhone" placeholder="VD: 0905 xxx xxx"
@@ -648,17 +640,26 @@
                             </div>
                         </div>
 
+                        <!-- Dự án đăng ký / Đơn vị -->
+                        <div>
+                            <label id="labelProject" for="inputProject" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                Dự án đăng ký <span class="text-[#9E1422]">*</span>
+                            </label>
+                            <input type="text" id="inputProject" required placeholder="VD: DA Bà Nà / Công viên Châu Á"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                        </div>
+
                         <!-- Địa điểm đi - Địa điểm tới (nhập tay) -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div>
-                                <label for="inputFrom" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                <label id="labelFrom" for="inputFrom" class="block text-xs font-bold text-[#111827] mb-1.5">
                                     Địa điểm đi <span class="text-[#9E1422]">*</span>
                                 </label>
                                 <input type="text" id="inputFrom" required placeholder="Nhập điểm xuất phát"
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
                             </div>
                             <div>
-                                <label for="inputTo" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                <label id="labelTo" for="inputTo" class="block text-xs font-bold text-[#111827] mb-1.5">
                                     Địa điểm tới <span class="text-[#9E1422]">*</span>
                                 </label>
                                 <input type="text" id="inputTo" required placeholder="Nhập điểm đến"
@@ -666,9 +667,9 @@
                             </div>
                         </div>
 
-                        <!-- Mục đích sử dụng -->
+                        <!-- Mục đích sử dụng / Nội dung yêu cầu -->
                         <div>
-                            <label for="inputPurpose" class="block text-xs font-bold text-[#111827] mb-1.5">
+                            <label id="labelPurpose" for="inputPurpose" class="block text-xs font-bold text-[#111827] mb-1.5">
                                 Mục đích sử dụng <span class="text-[#9E1422]">*</span>
                             </label>
                             <textarea id="inputPurpose" rows="2" required placeholder="Nhập chi tiết hàng hóa, cây xanh, vật tư cần vận chuyển hoặc công việc tưới cây, cẩu hàng..."
@@ -2824,6 +2825,10 @@
                 .filter(b => {
                     if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
                     if (activeUser?.role === 'supervisor' && !isOwnSupervisorBooking(b, activeUser)) return false;
+                    if (activeUser?.role === 'external_customer') {
+                        const isExtBooking = b.isExternalCustomer || b.createdByRole === 'external_customer';
+                        if (!isExtBooking) return false;
+                    }
                     if (monthVal && !b.date.startsWith(monthVal)) return false;
                     if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
                     if (statusVal !== 'all' && b.status !== statusVal) return false;
@@ -2854,16 +2859,18 @@
             const isDrv = activeUser?.role === 'driver';
 
             // Base scope of bookings visible to current role
+            const isExt = activeUser?.role === 'external_customer';
             const roleScopedBookings = state.bookings.filter(b => {
                 if (isDrv) return b.status === 'approved';
                 if (isSup) return isOwnSupervisorBooking(b, activeUser);
+                if (isExt) return Boolean(b.isExternalCustomer || b.createdByRole === 'external_customer');
                 return true;
             });
 
             // Update Supervisor Status Summary Strip (Tất cả / Đang xử lý / Đã duyệt / Đã hủy / Từ chối)
             const statusStrip = document.getElementById('supervisorStatusSummaryStrip');
             if (statusStrip) {
-                if (isSup) {
+                if (isSup || isExt) {
                     statusStrip.classList.remove('hidden');
                     const curStatus = document.getElementById('filterListStatus').value || 'all';
                     const cntAll = roleScopedBookings.length;
@@ -3100,7 +3107,7 @@
         // 8. LỆNH ĐIỀU ĐỘNG XE ĐIỆN TỬ (ĐỐI CHIẾU GIÁM SÁT & LÁI XE)
         // ---------------------------------------------------------
         function canViewDispatchOrder(role) {
-            return role === 'supervisor' || role === 'driver';
+            return role === 'supervisor' || role === 'driver' || role === 'external_customer';
         }
 
         function drawDeterministicQR(canvas, seedText) {
@@ -3330,16 +3337,18 @@
                 bar.classList.add('hidden');
                 return;
             }
-            const displayName = user.name || (user.role === 'manager' ? 'Trưởng phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : 'Lái xe');
+            const displayName = user.name || (user.role === 'manager' ? 'Trưởng phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Lái xe');
             txt.textContent = `Xin chào ${displayName}`;
             if (sub) {
                 sub.textContent = user.role === 'supervisor'
                     ? `Khách hàng${user.project ? ' • Dự án: ' + user.project : ''}`
-                    : user.role === 'manager'
-                        ? 'Vai trò: Trưởng phòng TKDV'
-                        : user.role === 'system_admin'
-                            ? 'Vai trò: Admin hệ thống'
-                            : 'Chế độ xem lịch Lái xe';
+                    : user.role === 'external_customer'
+                        ? 'Phân hệ Khách hàng ngoài Công ty • Đăng ký & Xem phê duyệt'
+                        : user.role === 'manager'
+                            ? 'Vai trò: Trưởng phòng TKDV'
+                            : user.role === 'system_admin'
+                                ? 'Vai trò: Admin hệ thống'
+                                : 'Chế độ xem lịch Lái xe';
             }
             bar.classList.remove('hidden');
         }
@@ -3352,13 +3361,14 @@
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             updateTopGreetingBanner(user);
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
-            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
+            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
+        function enterExternalCustomerView() { finishAccess({ id: 'external-' + Date.now(), role: 'external_customer', name: 'Khách hàng ngoài Công ty' }); }
         function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
             const u = getActiveUser(), role = u?.role,
-            _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver';
+            _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver', isExt = role === 'external_customer';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
@@ -3366,12 +3376,51 @@
             document.getElementById('navTabProgress').classList.toggle('hidden', !(admin || role === 'supervisor'));
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
-            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
+            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
-            const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
-            document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver);
+            const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
+            document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver || isExt);
             ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
+
+            // Configure labels & required attributes for External Customer vs Internal Roles
+            const lblReq = document.getElementById('labelRequester');
+            const inpReq = document.getElementById('inputRequester');
+            const lblPhone = document.getElementById('labelRequesterPhone');
+            const inpPhone = document.getElementById('inputRequesterPhone');
+            const lblProj = document.getElementById('labelProject');
+            const inpProj = document.getElementById('inputProject');
+            const lblFrom = document.getElementById('labelFrom');
+            const lblTo = document.getElementById('labelTo');
+            const lblPurpose = document.getElementById('labelPurpose');
+            const inpPurpose = document.getElementById('inputPurpose');
+
+            if (isExt) {
+                if (lblReq) lblReq.innerHTML = 'Họ và tên <span class="text-[#9E1422]">*</span>';
+                if (inpReq) inpReq.placeholder = 'Nhập họ và tên người đăng ký';
+                if (lblPhone) lblPhone.innerHTML = 'Số điện thoại <span class="text-[#9E1422]">*</span>';
+                if (inpPhone) { inpPhone.required = true; inpPhone.placeholder = 'Nhập số điện thoại liên hệ (VD: 0905 xxx xxx)'; }
+                if (lblProj) lblProj.innerHTML = 'Đơn vị <span class="text-[#9E1422]">*</span>';
+                if (inpProj) inpProj.placeholder = 'Nhập tên công ty / đơn vị công tác';
+                if (lblFrom) lblFrom.innerHTML = 'Điểm đi <span class="text-[#9E1422]">*</span>';
+                if (lblTo) lblTo.innerHTML = 'Điểm đến <span class="text-[#9E1422]">*</span>';
+                if (lblPurpose) lblPurpose.innerHTML = 'Nội dung yêu cầu <span class="text-[#9E1422]">*</span>';
+                if (inpPurpose) inpPurpose.placeholder = 'Nhập chi tiết nội dung yêu cầu vận chuyển, loại hàng hóa/cây xanh, ghi chú...';
+                document.getElementById('filterListMonth').value = '';
+                document.getElementById('filterListStatus').value = 'all';
+            } else {
+                if (lblReq) lblReq.innerHTML = 'Người đăng ký <span class="text-[#9E1422]">*</span>';
+                if (inpReq) inpReq.placeholder = 'Họ và tên người đặt';
+                if (lblPhone) lblPhone.innerHTML = 'SĐT liên hệ';
+                if (inpPhone) { inpPhone.required = false; inpPhone.placeholder = 'VD: 0905 xxx xxx'; }
+                if (lblProj) lblProj.innerHTML = 'Dự án đăng ký <span class="text-[#9E1422]">*</span>';
+                if (inpProj) inpProj.placeholder = 'VD: DA Bà Nà / Công viên Châu Á';
+                if (lblFrom) lblFrom.innerHTML = 'Địa điểm đi <span class="text-[#9E1422]">*</span>';
+                if (lblTo) lblTo.innerHTML = 'Địa điểm tới <span class="text-[#9E1422]">*</span>';
+                if (lblPurpose) lblPurpose.innerHTML = 'Mục đích sử dụng <span class="text-[#9E1422]">*</span>';
+                if (inpPurpose) inpPurpose.placeholder = 'Nhập chi tiết hàng hóa, cây xanh, vật tư cần vận chuyển hoặc công việc tưới cây, cẩu hàng...';
+            }
+
             if (role === 'supervisor') {
                 document.getElementById('inputRequester').value=u.name||'';
                 document.getElementById('inputRequesterPhone').value=u.phone||'';
@@ -3381,8 +3430,8 @@
             }
             const listBadge = document.getElementById('driverListSubBadge');
             const listHeading = document.getElementById('driverListMainHeading');
-            if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : 'Tra Cứu Lịch Chạy Theo Xe';
-            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : 'Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy';
+            if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : isExt ? 'Tra Cứu Trạng Thái Phê Duyệt Yêu Cầu Thuê / Đặt Xe' : 'Tra Cứu Lịch Chạy Theo Xe';
+            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy';
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
             const isMgr = role === 'manager';
@@ -3398,7 +3447,9 @@
                     ? 'Theo Dõi Lịch Điều Phối Đội Xe — Phòng TKDV SGC (Chế độ Trưởng phòng)'
                     : isSysAdmin
                         ? 'Đăng Ký Sử Dụng Xe (Chế Độ Admin Ngoại Lệ) — Phòng TKDV SGC'
-                        : 'Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC';
+                        : isExt
+                            ? 'Đăng Ký Sử Dụng Xe Dành Cho Khách Hàng Ngoài Công Ty — Phòng TKDV SGC'
+                            : 'Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC';
             }
             if (matTitle) {
                 matTitle.textContent = isMgr
@@ -3413,13 +3464,13 @@
                         : 'Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.';
             }
             if (formStepBadge) {
-                formStepBadge.textContent = isSysAdmin ? 'Bước 3 • Phiếu Đăng Ký Ngoại Lệ (Admin)' : 'Bước 3 • Phiếu Yêu Cầu Điều Xe';
+                formStepBadge.textContent = isSysAdmin ? 'Bước 3 • Phiếu Đăng Ký Ngoại Lệ (Admin)' : isExt ? 'Bước 3 • Thông Tin Khách Hàng Ngoài Công Ty' : 'Bước 3 • Phiếu Yêu Cầu Điều Xe';
             }
             if (formTitle) {
-                formTitle.textContent = isSysAdmin ? 'Điền Thông Tin Đăng Ký Ngoại Lệ' : 'Điền Thông Tin Đăng Ký';
+                formTitle.textContent = isSysAdmin ? 'Điền Thông Tin Đăng Ký Ngoại Lệ' : isExt ? 'Điền Đầy Đủ Thông Tin Bắt Buộc' : 'Điền Thông Tin Đăng Ký';
             }
             if (submitBtnSpan) {
-                submitBtnSpan.textContent = isSysAdmin ? 'Tạo phiếu đăng ký ngoại lệ' : 'Đăng ký xe';
+                submitBtnSpan.textContent = isSysAdmin ? 'Tạo phiếu đăng ký ngoại lệ' : isExt ? 'Gửi yêu cầu đăng ký xe' : 'Đăng ký xe';
             }
             if (isSysAdmin && !document.getElementById('inputRequester').value.trim()) {
                 document.getElementById('inputRequester').value = u.name || 'Admin hệ thống';
@@ -3493,7 +3544,7 @@
                         <div class="space-y-2.5">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <div class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span></div>
+                                    <div class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span> ${b.isExternalCustomer ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-[#9E1422] border border-[#9E1422]/25 text-[10px] font-extrabold uppercase">Khách ngoài CTy</span>' : ''}</div>
                                     <div class="text-xs font-bold text-slate-600 mt-0.5">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div>
                                 </div>
                                 ${renderStatusPill(b.status)}
@@ -5078,6 +5129,8 @@
                         toLocation: document.getElementById('inputTo').value.trim(),
                         purpose: document.getElementById('inputPurpose').value.trim(),
                         isExceptionBooking: getActiveUser()?.role === 'system_admin',
+                        isExternalCustomer: getActiveUser()?.role === 'external_customer',
+                        externalSessionId: getActiveUser()?.role === 'external_customer' ? getActiveUser().id : '',
                         createdByRole: getActiveUser()?.role || '',
                         createdAt: new Date().toISOString(), rejectReason: ''
                     };
@@ -5091,10 +5144,17 @@
                         state.bookings = state.bookings.filter(x => x.id !== newBooking.id);
                         throw new Error('Không lưu được phiếu lên Firebase; yêu cầu chưa được xác nhận.');
                     }
+                    if (getActiveUser()?.role === 'external_customer') {
+                        const extU = getActiveUser();
+                        extU.lastPhone = newBooking.requesterPhone;
+                        extU.lastName = newBooking.requester;
+                        setActiveUser(extU);
+                        updateTopGreetingBanner({ ...extU, name: newBooking.requester });
+                    }
                     document.getElementById('bookingForm').reset();
                     applyRoleAccess(); state.selection = { vehicleId: '', slots: [] };
                     syncSelectionToFormUI(); renderAll();
-                    showToast('Đã đăng ký thành công. Khung giờ đã được khóa và phiếu đang chờ duyệt.', 'success');
+                    showToast('Đã gửi yêu cầu đăng ký xe thành công! Bạn có thể theo dõi kết quả tại tab "Xem Phê Duyệt".', 'success');
                 } catch (err) {
                     showToast(err.message || 'Không thể hoàn tất giao dịch đặt xe.', 'error');
                     await refreshBookingsFromCloud().catch(() => {});
@@ -5485,7 +5545,7 @@
             // Khởi chạy đồng bộ Firebase, sau đó khôi phục phiên đăng nhập nếu còn hợp lệ.
             initRealtimeSync().then(() => {
                 const u=getActiveUser();
-                if (u && (u.role==='admin' || u.role==='manager' || u.role==='system_admin' || u.role==='driver' || (u.role==='supervisor' && state.supervisorUsers.some(x=>x.id===u.id && x.active!==false)))) finishAccess(u);
+                if (u && (u.role==='admin' || u.role==='manager' || u.role==='system_admin' || u.role==='driver' || u.role==='external_customer' || (u.role==='supervisor' && state.supervisorUsers.some(x=>x.id===u.id && x.active!==false)))) finishAccess(u);
                 else { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); applyRoleAccess(); }
                 lucide.createIcons();
             });
