@@ -169,17 +169,17 @@
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">PHÒNG THIẾT KẾ DỊCH VỤ SGC</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
         <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
-          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Giám sát</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe và theo dõi phiếu của mình.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe và theo dõi phiếu của mình.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
           <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
           <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
-        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Giám sát</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
+        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
         <div class="text-center pt-2">
           <span class="text-xs text-slate-500">Chưa có tài khoản?</span>
-          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Giám sát</button>
+          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Khách hàng</button>
         </div>
         <div id="supervisorRegisterPanel" class="hidden border-t border-[#E5E7EB] pt-4 mt-3">
-          <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Giám sát</h3>
+          <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Khách hàng</h3>
           <p class="text-xs text-slate-500 mb-3">Số điện thoại sẽ được dùng làm tài khoản đăng nhập.</p>
           <form id="supervisorRegisterForm" class="space-y-3">
             <div><label class="block text-xs font-bold mb-1" for="registerSupervisorName">Họ và tên *</label><input id="registerSupervisorName" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập họ và tên"></div>
@@ -259,11 +259,11 @@
                         </div>
                     </button>
 
-                    <!-- Liên kết điều hướng phụ kiểu thanh menu SPA -->
-                    <div class="hidden xl:flex items-center gap-6 pl-4 border-l border-white/15 text-[13px] font-semibold text-white/90">
-                        <button type="button" onclick="switchMainTab('calendar')" class="hover:text-[#F5C542] transition cursor-pointer">Đặt xe chuyên dụng</button>
-                        <button type="button" onclick="switchMainTab('list')" class="hover:text-[#F5C542] transition cursor-pointer">Hành trình &amp; Tài xế</button>
-                        <button type="button" onclick="switchMainTab('fleet')" class="hover:text-[#F5C542] transition cursor-pointer">Danh mục đội xe</button>
+                    <!-- Khẩu hiệu phục vụ trên thanh tiêu đề -->
+                    <div class="hidden xl:flex items-center pl-4 border-l border-white/15">
+                        <span class="font-display font-extrabold text-[13px] tracking-wider uppercase text-[#F5C542]">
+                            ĐỘI XE SGC HÂN HẠNH PHỤC VỤ QUÝ KHÁCH HÀNG
+                        </span>
                     </div>
                 </div>
 
@@ -329,6 +329,11 @@
                         class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>
                         <span>Giờ Xe Chạy &amp; Thống Kê</span>
+                    </button>
+                    <button type="button" id="navTabProgress" onclick="switchMainTab('progress')"
+                        class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="hard-hat" class="w-4 h-4"></i>
+                        <span>Tiến Độ Thi Công</span>
                     </button>
                     <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings" class="w-4 h-4"></i><span>Admin hệ thống</span>
@@ -545,6 +550,31 @@
                 </div>
             </div>
 
+            <!-- KHU VỰC DUYỆT NHANH TRÊN TAB ĐẶT XE & LỊCH THÁNG (DÀNH CHO TRƯỞNG PHÒNG & ADMIN) -->
+            <div id="calendarQuickApproveSection" class="hidden bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB]">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Phê Duyệt Nhanh Tại Chỗ</span>
+                            <span id="calQuickPendingBadge" class="px-2 py-0.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
+                            Yêu Cầu Đăng Ký Xe Đang Chờ Duyệt
+                        </h2>
+                        <p class="text-xs text-slate-500">
+                            Bạn có thể bấm trực tiếp vào ô màu vàng trên bảng giờ phía trên hoặc duyệt nhanh ngay tại danh sách bên dưới.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnToggleCalApproveScope" onclick="toggleCalApproveScope()"
+                            class="px-3 py-1.5 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-xs font-bold text-[#111827] cursor-pointer">
+                            Đang xem: Tất cả ngày
+                        </button>
+                    </div>
+                </div>
+                <div id="calendarQuickApproveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
+
             <!-- BƯỚC 3: ĐIỀN THÔNG TIN CHUYẾN XE -->
             <div id="bookingFormCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm transition-all duration-300">
                     <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E5E7EB]">
@@ -730,7 +760,7 @@
                 </div>
             </div>
 
-            <!-- Dải thống kê & lọc nhanh trạng thái yêu cầu dành cho Giám sát (Đang xử lý / Đã duyệt / Đã hủy / Từ chối) -->
+            <!-- Dải thống kê & lọc nhanh trạng thái yêu cầu dành cho Khách hàng (Đang xử lý / Đã duyệt / Đã hủy / Từ chối) -->
             <div id="supervisorStatusSummaryStrip" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E5E7EB] shadow-2xs"></div>
 
             <!-- Thanh bộ lọc & chuyển đổi chế độ xem -->
@@ -960,7 +990,7 @@
                 <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
                 <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Giám sát</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Giám sát đăng nhập bằng số điện thoại và mật khẩu riêng.</p></div>
+                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Khách hàng</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Khách hàng đăng nhập bằng số điện thoại và mật khẩu riêng.</p></div>
                   <form id="createSupervisorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorName">Họ và tên *</label><input id="newSupervisorName" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
@@ -969,7 +999,7 @@
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorPassword">Mật khẩu *</label><input id="newSupervisorPassword" type="password" minlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
                     <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-sm">+ Tạo tài khoản</button></div>
                   </form>
-                  <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Giám sát</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
+                  <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Khách hàng</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
                 </div>
             </div>
         </section>
@@ -1007,8 +1037,115 @@
             <div class="overflow-x-auto mt-4 border border-[#E5E7EB] rounded-xl"><table class="w-full text-left min-w-[1050px]"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Người đăng ký</th><th class="p-3">Dự án</th><th class="p-3">Xe / lái xe</th><th class="p-3">Lộ trình / mục đích</th><th class="p-3">Trạng thái</th><th class="p-3">Thao tác</th></tr></thead><tbody id="systemBookingsBody" class="divide-y divide-slate-100 text-xs"></tbody></table></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5"><h3 class="font-display font-extrabold text-base">Đặt lại mật khẩu</h3><p class="text-xs text-slate-500 mt-1">Mật khẩu mặc định sau khi reset là <b>sgc2026</b>.</p><div class="space-y-2 mt-4"><div class="flex items-center justify-between gap-2 p-3 bg-slate-50 rounded-xl"><div><b class="text-sm">Trưởng phòng</b><p class="text-[11px] text-slate-500">Đặt lại mật khẩu đăng nhập Trưởng phòng</p></div><button type="button" onclick="resetManagerPassword()" class="px-3 py-2 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Reset về sgc2026</button></div><div class="p-3 bg-slate-50 rounded-xl"><b class="text-sm">Giám sát</b><div id="systemSupervisorResetList" class="space-y-2 mt-2"></div></div></div></div>
+            <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5"><h3 class="font-display font-extrabold text-base">Đặt lại mật khẩu</h3><p class="text-xs text-slate-500 mt-1">Mật khẩu mặc định sau khi reset là <b>sgc2026</b>.</p><div class="space-y-2 mt-4"><div class="flex items-center justify-between gap-2 p-3 bg-slate-50 rounded-xl"><div><b class="text-sm">Trưởng phòng</b><p class="text-[11px] text-slate-500">Đặt lại mật khẩu đăng nhập Trưởng phòng</p></div><button type="button" onclick="resetManagerPassword()" class="px-3 py-2 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Reset về sgc2026</button></div><div class="p-3 bg-slate-50 rounded-xl"><b class="text-sm">Khách hàng</b><div id="systemSupervisorResetList" class="space-y-2 mt-2"></div></div></div></div>
             <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5"><h3 class="font-display font-extrabold text-base">Nhật ký tác vụ</h3><p class="text-xs text-slate-500 mt-1">Lịch sử thao tác được ghi nhận trên hệ thống.</p><div id="systemAuditLogList" class="space-y-2 mt-3 max-h-[430px] overflow-y-auto"></div></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 5: CẬP NHẬT & BÁO CÁO TIẾN ĐỘ THI CÔNG            -->
+        <!-- ===================================================== -->
+        <section id="tabProgress" class="hidden space-y-5 animate-fade-up">
+          <!-- Header & Tổng quan chỉ số -->
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <span id="progressRoleBadge" class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản Lý Tiến Độ Dự Án • Phòng TKDV SGC</span>
+                <h2 id="progressMainHeading" class="font-display font-extrabold text-xl text-[#111827] mt-1">Theo Dõi &amp; Cập Nhật Tiến Độ Thi Công</h2>
+                <p id="progressSubDesc" class="text-xs text-slate-500 mt-1">Tổng hợp khối lượng kế hoạch, lũy kế thực hiện theo ngày và tỷ lệ % hoàn thành từng hạng mục.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnAddProgressItem" onclick="openAddProgressItemModal()"
+                  class="hidden px-4 py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Thêm Hạng Mục Mới
+                </button>
+                <button type="button" onclick="exportProgressXLSX()"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Xuất Báo Cáo Excel
+                </button>
+              </div>
+            </div>
+
+            <!-- Thẻ thống kê tổng quan -->
+            <div id="progressSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <!-- Bộ lọc -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Lọc theo dự án</label>
+                <select id="progressProjectFilter" onchange="renderProgressTab()"
+                  class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                  <option value="all">Tất cả dự án</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Trạng thái hoàn thành</label>
+                <select id="progressStatusFilter" onchange="renderProgressTab()"
+                  class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                  <option value="all">Tất cả hạng mục</option>
+                  <option value="in_progress">Đang thực hiện (&lt; 100%)</option>
+                  <option value="completed">Đã hoàn thành (100%)</option>
+                  <option value="overdue">Quá hạn Deadline</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tìm hạng mục / người phụ trách</label>
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="progressSearchInput" oninput="renderProgressTab()" placeholder="Nhập tên hạng mục, người phụ trách..."
+                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-medium text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng Chi Tiết Tiến Độ Thi Công -->
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-extrabold text-base text-[#111827]">Bảng Theo Dõi Khối Lượng &amp; Tiến Độ Lũy Kế</h3>
+              <span id="progressCountLabel" class="text-xs font-bold text-slate-500">0 hạng mục</span>
+            </div>
+            <div class="overflow-x-auto custom-scrollbar rounded-xl border border-[#E5E7EB]">
+              <table class="w-full text-left border-collapse min-w-[1080px]">
+                <thead>
+                  <tr class="bg-[#111827] text-white text-[11px] font-display uppercase tracking-wider">
+                    <th class="px-3 py-3 text-center w-12">STT</th>
+                    <th class="px-3.5 py-3">Tên hạng mục</th>
+                    <th class="px-3.5 py-3">Người phụ trách</th>
+                    <th class="px-3.5 py-3">Dự án</th>
+                    <th class="px-3 py-3 whitespace-nowrap">Deadline</th>
+                    <th class="px-3 py-3 text-right whitespace-nowrap">Khối lượng kế hoạch</th>
+                    <th class="px-3 py-3 text-right whitespace-nowrap">Đã thực hiện</th>
+                    <th class="px-3 py-3 text-right whitespace-nowrap">Còn lại</th>
+                    <th class="px-3.5 py-3 min-w-[145px]">Tỷ lệ % hoàn thành</th>
+                    <th class="px-3.5 py-3 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="progressTableBody" class="divide-y divide-[#E5E7EB] text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Báo cáo chi tiết theo dự án & Nhật ký cập nhật lũy kế theo ngày (Hiển thị rõ cho Trưởng phòng & Admin) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
+              <div>
+                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tổng Hợp Theo Dự Án</span>
+                <h3 class="font-display font-extrabold text-base text-[#111827]">Tỷ Lệ Hoàn Thành Theo Từng Dự Án</h3>
+              </div>
+              <div id="progressByProjectSummary" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Báo Cáo Lũy Kế Theo Ngày</span>
+                  <h3 class="font-display font-extrabold text-base text-[#111827]">Nhật Ký Cập Nhật Khối Lượng Theo Ngày</h3>
+                </div>
+                <span id="progressDailyLogCount" class="text-xs font-bold text-slate-500">0 bản ghi</span>
+              </div>
+              <div id="progressDailyHistoryList" class="space-y-2 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
+            </div>
           </div>
         </section>
     </main>
@@ -1140,7 +1277,7 @@
                             ĐÃ DUYỆT ĐIỀU XE
                         </span>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Xuất trình lệnh điều động xe này để Giám sát và Lái xe đối chiếu trước khi xuất bến.
+                            Xuất trình lệnh điều động xe này để Khách hàng và Lái xe đối chiếu trước khi xuất bến.
                         </p>
                     </div>
                     <div class="p-2 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs shrink-0">
@@ -1315,6 +1452,151 @@
         </div>
     </div>
 
+
+    <!-- ========================================================= -->
+    <!-- MODAL 6: THÊM / SỬA HẠNG MỤC TIẾN ĐỘ THI CÔNG (ADMIN)     -->
+    <!-- ========================================================= -->
+    <div id="progressItemModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up my-auto">
+        <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+          <h3 id="progressItemModalTitle" class="font-display font-extrabold text-base">Thêm Hạng Mục Thi Công Mới</h3>
+          <button type="button" onclick="closeProgressItemModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="progressItemForm" class="p-5 space-y-3.5 text-xs">
+          <input type="hidden" id="progEditId">
+          <div>
+            <label for="progNameInput" class="block font-bold text-[#111827] mb-1">Tên hạng mục thi công *</label>
+            <input type="text" id="progNameInput" required placeholder="VD: Trồng cây bóng mát tuyến đường chính"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="progAssigneeInput" class="block font-bold text-[#111827] mb-1">Người phụ trách *</label>
+              <input type="text" id="progAssigneeInput" required placeholder="Họ tên cán bộ kỹ thuật"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+            <div>
+              <label for="progProjectInput" class="block font-bold text-[#111827] mb-1">Dự án *</label>
+              <input type="text" id="progProjectInput" required placeholder="VD: DA Hoàng Trà / Hòa Xuân"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="progDeadlineInput" class="block font-bold text-[#111827] mb-1">Deadline *</label>
+              <input type="date" id="progDeadlineInput" required
+                class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+            <div>
+              <label for="progPlanQtyInput" class="block font-bold text-[#111827] mb-1">Khối lượng kế hoạch *</label>
+              <input type="number" id="progPlanQtyInput" required min="0.01" step="any" placeholder="VD: 500"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+            <div>
+              <label for="progUnitInput" class="block font-bold text-[#111827] mb-1">Đơn vị tính *</label>
+              <input type="text" id="progUnitInput" required placeholder="VD: cây, m², md"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+          </div>
+          <div id="progInitialDoneWrap">
+            <label for="progInitDoneInput" class="block font-bold text-[#111827] mb-1">Khối lượng đã thực hiện ban đầu (nếu có)</label>
+            <input type="number" id="progInitDoneInput" min="0" step="any" value="0"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeProgressItemModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary font-bold cursor-pointer">Lưu Hạng Mục</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 7: CẬP NHẬT LŨY KẾ THEO NGÀY (ADMIN)                -->
+    <!-- ========================================================= -->
+    <div id="progressDailyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up my-auto">
+        <div class="px-5 py-4 bg-[#111827] text-white flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#F5C542]">Cập Nhật Sản Lượng Ngày</span>
+            <h3 class="font-display font-extrabold text-base">Cập Nhật Lũy Kế Tiến Độ Thi Công</h3>
+          </div>
+          <button type="button" onclick="closeProgressDailyModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="progressDailyForm" class="p-5 space-y-3.5 text-xs">
+          <input type="hidden" id="dailyProgItemId">
+          <div class="p-3.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] space-y-1">
+            <div id="dailyProgItemTitle" class="font-display font-extrabold text-sm text-[#111827]">--</div>
+            <div id="dailyProgItemMeta" class="text-slate-600">--</div>
+            <div class="pt-1 flex flex-wrap gap-3 text-[11px] font-bold">
+              <span>Kế hoạch: <strong id="dailyProgPlanText" class="text-[#111827]">0</strong></span>
+              <span>Đã lũy kế: <strong id="dailyProgDoneText" class="text-emerald-700">0</strong></span>
+              <span>Còn lại: <strong id="dailyProgRemainText" class="text-[#9E1422]">0</strong></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="dailyProgDateInput" class="block font-bold text-[#111827] mb-1">Ngày cập nhật *</label>
+              <input type="date" id="dailyProgDateInput" required
+                class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+            </div>
+            <div>
+              <label for="dailyProgModeSelect" class="block font-bold text-[#111827] mb-1">Hình thức nhập *</label>
+              <select id="dailyProgModeSelect" onchange="updateDailyPreview()"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                <option value="add">Cộng thêm khối lượng trong ngày (+)</option>
+                <option value="set">Nhập trực tiếp tổng lũy kế mới (=)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="dailyProgQtyInput" id="dailyProgQtyLabel" class="block font-bold text-[#111827] mb-1">Khối lượng thực hiện trong ngày *</label>
+            <input type="number" id="dailyProgQtyInput" required step="any" oninput="updateDailyPreview()" placeholder="Nhập số lượng..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-extrabold text-base text-[#9E1422] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+          </div>
+
+          <div id="dailyProgPreviewBox" class="p-3 rounded-xl bg-[#FDF2F3] border border-[#9E1422]/25 text-xs font-bold text-[#111827]">
+            Dự kiến sau cập nhật: --
+          </div>
+
+          <div>
+            <label for="dailyProgNoteInput" class="block font-bold text-[#111827] mb-1">Ghi chú thi công trong ngày</label>
+            <input type="text" id="dailyProgNoteInput" placeholder="VD: Hoàn thành khu vực cổng chính, thời tiết thuận lợi..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm text-slate-700 focus:bg-white focus:border-[#9E1422] focus:outline-none">
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeProgressDailyModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Đóng</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary font-bold cursor-pointer">Cập Nhật Lũy Kế</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 8: CHI TIẾT LỊCH SỬ LŨY KẾ CỦA 1 HẠNG MỤC           -->
+    <!-- ========================================================= -->
+    <div id="progressDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up my-auto">
+        <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+          <h3 class="font-display font-extrabold text-base">Báo Cáo Chi Tiết Hạng Mục &amp; Lũy Kế Ngày</h3>
+          <button type="button" onclick="closeProgressDetailModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="progressDetailModalBody" class="p-5 space-y-4 text-xs max-h-[75vh] overflow-y-auto custom-scrollbar"></div>
+        <div class="px-5 py-3.5 bg-[#F8F7F5] border-t border-[#E5E7EB] flex justify-end">
+          <button type="button" onclick="closeProgressDetailModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#111827] text-xs font-bold cursor-pointer">Đóng</button>
+        </div>
+      </div>
+    </div>
+
     <!-- TOAST CONTAINER -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
@@ -1380,6 +1662,7 @@
             managerPassword: DEFAULT_ADMIN_PWD,
             auditLogs: [],
             supervisorUsers: [],
+            constructionProgress: [],
             currentMonth: nowObj.getMonth(),
             currentYear: nowObj.getFullYear(),
             selectedDate: todayStr,
@@ -1388,6 +1671,7 @@
             driverFilterVehicle: 'all',
             driverViewMode: 'cards',
             approveFilter: 'pending',
+            calApproveOnlySelectedDate: false,
             activeDetailId: null,
             activeRejectId: null,
             activeSupervisorCancelId: null,
@@ -1515,7 +1799,8 @@
                     bookings: state.bookings,
                     managerPassword: state.managerPassword,
                     auditLogs: state.auditLogs,
-                    supervisorUsers: state.supervisorUsers
+                    supervisorUsers: state.supervisorUsers,
+                    constructionProgress: state.constructionProgress
                 }));
             } catch (e) { /* Bỏ qua nếu đầy bộ nhớ */ }
         }
@@ -1530,6 +1815,7 @@
                     if (parsed.managerPassword) state.managerPassword = parsed.managerPassword; else if (parsed.adminPassword) state.managerPassword = parsed.adminPassword;
                     if (Array.isArray(parsed.auditLogs)) state.auditLogs = parsed.auditLogs;
                     if (Array.isArray(parsed.supervisorUsers)) state.supervisorUsers = parsed.supervisorUsers;
+                    if (Array.isArray(parsed.constructionProgress)) state.constructionProgress = parsed.constructionProgress;
                     return true;
                 }
             } catch (e) { /* Lỗi parse */ }
@@ -1546,6 +1832,7 @@
                     managerPassword: state.managerPassword,
                     auditLogs: state.auditLogs,
                     supervisorUsers: state.supervisorUsers,
+                    constructionProgress: state.constructionProgress,
                     updatedAt: new Date().toISOString()
                 };
                 const res = await fetch(`${activeCloudDbUrl}.json`, {
@@ -1580,7 +1867,7 @@
             if (!user || user.role !== 'manager') return;
             const vehicle = getVehicleById(booking.vehicleId) || {};
             const title = 'SGC Fleet: Có yêu cầu đăng ký xe mới';
-            const message = `${booking.requester || 'Giám sát'} • ${vehicle.name || 'Phương tiện'} • ${formatDisplayDate(booking.date)} • ${getSlotRangeText(booking.slots)}. Vui lòng kiểm tra và phê duyệt.`;
+            const message = `${booking.requester || 'Khách hàng'} • ${vehicle.name || 'Phương tiện'} • ${formatDisplayDate(booking.date)} • ${getSlotRangeText(booking.slots)}. Vui lòng kiểm tra và phê duyệt.`;
             showToast(message, 'warning');
             if ('Notification' in window && Notification.permission === 'granted') {
                 try {
@@ -1646,6 +1933,7 @@
             else if (data.adminPassword && data.adminPassword !== state.managerPassword) { state.managerPassword = data.adminPassword; changed = true; }
             if (Array.isArray(data.auditLogs) && JSON.stringify(state.auditLogs) !== JSON.stringify(data.auditLogs)) { state.auditLogs = data.auditLogs; changed = true; }
             if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
+            if (Array.isArray(data.constructionProgress) && JSON.stringify(state.constructionProgress) !== JSON.stringify(data.constructionProgress)) { state.constructionProgress = data.constructionProgress; changed = true; }
             hasReceivedInitialCloudPayload = true;
             saveToLocalCache();
             return changed;
@@ -1873,7 +2161,9 @@
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
             if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
-            if (role === 'supervisor' && ['approve', 'fleet', 'hours', 'system'].includes(tab)) tab = 'calendar';
+            if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'progress', 'system'].includes(tab)) {
+                tab = role === 'driver' ? 'list' : 'calendar';
+            }
             if (!role && tab !== 'calendar') tab = 'calendar';
             const map = {
                 calendar: { sec: 'tabCalendar', btn: 'navTabCalendar' },
@@ -1881,21 +2171,27 @@
                 approve: { sec: 'tabApprove', btn: 'navTabApprove' },
                 fleet: { sec: 'tabFleet', btn: 'navTabFleet' },
                 hours: { sec: 'tabHours', btn: 'navTabHours' },
+                progress: { sec: 'tabProgress', btn: 'navTabProgress' },
                 system: { sec: 'tabSystem', btn: 'navTabSystem' }
             };
             Object.keys(map).forEach(k => {
                 const isActive = k === tab;
-                document.getElementById(map[k].sec).classList.toggle('hidden', !isActive);
+                const secEl = document.getElementById(map[k].sec);
                 const btn = document.getElementById(map[k].btn);
-                btn.className = isActive
-                    ? 'shrink-0 py-3.5 text-xs sm:text-sm font-extrabold text-[#111827] border-b-[2.5px] border-[#111827] flex items-center gap-2 transition cursor-pointer'
-                    : 'shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer';
+                if (secEl) secEl.classList.toggle('hidden', !isActive);
+                if (btn) {
+                    const isHiddenTab = btn.classList.contains('hidden');
+                    btn.className = (isHiddenTab ? 'hidden ' : '') + (isActive
+                        ? 'shrink-0 py-3.5 text-xs sm:text-sm font-extrabold text-[#111827] border-b-[2.5px] border-[#111827] flex items-center gap-2 transition cursor-pointer'
+                        : 'shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer');
+                }
             });
 
             if (tab === 'list') renderDriverScheduleTab();
             if (tab === 'approve') renderApproveTab();
             if (tab === 'fleet') renderFleetTab();
             if (tab === 'hours') renderVehicleHoursTab();
+            if (tab === 'progress') renderProgressTab();
             if (tab === 'system') renderSystemAdminTab();
             lucide.createIcons();
         }
@@ -2038,6 +2334,7 @@
             syncSelectionToFormUI();
             renderMonthlyCalendar();
             renderDailyTimeGrid();
+            renderCalendarQuickApprove();
             updateHeroStats();
         }
 
@@ -2614,7 +2911,7 @@
         function openDispatchPassModal(bookingId) {
             const role = getActiveUser()?.role;
             if (!canViewDispatchOrder(role)) {
-                showToast('Lệnh điều động xe chỉ hiển thị cho Giám sát và Lái xe đối chiếu.', 'info');
+                showToast('Lệnh điều động xe chỉ hiển thị cho Khách hàng và Lái xe đối chiếu.', 'info');
                 return;
             }
             const b = state.bookings.find(item => item.id === bookingId);
@@ -2747,7 +3044,7 @@
 
             ctx.fillStyle = '#64748B';
             ctx.font = '18px sans-serif';
-            ctx.fillText('Giám sát và Lái xe đối chiếu lệnh điều động trước khi xuất bến.', 36, 850);
+            ctx.fillText('Khách hàng và Lái xe đối chiếu lệnh điều động trước khi xuất bến.', 36, 850);
 
             const link = document.createElement('a');
             link.download = `Lenh_Dieu_Xe_${code}_${v.name}.png`;
@@ -2797,7 +3094,7 @@
             txt.textContent = `Xin chào ${displayName}`;
             if (sub) {
                 sub.textContent = user.role === 'supervisor'
-                    ? `Giám sát${user.project ? ' • Dự án: ' + user.project : ''}`
+                    ? `Khách hàng${user.project ? ' • Dự án: ' + user.project : ''}`
                     : user.role === 'manager'
                         ? 'Vai trò: Trưởng phòng TKDV'
                         : user.role === 'system_admin'
@@ -2826,6 +3123,7 @@
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
+            document.getElementById('navTabProgress').classList.toggle('hidden', !admin);
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
@@ -2869,9 +3167,9 @@
             }
             if (matDesc) {
                 matDesc.innerHTML = isMgr
-                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm vào các ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) để xem chi tiết chuyến xe hoặc sang tab <strong>Duyệt Lịch</strong> để phê duyệt.'
+                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm trực tiếp vào các ô chờ duyệt (<i data-lucide="lock" class="w-3 h-3 inline text-amber-700"></i>) trên bảng giờ hoặc dùng khung <strong>Phê Duyệt Nhanh</strong> bên dưới để duyệt ngay.'
                     : isSysAdmin
-                        ? 'Admin hệ thống có quyền chọn khung giờ và lập phiếu <strong>đăng ký ngoại lệ</strong> (hoặc đặt hộ Giám sát) tại Bước 3 bên dưới.'
+                        ? 'Admin hệ thống có quyền chọn khung giờ và lập phiếu <strong>đăng ký ngoại lệ</strong> (hoặc đặt hộ Khách hàng) tại Bước 3 bên dưới.'
                         : 'Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.';
             }
             if (formStepBadge) {
@@ -3061,7 +3359,24 @@
             `;
 
             const footer = document.getElementById('detailModalFooter');
+            const canApproveHere = isAdminUnlocked();
             footer.innerHTML = `
+                ${canApproveHere && b.status === 'pending' ? `
+                    <button type="button" onclick="approveBooking('${b.id}'); closeDetailModal();"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i> Phê duyệt
+                    </button>
+                    <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
+                        class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
+                        Từ chối
+                    </button>
+                ` : ''}
+                ${canApproveHere && b.status === 'approved' ? `
+                    <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
+                        class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                        Thu hồi
+                    </button>
+                ` : ''}
                 ${canViewDispatchOrder(getActiveUser()?.role) ? `
                     <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
                         class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
@@ -3089,7 +3404,7 @@
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
             if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
-                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
+                showToast('Chỉ Khách hàng tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
                 return;
             }
             state.activeSupervisorCancelId = id;
@@ -3207,12 +3522,12 @@
 
         function renderSupervisorUsers() {
             const box = document.getElementById('supervisorUsersList'); if (!box) return;
-            if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Giám sát.</p>'; return; }
+            if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Khách hàng.</p>'; return; }
             box.innerHTML = state.supervisorUsers.map(u => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E5E7EB] bg-[#FCFCFB]"><div><div class="font-bold text-sm text-[#111827]">${escapeHtml(u.name)} <span class="text-xs text-slate-400">(${escapeHtml(u.phone || u.username || '')})</span></div><div class="text-xs text-slate-500">${escapeHtml(u.phone)} • ${escapeHtml(u.project)}</div><div class="text-[10px] mt-1 ${u.active === false ? 'text-rose-600' : 'text-emerald-700'}">${u.active === false ? 'Đã khóa' : 'Đang hoạt động'}</div></div><div class="flex gap-2"><button type="button" onclick="toggleSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">${u.active === false ? 'Mở khóa' : 'Khóa'}</button><button type="button" onclick="deleteSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Xóa</button></div></div>`).join('');
         }
 
-        async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; addAuditLog(u.active ? 'Mở khóa tài khoản Giám sát' : 'Khóa tài khoản Giám sát', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
-        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Giám sát', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Giám sát.','success'); }
+        async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; addAuditLog(u.active ? 'Mở khóa tài khoản Khách hàng' : 'Khóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
+        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Khách hàng.','success'); }
 
         async function saveFleetVehicle(vehicleId) {
             const v = getVehicleById(vehicleId);
@@ -3394,7 +3709,7 @@
                 return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}</td><td class="p-3"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button></td></tr>`;
             }).join('') : '<tr><td colspan="7" class="p-6 text-center text-slate-400">Không có phiếu phù hợp bộ lọc.</td></tr>';
             const resetBox = document.getElementById('systemSupervisorResetList');
-            resetBox.innerHTML = state.supervisorUsers.length ? state.supervisorUsers.map(u => `<div class="flex items-center justify-between gap-2 border-t border-slate-200 pt-2"><div class="min-w-0"><b class="text-xs">${escapeHtml(u.name)}</b><div class="text-[10px] text-slate-500">${escapeHtml(u.phone || '')} • ${escapeHtml(u.project || '')}</div></div><button type="button" onclick="resetSupervisorPassword('${u.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-blue-100 text-blue-800 text-[10px] font-bold">Reset mật khẩu</button></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có tài khoản Giám sát.</p>';
+            resetBox.innerHTML = state.supervisorUsers.length ? state.supervisorUsers.map(u => `<div class="flex items-center justify-between gap-2 border-t border-slate-200 pt-2"><div class="min-w-0"><b class="text-xs">${escapeHtml(u.name)}</b><div class="text-[10px] text-slate-500">${escapeHtml(u.phone || '')} • ${escapeHtml(u.project || '')}</div></div><button type="button" onclick="resetSupervisorPassword('${u.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-blue-100 text-blue-800 text-[10px] font-bold">Reset mật khẩu</button></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có tài khoản Khách hàng.</p>';
             const logBox = document.getElementById('systemAuditLogList');
             logBox.innerHTML = (state.auditLogs || []).length ? state.auditLogs.slice(0,100).map(log => `<div class="border-b border-slate-100 pb-2"><div class="flex justify-between gap-2"><b class="text-xs">${escapeHtml(log.action)}</b><span class="text-[10px] text-slate-400 whitespace-nowrap">${escapeHtml(new Date(log.at).toLocaleString('vi-VN'))}</span></div><div class="text-[11px] text-slate-600 mt-1">${escapeHtml(log.detail)}</div><div class="text-[10px] text-slate-400">${escapeHtml(log.actor)} • ${escapeHtml(log.role)}</div></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có nhật ký tác vụ mới.</p>';
             lucide.createIcons({root: document.getElementById('tabSystem')});
@@ -3410,7 +3725,7 @@
             if (!u || !confirm(`Đặt lại mật khẩu của ${u.name} về sgc2026?`)) return;
             u.passwordHash = await hashPassword('sgc2026');
             u.passwordResetAt = new Date().toISOString();
-            addAuditLog('Reset mật khẩu Giám sát', `${u.name} (${u.phone})`);
+            addAuditLog('Reset mật khẩu Khách hàng', `${u.name} (${u.phone})`);
             await pushStateToCloud(); renderSystemAdminTab();
             showToast(`Đã reset mật khẩu ${u.name} về sgc2026.`, 'success');
         }
@@ -3490,17 +3805,580 @@
             pushStateToCloud();
         }
 
+        function toggleCalApproveScope() {
+            state.calApproveOnlySelectedDate = !state.calApproveOnlySelectedDate;
+            renderCalendarQuickApprove();
+        }
+
+        function renderCalendarQuickApprove() {
+            const sec = document.getElementById('calendarQuickApproveSection');
+            const grid = document.getElementById('calendarQuickApproveGrid');
+            const badge = document.getElementById('calQuickPendingBadge');
+            const scopeBtn = document.getElementById('btnToggleCalApproveScope');
+            if (!sec || !grid) return;
+
+            if (!isAdminUnlocked()) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+
+            const allPending = state.bookings
+                .filter(b => b.status === 'pending')
+                .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots));
+
+            const list = state.calApproveOnlySelectedDate
+                ? allPending.filter(b => b.date === state.selectedDate)
+                : allPending;
+
+            if (badge) badge.textContent = list.length;
+            if (scopeBtn) {
+                scopeBtn.textContent = state.calApproveOnlySelectedDate
+                    ? `Đang lọc: Ngày ${formatDisplayDate(state.selectedDate)} (Xem tất cả)`
+                    : `Đang xem: Tất cả ngày (${allPending.length})`;
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-slate-400 bg-[#F8F7F5] rounded-xl border border-[#E5E7EB]">Không có phiếu đăng ký xe nào đang chờ duyệt${state.calApproveOnlySelectedDate ? ' trong ngày ' + formatDisplayDate(state.selectedDate) : ''}.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(b => {
+                const v = getVehicleById(b.vehicleId);
+                const isSelectedDay = b.date === state.selectedDate;
+                return `
+                    <div class="rounded-xl p-4 border ${isSelectedDay ? 'border-[#9E1422]/35 bg-[#FDF2F3]/30' : 'border-[#E5E7EB] bg-[#F8F7F5]/70'} flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-display font-extrabold text-sm text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span></div>
+                                    <button type="button" onclick="selectDate('${b.date}')" class="text-[11px] font-bold text-[#9E1422] hover:underline cursor-pointer">
+                                        📅 ${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}
+                                    </button>
+                                </div>
+                                ${renderStatusPill(b.status)}
+                            </div>
+                            <div class="text-slate-700 pt-1">
+                                <div><strong>Người đặt:</strong> ${escapeHtml(b.requester)}${b.requesterPhone ? ` (${escapeHtml(b.requesterPhone)})` : ''} • <strong>Dự án:</strong> ${escapeHtml(b.project)}</div>
+                                <div><strong>Hành trình:</strong> ${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
+                                <div class="text-slate-500 line-clamp-1"><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/70">
+                            <button type="button" onclick="openDetailModal('${b.id}')"
+                                class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-[11px] font-bold text-slate-700 hover:border-[#9E1422] cursor-pointer">
+                                Chi tiết
+                            </button>
+                            <button type="button" onclick="approveBooking('${b.id}')"
+                                class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i> Phê duyệt
+                            </button>
+                            <button type="button" onclick="openRejectModal('${b.id}')"
+                                class="px-3 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-[11px] font-bold transition cursor-pointer">
+                                Từ chối
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ root: grid });
+        }
+
         function renderAll() {
             populateVehicleDropdowns();
             updateHeroStats();
             renderMonthlyCalendar();
             renderDailyTimeGrid();
+            renderCalendarQuickApprove();
             if (!document.getElementById('tabList').classList.contains('hidden') || getActiveUser()?.role === 'supervisor') renderDriverScheduleTab();
             if (!document.getElementById('tabApprove').classList.contains('hidden')) renderApproveTab();
             if (!document.getElementById('tabFleet').classList.contains('hidden')) renderFleetTab();
             if (!document.getElementById('tabHours').classList.contains('hidden')) renderVehicleHoursTab();
+            if (!document.getElementById('tabProgress').classList.contains('hidden')) renderProgressTab();
             if (!document.getElementById('tabSystem').classList.contains('hidden')) renderSystemAdminTab();
             lucide.createIcons();
+        }
+
+
+        // ---------------------------------------------------------
+        // 13. CẬP NHẬT & BÁO CÁO TIẾN ĐỘ THI CÔNG (ADMIN & TRƯỞNG PHÒNG)
+        // ---------------------------------------------------------
+        function formatNumberVN(num) {
+            const n = Number(num) || 0;
+            return n.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+        }
+
+        function calcProgressMetrics(item) {
+            const plan = Math.max(0, Number(item.planQty) || 0);
+            const done = Math.max(0, Number(item.completedQty) || 0);
+            const remaining = Math.max(0, +(plan - done).toFixed(4));
+            const pct = plan > 0 ? Math.min(100, +((done / plan) * 100).toFixed(1)) : 0;
+            const rawPct = plan > 0 ? +((done / plan) * 100).toFixed(1) : 0;
+            const isOverdue = Boolean(item.deadline && item.deadline < todayStr && rawPct < 100);
+            return { plan, done, remaining, pct, rawPct, isOverdue };
+        }
+
+        function openAddProgressItemModal() {
+            if (!isSystemAdmin()) {
+                showToast('Chỉ Admin hệ thống mới có quyền thêm hạng mục tiến độ.', 'error');
+                return;
+            }
+            document.getElementById('progressItemModalTitle').textContent = 'Thêm Hạng Mục Thi Công Mới';
+            document.getElementById('progressItemForm').reset();
+            document.getElementById('progEditId').value = '';
+            document.getElementById('progInitialDoneWrap').classList.remove('hidden');
+            document.getElementById('progInitDoneInput').value = '0';
+            document.getElementById('progressItemModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openEditProgressItemModal(id) {
+            if (!isSystemAdmin()) return;
+            const item = (state.constructionProgress || []).find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('progressItemModalTitle').textContent = 'Chỉnh Sửa Thông Tin Hạng Mục';
+            document.getElementById('progEditId').value = item.id;
+            document.getElementById('progNameInput').value = item.name || '';
+            document.getElementById('progAssigneeInput').value = item.assignee || '';
+            document.getElementById('progProjectInput').value = item.project || '';
+            document.getElementById('progDeadlineInput').value = item.deadline || '';
+            document.getElementById('progPlanQtyInput').value = item.planQty ?? '';
+            document.getElementById('progUnitInput').value = item.unit || '';
+            document.getElementById('progInitialDoneWrap').classList.add('hidden');
+            document.getElementById('progressItemModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProgressItemModal() {
+            document.getElementById('progressItemModal').classList.add('hidden');
+        }
+
+        function openProgressDailyModal(id) {
+            if (!isSystemAdmin()) {
+                showToast('Chỉ Admin hệ thống mới có quyền cập nhật lũy kế tiến độ.', 'error');
+                return;
+            }
+            const item = (state.constructionProgress || []).find(x => x.id === id);
+            if (!item) return;
+            const m = calcProgressMetrics(item);
+            document.getElementById('progressDailyForm').reset();
+            document.getElementById('dailyProgItemId').value = item.id;
+            document.getElementById('dailyProgItemTitle').textContent = item.name;
+            document.getElementById('dailyProgItemMeta').textContent = `Dự án: ${item.project} • Phụ trách: ${item.assignee} • Deadline: ${formatDisplayDate(item.deadline)}`;
+            document.getElementById('dailyProgPlanText').textContent = `${formatNumberVN(m.plan)} ${item.unit || ''}`;
+            document.getElementById('dailyProgDoneText').textContent = `${formatNumberVN(m.done)} ${item.unit || ''} (${m.rawPct}%)`;
+            document.getElementById('dailyProgRemainText').textContent = `${formatNumberVN(m.remaining)} ${item.unit || ''}`;
+            document.getElementById('dailyProgDateInput').value = todayStr;
+            document.getElementById('dailyProgModeSelect').value = 'add';
+            document.getElementById('dailyProgQtyInput').value = '';
+            updateDailyPreview();
+            document.getElementById('progressDailyModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProgressDailyModal() {
+            document.getElementById('progressDailyModal').classList.add('hidden');
+        }
+
+        function updateDailyPreview() {
+            const id = document.getElementById('dailyProgItemId').value;
+            const item = (state.constructionProgress || []).find(x => x.id === id);
+            const previewEl = document.getElementById('dailyProgPreviewBox');
+            const labelEl = document.getElementById('dailyProgQtyLabel');
+            if (!item || !previewEl) return;
+
+            const mode = document.getElementById('dailyProgModeSelect').value;
+            if (labelEl) {
+                labelEl.textContent = mode === 'add'
+                    ? `Khối lượng thực hiện cộng thêm trong ngày (${item.unit || 'đơn vị'}) *`
+                    : `Tổng khối lượng lũy kế mới đến ngày chọn (${item.unit || 'đơn vị'}) *`;
+            }
+
+            const rawVal = parseFloat(document.getElementById('dailyProgQtyInput').value);
+            const curDone = Number(item.completedQty) || 0;
+            const plan = Number(item.planQty) || 0;
+
+            if (isNaN(rawVal)) {
+                previewEl.textContent = `Hiện tại: Đã thực hiện ${formatNumberVN(curDone)} / ${formatNumberVN(plan)} ${item.unit || ''}`;
+                return;
+            }
+            const nextDone = mode === 'add' ? Math.max(0, +(curDone + rawVal).toFixed(4)) : Math.max(0, +rawVal.toFixed(4));
+            const nextRemain = Math.max(0, +(plan - nextDone).toFixed(4));
+            const nextPct = plan > 0 ? +((nextDone / plan) * 100).toFixed(1) : 0;
+            previewEl.innerHTML = `Dự kiến sau cập nhật: Đã thực hiện <strong class="text-emerald-700">${formatNumberVN(nextDone)} ${escapeHtml(item.unit || '')}</strong> • Còn lại <strong class="text-[#9E1422]">${formatNumberVN(nextRemain)} ${escapeHtml(item.unit || '')}</strong> • Hoàn thành <strong class="text-[#111827]">${nextPct}%</strong>`;
+        }
+
+        function openProgressDetailModal(id) {
+            const item = (state.constructionProgress || []).find(x => x.id === id);
+            if (!item) return;
+            const m = calcProgressMetrics(item);
+            const logs = Array.isArray(item.dailyLogs) ? [...item.dailyLogs].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || '')) : [];
+
+            document.getElementById('progressDetailModalBody').innerHTML = `
+                <div class="p-4 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold text-[#9E1422]">${escapeHtml(item.project)}</div>
+                            <h4 class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(item.name)}</h4>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg font-display font-extrabold text-xs ${m.rawPct >= 100 ? 'bg-emerald-100 text-emerald-800' : m.isOverdue ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
+                            ${m.rawPct}% hoàn thành
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/80 text-[11px]">
+                        <div><span class="text-slate-500 block">Người phụ trách</span><strong class="text-[#111827]">${escapeHtml(item.assignee)}</strong></div>
+                        <div><span class="text-slate-500 block">Deadline</span><strong class="${m.isOverdue ? 'text-rose-700' : 'text-[#111827]'}">${formatDisplayDate(item.deadline)}</strong></div>
+                        <div><span class="text-slate-500 block">Kế hoạch</span><strong class="text-[#111827]">${formatNumberVN(m.plan)} ${escapeHtml(item.unit || '')}</strong></div>
+                        <div><span class="text-slate-500 block">Đã TH / Còn lại</span><strong class="text-emerald-700">${formatNumberVN(m.done)}</strong> / <strong class="text-[#9E1422]">${formatNumberVN(m.remaining)}</strong></div>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-display font-extrabold text-sm text-[#111827] mb-2">Lịch Sử Cập Nhật Lũy Kế Theo Ngày (${logs.length} lần)</h5>
+                    ${logs.length === 0 ? '<p class="text-slate-400 p-4 rounded-xl bg-[#F8F7F5] text-center">Chưa có nhật ký cập nhật theo ngày cho hạng mục này.</p>' : `
+                        <div class="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="bg-[#111827] text-white text-[10.5px] uppercase">
+                                    <tr>
+                                        <th class="px-3 py-2">Ngày</th>
+                                        <th class="px-3 py-2 text-right">Phát sinh ngày</th>
+                                        <th class="px-3 py-2 text-right">Lũy kế</th>
+                                        <th class="px-3 py-2 text-right">% HT</th>
+                                        <th class="px-3 py-2">Ghi chú &amp; Người nhập</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E5E7EB]">
+                                    ${logs.map(lg => {
+                                        const lgPct = m.plan > 0 ? +(((Number(lg.cumulative) || 0) / m.plan) * 100).toFixed(1) : 0;
+                                        return `
+                                            <tr class="hover:bg-[#F8F7F5]">
+                                                <td class="px-3 py-2 font-display font-bold whitespace-nowrap">${formatDisplayDate(lg.date)}</td>
+                                                <td class="px-3 py-2 text-right font-display font-bold ${Number(lg.delta) >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${Number(lg.delta) >= 0 ? '+' : ''}${formatNumberVN(lg.delta)} ${escapeHtml(item.unit || '')}</td>
+                                                <td class="px-3 py-2 text-right font-display font-extrabold text-[#111827]">${formatNumberVN(lg.cumulative)} ${escapeHtml(item.unit || '')}</td>
+                                                <td class="px-3 py-2 text-right font-display font-bold text-[#9E1422]">${lgPct}%</td>
+                                                <td class="px-3 py-2">
+                                                    <div>${escapeHtml(lg.note || '—')}</div>
+                                                    <div class="text-[10px] text-slate-400">${escapeHtml(lg.actor || 'Admin')} • ${lg.at ? new Date(lg.at).toLocaleString('vi-VN') : ''}</div>
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `}
+                </div>
+            `;
+            document.getElementById('progressDetailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProgressDetailModal() {
+            document.getElementById('progressDetailModal').classList.add('hidden');
+        }
+
+        async function deleteProgressItem(id) {
+            if (!isSystemAdmin()) return;
+            const item = (state.constructionProgress || []).find(x => x.id === id);
+            if (!item || !confirm(`Xóa hạng mục "${item.name}" (${item.project})?`)) return;
+            state.constructionProgress = state.constructionProgress.filter(x => x.id !== id);
+            addAuditLog('Xóa hạng mục tiến độ', `${item.name} • ${item.project}`);
+            renderProgressTab();
+            await pushStateToCloud();
+            showToast('Đã xóa hạng mục tiến độ thi công.', 'info');
+        }
+
+        function renderProgressTab() {
+            const role = getActiveUser()?.role;
+            if (!['manager', 'system_admin', 'admin'].includes(role)) return;
+
+            const canEdit = isSystemAdmin();
+            const addBtn = document.getElementById('btnAddProgressItem');
+            if (addBtn) addBtn.classList.toggle('hidden', !canEdit);
+
+            const roleBadge = document.getElementById('progressRoleBadge');
+            const heading = document.getElementById('progressMainHeading');
+            const subDesc = document.getElementById('progressSubDesc');
+            if (roleBadge) {
+                roleBadge.textContent = canEdit ? 'Phân Hệ Admin • Cập Nhật Tiến Độ Thi Công' : 'Báo Cáo Điều Hành Trưởng Phòng • Tiến Độ Thi Công';
+            }
+            if (heading) {
+                heading.textContent = canEdit ? 'Cập Nhật Tiến Độ Thi Công Lũy Kế Theo Ngày' : 'Báo Cáo Chi Tiết Tiến Độ Thi Công Các Dự Án';
+            }
+            if (subDesc) {
+                subDesc.textContent = canEdit
+                    ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Trưởng phòng.'
+                    : 'Trưởng phòng theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
+            }
+
+            const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+
+            // Populate project dropdown
+            const projSel = document.getElementById('progressProjectFilter');
+            if (projSel) {
+                const curProj = projSel.value || 'all';
+                const projects = Array.from(new Set(items.map(i => (i.project || '').trim()).filter(Boolean)));
+                projSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+                projSel.value = projects.includes(curProj) ? curProj : 'all';
+            }
+
+            const projFilter = projSel?.value || 'all';
+            const statusFilter = document.getElementById('progressStatusFilter')?.value || 'all';
+            const searchQ = (document.getElementById('progressSearchInput')?.value || '').trim().toLowerCase();
+
+            const filtered = items.filter(it => {
+                const m = calcProgressMetrics(it);
+                if (projFilter !== 'all' && (it.project || '').trim() !== projFilter) return false;
+                if (statusFilter === 'completed' && m.rawPct < 100) return false;
+                if (statusFilter === 'in_progress' && m.rawPct >= 100) return false;
+                if (statusFilter === 'overdue' && !m.isOverdue) return false;
+                if (searchQ) {
+                    const hay = `${it.name || ''} ${it.assignee || ''} ${it.project || ''}`.toLowerCase();
+                    if (!hay.includes(searchQ)) return false;
+                }
+                return true;
+            });
+
+            // Summary cards (based on filtered list)
+            const totalItems = filtered.length;
+            const completedItems = filtered.filter(it => calcProgressMetrics(it).rawPct >= 100).length;
+            const overdueItems = filtered.filter(it => calcProgressMetrics(it).isOverdue).length;
+            const avgPct = totalItems > 0
+                ? +(filtered.reduce((acc, it) => acc + calcProgressMetrics(it).pct, 0) / totalItems).toFixed(1)
+                : 0;
+
+            const sumCards = document.getElementById('progressSummaryCards');
+            if (sumCards) {
+                sumCards.innerHTML = `
+                    <div class="rounded-xl bg-[#FDF2F3] border border-[#9E1422]/20 p-4">
+                        <div class="text-xs font-bold text-[#9E1422]">Tỷ lệ hoàn thành bình quân</div>
+                        <div class="font-display font-black text-2xl sm:text-3xl text-[#111827] mt-1">${avgPct}%</div>
+                    </div>
+                    <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4">
+                        <div class="text-xs font-bold text-slate-500">Tổng số hạng mục</div>
+                        <div class="font-display font-black text-2xl sm:text-3xl text-[#111827] mt-1">${totalItems} <span class="text-sm font-bold text-slate-500">hạng mục</span></div>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-4">
+                        <div class="text-xs font-bold text-emerald-700">Đã hoàn thành (100%)</div>
+                        <div class="font-display font-black text-2xl sm:text-3xl text-emerald-800 mt-1">${completedItems} <span class="text-sm font-bold">hạng mục</span></div>
+                    </div>
+                    <div class="rounded-xl ${overdueItems > 0 ? 'bg-rose-50 border-rose-200' : 'bg-[#F8F7F5] border-[#E5E7EB]'} p-4">
+                        <div class="text-xs font-bold ${overdueItems > 0 ? 'text-rose-700' : 'text-slate-500'}">Chậm / Quá hạn Deadline</div>
+                        <div class="font-display font-black text-2xl sm:text-3xl ${overdueItems > 0 ? 'text-rose-800' : 'text-[#111827]'} mt-1">${overdueItems} <span class="text-sm font-bold">hạng mục</span></div>
+                    </div>
+                `;
+            }
+
+            const countLbl = document.getElementById('progressCountLabel');
+            if (countLbl) countLbl.textContent = `Hiển thị ${filtered.length} / ${items.length} hạng mục`;
+
+            const tbody = document.getElementById('progressTableBody');
+            if (tbody) {
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-400 font-medium">${items.length === 0 ? 'Chưa có hạng mục tiến độ thi công nào. Admin bấm "+ Thêm Hạng Mục Mới" để bắt đầu.' : 'Không có hạng mục nào phù hợp với bộ lọc.'}</td></tr>`;
+                } else {
+                    tbody.innerHTML = filtered.map((it, idx) => {
+                        const m = calcProgressMetrics(it);
+                        const barColor = m.rawPct >= 100 ? 'bg-emerald-500' : m.isOverdue ? 'bg-rose-600' : 'bg-[#9E1422]';
+                        return `
+                            <tr class="hover:bg-[#F8F7F5]">
+                                <td class="px-3 py-3 text-center font-display font-bold text-slate-500">${idx + 1}</td>
+                                <td class="px-3.5 py-3">
+                                    <div class="font-bold text-[#111827]">${escapeHtml(it.name)}</div>
+                                    ${it.lastUpdatedDate ? `<div class="text-[10.5px] text-slate-400 mt-0.5">Cập nhật gần nhất: ${formatDisplayDate(it.lastUpdatedDate)}</div>` : ''}
+                                </td>
+                                <td class="px-3.5 py-3 font-semibold text-slate-700">${escapeHtml(it.assignee)}</td>
+                                <td class="px-3.5 py-3">
+                                    <span class="px-2 py-0.5 rounded-md bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/20 font-bold text-[11px]">${escapeHtml(it.project)}</span>
+                                </td>
+                                <td class="px-3 py-3 font-display whitespace-nowrap">
+                                    <span class="font-bold ${m.isOverdue ? 'text-rose-700' : 'text-[#111827]'}">${formatDisplayDate(it.deadline)}</span>
+                                    ${m.isOverdue ? '<div class="text-[10px] font-extrabold text-rose-600">Quá hạn</div>' : ''}
+                                </td>
+                                <td class="px-3 py-3 text-right font-display font-bold text-[#111827] whitespace-nowrap">${formatNumberVN(m.plan)} <span class="text-[10.5px] font-normal text-slate-500">${escapeHtml(it.unit || '')}</span></td>
+                                <td class="px-3 py-3 text-right font-display font-extrabold text-emerald-700 whitespace-nowrap">${formatNumberVN(m.done)} <span class="text-[10.5px] font-normal text-slate-500">${escapeHtml(it.unit || '')}</span></td>
+                                <td class="px-3 py-3 text-right font-display font-bold text-[#9E1422] whitespace-nowrap">${formatNumberVN(m.remaining)} <span class="text-[10.5px] font-normal text-slate-500">${escapeHtml(it.unit || '')}</span></td>
+                                <td class="px-3.5 py-3">
+                                    <div class="flex items-center justify-between text-[11px] font-display font-extrabold mb-1">
+                                        <span class="${m.rawPct >= 100 ? 'text-emerald-700' : m.isOverdue ? 'text-rose-700' : 'text-[#111827]'}">${m.rawPct}%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                                        <div style="width: ${m.pct}%" class="h-full ${barColor} transition-all"></div>
+                                    </div>
+                                </td>
+                                <td class="px-3.5 py-3 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${canEdit ? `
+                                            <button type="button" onclick="openProgressDailyModal('${it.id}')" title="Cập nhật lũy kế theo ngày"
+                                                class="px-2.5 py-1.5 rounded-lg btn-spa-primary font-display font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer">
+                                                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Lũy kế ngày
+                                            </button>
+                                            <button type="button" onclick="openEditProgressItemModal('${it.id}')" title="Sửa thông tin hạng mục"
+                                                class="p-1.5 rounded-lg bg-[#F8F7F5] hover:bg-slate-200 text-slate-700 border border-[#E5E7EB] cursor-pointer">
+                                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                            <button type="button" onclick="deleteProgressItem('${it.id}')" title="Xóa hạng mục"
+                                                class="p-1.5 rounded-lg text-slate-400 hover:text-[#9E1422] hover:bg-[#FDF2F3] cursor-pointer">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" onclick="openProgressDetailModal('${it.id}')" title="Xem báo cáo chi tiết lũy kế"
+                                            class="px-2.5 py-1.5 rounded-lg bg-white hover:border-[#9E1422] text-[#111827] border border-[#E5E7EB] font-display font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer">
+                                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#9E1422]"></i> Chi tiết
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Project breakdown summary
+            const projSummaryBox = document.getElementById('progressByProjectSummary');
+            if (projSummaryBox) {
+                const grouped = new Map();
+                filtered.forEach(it => {
+                    const key = (it.project || 'Khác').trim();
+                    if (!grouped.has(key)) grouped.set(key, []);
+                    grouped.get(key).push(it);
+                });
+                if (grouped.size === 0) {
+                    projSummaryBox.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-4 text-center">Chưa có dữ liệu dự án.</p>';
+                } else {
+                    projSummaryBox.innerHTML = Array.from(grouped.entries()).map(([projName, list]) => {
+                        const avg = +(list.reduce((s, x) => s + calcProgressMetrics(x).pct, 0) / list.length).toFixed(1);
+                        const doneCnt = list.filter(x => calcProgressMetrics(x).rawPct >= 100).length;
+                        return `
+                            <div class="p-3.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-display font-extrabold text-xs text-[#111827]">${escapeHtml(projName)}</span>
+                                    <span class="font-display font-extrabold text-xs text-[#9E1422]">${avg}%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                                    <div style="width: ${Math.min(100, avg)}%" class="h-full ${avg >= 100 ? 'bg-emerald-500' : 'bg-[#9E1422]'}"></div>
+                                </div>
+                                <div class="text-[11px] text-slate-500 flex justify-between">
+                                    <span>Hoàn thành: <strong>${doneCnt}/${list.length}</strong> hạng mục</span>
+                                    <span>Phụ trách: ${escapeHtml(Array.from(new Set(list.map(x => x.assignee))).join(', '))}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Daily cumulative logs feed
+            const allDailyLogs = [];
+            filtered.forEach(it => {
+                (it.dailyLogs || []).forEach(lg => {
+                    allDailyLogs.push({
+                        ...lg,
+                        itemId: it.id,
+                        itemName: it.name,
+                        project: it.project,
+                        assignee: it.assignee,
+                        unit: it.unit || '',
+                        planQty: it.planQty
+                    });
+                });
+            });
+            allDailyLogs.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || ''));
+
+            const logCountEl = document.getElementById('progressDailyLogCount');
+            if (logCountEl) logCountEl.textContent = `${allDailyLogs.length} bản ghi`;
+
+            const logListEl = document.getElementById('progressDailyHistoryList');
+            if (logListEl) {
+                if (allDailyLogs.length === 0) {
+                    logListEl.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-4 text-center">Chưa có nhật ký cập nhật lũy kế theo ngày.</p>';
+                } else {
+                    logListEl.innerHTML = allDailyLogs.slice(0, 60).map(lg => {
+                        const pct = Number(lg.planQty) > 0 ? +(((Number(lg.cumulative) || 0) / Number(lg.planQty)) * 100).toFixed(1) : 0;
+                        return `
+                            <div onclick="openProgressDetailModal('${lg.itemId}')" class="p-3 rounded-xl bg-[#F8F7F5] hover:bg-[#FDF2F3]/50 border border-[#E5E7EB] transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="px-2 py-0.5 rounded bg-[#111827] text-white font-display font-bold text-[10.5px]">${formatDisplayDate(lg.date)}</span>
+                                        <span class="font-bold text-[#9E1422] text-[11px]">${escapeHtml(lg.project)}</span>
+                                    </div>
+                                    <div class="font-bold text-[#111827] mt-1 truncate">${escapeHtml(lg.itemName)}</div>
+                                    ${lg.note ? `<div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(lg.note)}</div>` : ''}
+                                </div>
+                                <div class="text-left sm:text-right shrink-0 font-display">
+                                    <div class="font-extrabold ${Number(lg.delta) >= 0 ? 'text-emerald-700' : 'text-rose-700'}">
+                                        ${Number(lg.delta) >= 0 ? '+' : ''}${formatNumberVN(lg.delta)} ${escapeHtml(lg.unit)}
+                                    </div>
+                                    <div class="text-[11px] font-bold text-[#111827]">Lũy kế: ${formatNumberVN(lg.cumulative)} (${pct}%)</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            lucide.createIcons({ root: document.getElementById('tabProgress') });
+        }
+
+        function exportProgressXLSX() {
+            if (!window.XLSX) {
+                showToast('Không tải được thư viện Excel. Vui lòng kiểm tra kết nối mạng.', 'error');
+                return;
+            }
+            const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+            if (!items.length) {
+                showToast('Chưa có dữ liệu tiến độ thi công để xuất báo cáo.', 'warning');
+                return;
+            }
+            const summaryRows = items.map((it, idx) => {
+                const m = calcProgressMetrics(it);
+                return {
+                    'STT': idx + 1,
+                    'Tên hạng mục': it.name || '',
+                    'Người phụ trách': it.assignee || '',
+                    'Dự án': it.project || '',
+                    'Deadline': it.deadline || '',
+                    'Đơn vị': it.unit || '',
+                    'Khối lượng kế hoạch': m.plan,
+                    'Đã thực hiện': m.done,
+                    'Còn lại': m.remaining,
+                    'Tỷ lệ % hoàn thành': m.rawPct,
+                    'Cập nhật gần nhất': it.lastUpdatedDate || ''
+                };
+            });
+            const dailyRows = [];
+            items.forEach(it => {
+                (it.dailyLogs || []).forEach(lg => {
+                    const pct = Number(it.planQty) > 0 ? +(((Number(lg.cumulative) || 0) / Number(it.planQty)) * 100).toFixed(1) : 0;
+                    dailyRows.push({
+                        'Ngày cập nhật': lg.date || '',
+                        'Dự án': it.project || '',
+                        'Tên hạng mục': it.name || '',
+                        'Người phụ trách': it.assignee || '',
+                        'Đơn vị': it.unit || '',
+                        'Khối lượng kế hoạch': Number(it.planQty) || 0,
+                        'Phát sinh trong ngày': Number(lg.delta) || 0,
+                        'Lũy kế đến ngày': Number(lg.cumulative) || 0,
+                        'Tỷ lệ % hoàn thành': pct,
+                        'Ghi chú': lg.note || '',
+                        'Người cập nhật': lg.actor || ''
+                    });
+                });
+            });
+            dailyRows.sort((a, b) => (b['Ngày cập nhật'] || '').localeCompare(a['Ngày cập nhật'] || ''));
+
+            const wb = XLSX.utils.book_new();
+            const ws1 = XLSX.utils.json_to_sheet(summaryRows);
+            ws1['!cols'] = Object.keys(summaryRows[0]).map(k => ({ wch: Math.min(36, Math.max(12, k.length + 4)) }));
+            XLSX.utils.book_append_sheet(wb, ws1, 'Tong hop tien do');
+
+            const ws2 = XLSX.utils.json_to_sheet(dailyRows.length ? dailyRows : [{ 'Thông báo': 'Chưa có nhật ký cập nhật theo ngày' }]);
+            if (dailyRows.length) ws2['!cols'] = Object.keys(dailyRows[0]).map(k => ({ wch: Math.min(36, Math.max(14, k.length + 4)) }));
+            XLSX.utils.book_append_sheet(wb, ws2, 'Luy ke theo ngay');
+
+            XLSX.writeFile(wb, `SGC_Bao_cao_tien_do_thi_cong_${getLocalDateStr()}.xlsx`);
+            addAuditLog('Xuất báo cáo tiến độ thi công', `Xuất ${items.length} hạng mục`);
+            pushStateToCloud();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -3634,10 +4512,10 @@
                 try {
                     const passwordHash = await hashPassword(password);
                     state.supervisorUsers.push({id:'sup-'+Date.now(), name, phone:normalizedPhone, project, passwordHash, active:true, createdAt:new Date().toISOString()});
-                    addAuditLog('Tạo tài khoản Giám sát', `${name} (${normalizedPhone})`);
+                    addAuditLog('Tạo tài khoản Khách hàng', `${name} (${normalizedPhone})`);
                     document.getElementById('createSupervisorForm').reset();
                     renderSupervisorUsers(); await pushStateToCloud();
-                    showToast('Đã tạo tài khoản Giám sát. Đăng nhập bằng số điện thoại.', 'success');
+                    showToast('Đã tạo tài khoản Khách hàng. Đăng nhập bằng số điện thoại.', 'success');
                 } catch(err) { showToast(err.message || 'Không thể tạo tài khoản.', 'error'); }
             });
 
@@ -3655,7 +4533,7 @@
                     const passwordHash = await hashPassword(password);
                     const user = {id:'sup-'+Date.now(), name, phone:normalizedPhone, project, passwordHash, active:true, createdAt:new Date().toISOString()};
                     state.supervisorUsers.push(user);
-                    addAuditLog('Giám sát tự đăng ký tài khoản', `${name} (${normalizedPhone})`);
+                    addAuditLog('Khách hàng tự đăng ký tài khoản', `${name} (${normalizedPhone})`);
                     await pushStateToCloud();
                     document.getElementById('supervisorRegisterForm').reset();
                     toggleSupervisorRegistration(false);
@@ -3712,7 +4590,7 @@
                 showToast('Đã từ chối đơn và mở trống khung giờ!', 'warning');
             });
 
-            // Form Giám sát hủy yêu cầu đăng ký xe
+            // Form Khách hàng hủy yêu cầu đăng ký xe
             document.getElementById('supervisorCancelForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const id = state.activeSupervisorCancelId;
@@ -3730,9 +4608,9 @@
                 }
                 b.status = 'cancelled';
                 b.cancelledAt = new Date().toISOString();
-                b.cancelledBy = user.name || 'Giám sát';
+                b.cancelledBy = user.name || 'Khách hàng';
                 b.cancelReason = reason;
-                addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
+                addAuditLog('Khách hàng hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
                 closeSupervisorCancelModal();
                 closeDetailModal();
                 renderAll();
@@ -3763,6 +4641,118 @@
                 closeChangePwdModal();
                 await pushStateToCloud();
                 showToast('Đã đổi mật khẩu Trưởng phòng & đồng bộ lên Firebase!', 'success');
+            });
+
+
+            // Form Thêm / Sửa Hạng Mục Tiến Độ Thi Công
+            document.getElementById('progressItemForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!isSystemAdmin()) {
+                    showToast('Chỉ Admin hệ thống mới được thao tác hạng mục tiến độ.', 'error');
+                    return;
+                }
+                const editId = document.getElementById('progEditId').value.trim();
+                const name = document.getElementById('progNameInput').value.trim();
+                const assignee = document.getElementById('progAssigneeInput').value.trim();
+                const project = document.getElementById('progProjectInput').value.trim();
+                const deadline = document.getElementById('progDeadlineInput').value;
+                const planQty = parseFloat(document.getElementById('progPlanQtyInput').value);
+                const unit = document.getElementById('progUnitInput').value.trim();
+
+                if (!name || !assignee || !project || !deadline || isNaN(planQty) || planQty <= 0) {
+                    showToast('Vui lòng nhập đầy đủ thông tin và khối lượng kế hoạch > 0.', 'error');
+                    return;
+                }
+
+                state.constructionProgress = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+
+                if (editId) {
+                    const item = state.constructionProgress.find(x => x.id === editId);
+                    if (item) {
+                        item.name = name;
+                        item.assignee = assignee;
+                        item.project = project;
+                        item.deadline = deadline;
+                        item.planQty = planQty;
+                        item.unit = unit;
+                        addAuditLog('Sửa hạng mục tiến độ', `${name} • ${project}`);
+                    }
+                } else {
+                    const initDone = Math.max(0, parseFloat(document.getElementById('progInitDoneInput').value) || 0);
+                    const newItem = {
+                        id: 'prog-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6),
+                        name,
+                        assignee,
+                        project,
+                        deadline,
+                        planQty,
+                        unit,
+                        completedQty: initDone,
+                        lastUpdatedDate: initDone > 0 ? todayStr : '',
+                        createdAt: new Date().toISOString(),
+                        dailyLogs: initDone > 0 ? [{
+                            id: 'plog-' + Date.now(),
+                            date: todayStr,
+                            delta: initDone,
+                            cumulative: initDone,
+                            note: 'Khởi tạo khối lượng đã thực hiện ban đầu',
+                            actor: getActiveUser()?.name || 'Admin hệ thống',
+                            at: new Date().toISOString()
+                        }] : []
+                    };
+                    state.constructionProgress.push(newItem);
+                    addAuditLog('Thêm hạng mục tiến độ', `${name} • ${project} (${planQty} ${unit})`);
+                }
+
+                closeProgressItemModal();
+                renderProgressTab();
+                await pushStateToCloud();
+                showToast(editId ? 'Đã cập nhật thông tin hạng mục!' : 'Đã thêm hạng mục tiến độ thi công mới!', 'success');
+            });
+
+            // Form Cập Nhật Lũy Kế Theo Ngày
+            document.getElementById('progressDailyForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!isSystemAdmin()) {
+                    showToast('Chỉ Admin hệ thống mới được cập nhật lũy kế tiến độ.', 'error');
+                    return;
+                }
+                const id = document.getElementById('dailyProgItemId').value;
+                const item = (state.constructionProgress || []).find(x => x.id === id);
+                if (!item) return;
+
+                const date = document.getElementById('dailyProgDateInput').value;
+                const mode = document.getElementById('dailyProgModeSelect').value;
+                const rawQty = parseFloat(document.getElementById('dailyProgQtyInput').value);
+                const note = document.getElementById('dailyProgNoteInput').value.trim();
+
+                if (!date || isNaN(rawQty)) {
+                    showToast('Vui lòng chọn ngày và nhập số lượng hợp lệ.', 'error');
+                    return;
+                }
+
+                const prevDone = Number(item.completedQty) || 0;
+                const nextDone = mode === 'add' ? Math.max(0, +(prevDone + rawQty).toFixed(4)) : Math.max(0, +rawQty.toFixed(4));
+                const delta = +(nextDone - prevDone).toFixed(4);
+
+                item.completedQty = nextDone;
+                item.lastUpdatedDate = date;
+                item.dailyLogs = Array.isArray(item.dailyLogs) ? item.dailyLogs : [];
+                item.dailyLogs.push({
+                    id: 'plog-' + Date.now() + '-' + Math.random().toString(16).slice(2, 5),
+                    date,
+                    delta,
+                    cumulative: nextDone,
+                    note,
+                    actor: getActiveUser()?.name || 'Admin hệ thống',
+                    at: new Date().toISOString()
+                });
+
+                addAuditLog('Cập nhật lũy kế tiến độ', `${item.name} (${formatDisplayDate(date)}): ${delta >= 0 ? '+' : ''}${delta} → Lũy kế ${nextDone}/${item.planQty} ${item.unit || ''}`);
+                closeProgressDailyModal();
+                renderProgressTab();
+                await pushStateToCloud();
+                showToast(`Đã cập nhật lũy kế ngày ${formatDisplayDate(date)} cho "${item.name}"!`, 'success');
             });
 
             // Khởi chạy đồng bộ Firebase, sau đó khôi phục phiên đăng nhập nếu còn hợp lệ.
