@@ -682,6 +682,7 @@
                             <option value="approved">Đã duyệt (Có lệnh QR)</option>
                             <option value="pending">Chờ duyệt</option>
                             <option value="rejected">Từ chối</option>
+                            <option value="cancelled">Đã hủy</option>
                         </select>
                     </div>
                     <div class="lg:col-span-2">
@@ -926,7 +927,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
               <div><label class="block text-xs font-bold mb-1">Từ ngày</label><input type="date" id="systemFromDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
               <div><label class="block text-xs font-bold mb-1">Đến ngày</label><input type="date" id="systemToDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
-              <div><label class="block text-xs font-bold mb-1">Trạng thái</label><select id="systemStatusFilter" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="approved">Đã duyệt</option><option value="rejected">Từ chối</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">Trạng thái</label><select id="systemStatusFilter" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="approved">Đã duyệt</option><option value="rejected">Từ chối</option><option value="cancelled">Đã hủy</option></select></div>
             </div>
             <div class="flex flex-wrap gap-2 mt-3"><button type="button" onclick="renderSystemAdminTab()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Lọc dữ liệu</button><button type="button" onclick="resetSystemFilters()" class="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-bold">Bỏ lọc</button></div>
             <div class="overflow-x-auto mt-4 border border-[#E5E7EB] rounded-xl"><table class="w-full text-left min-w-[1050px]"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Người đăng ký</th><th class="p-3">Dự án</th><th class="p-3">Xe / lái xe</th><th class="p-3">Lộ trình / mục đích</th><th class="p-3">Trạng thái</th><th class="p-3">Thao tác</th></tr></thead><tbody id="systemBookingsBody" class="divide-y divide-slate-100 text-xs"></tbody></table></div>
@@ -1437,7 +1438,7 @@
                     updatedAt: new Date().toISOString()
                 };
                 const res = await fetch(`${activeCloudDbUrl}.json`, {
-                    method: 'PUT',
+                    method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
@@ -1450,7 +1451,7 @@
                     updateCloudBadge('error', `Lỗi Firebase (${res.status})`);
                     showFirebaseAlert(
                         `Không thể lưu dữ liệu lên Firebase (Lỗi ${res.status})`,
-                        'Vui lòng mở Firebase Console → dự án <strong>dkxe-20a0d</strong> → Realtime Database → tab <strong>Rules</strong> và đặt <code>".read": true, ".write": true</code> rồi nhấn <strong>Publish</strong>.'
+                        'Kiểm tra Firebase Authentication và Realtime Database Rules. Không bật quyền đọc/ghi công khai; cần cấp quyền xác thực phù hợp cho dữ liệu nghiệp vụ và node <code>_transactionLocks</code>.'
                     );
                     return false;
                 }
@@ -1620,6 +1621,51 @@
             return state.vehicles.find(v => v.id === id) || state.vehicles[0];
         }
 
+        // Khóa giao dịch phía Firebase: ETag + If-Match tạo compare-and-swap trên mutex
+        // chung. Mọi client ghi phiếu phải tuân thủ giao thức này để tránh đặt trùng/ghi đè.
+        function getScheduleLockUrl(vehicleId, dateStr) {
+            const safeKey = 'global_booking_mutations'; // Một mutex chung để tránh ghi đè mảng bookings giữa các xe/ngày khác nhau.
+            return `${activeCloudDbUrl}/_transactionLocks/${safeKey}.json`;
+        }
+        async function acquireScheduleLock(vehicleId, dateStr) {
+            const url = getScheduleLockUrl(vehicleId, dateStr);
+            const token = `web-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            for (let attempt = 0; attempt < 6; attempt++) {
+                const read = await fetch(url, { headers: { 'X-Firebase-ETag': 'true' }, cache: 'no-store' });
+                if (!read.ok) throw new Error(`Không đọc được khóa lịch (${read.status}). Kiểm tra Firebase Rules.`);
+                const etag = read.headers.get('ETag');
+                const current = await read.json();
+                const expired = !current || !current.token || !current.expiresAt || Date.now() > current.expiresAt;
+                if (!expired) { await new Promise(r => setTimeout(r, 180 + attempt * 120)); continue; }
+                const write = await fetch(url, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'If-Match': etag || 'null_etag' },
+                    body: JSON.stringify({ token, acquiredAt: Date.now(), expiresAt: Date.now() + 120000 })
+                });
+                if (write.status === 412) continue;
+                if (!write.ok) throw new Error(`Không thể chiếm khóa lịch (${write.status}).`);
+                return { url, token };
+            }
+            throw new Error('Lịch xe đang được một người khác xử lý. Vui lòng tải lại và thử lại sau.');
+        }
+        async function releaseScheduleLock(lock) {
+            if (!lock) return;
+            try {
+                const read = await fetch(lock.url, { headers: { 'X-Firebase-ETag': 'true' }, cache: 'no-store' });
+                if (!read.ok) return;
+                const etag = read.headers.get('ETag');
+                const current = await read.json();
+                if (current?.token !== lock.token) return;
+                await fetch(lock.url, { method: 'DELETE', headers: { 'If-Match': etag || 'null_etag' } });
+            } catch (_) { /* Lease tự hết hạn sau 120 giây nếu client mất kết nối */ }
+        }
+        async function refreshBookingsFromCloud() {
+            const res = await fetch(`${activeCloudDbUrl}.json`, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`Không tải được dữ liệu mới nhất (${res.status}).`);
+            const data = await res.json();
+            if (data && typeof data === 'object') applyCloudPayload(data);
+        }
+
         function findBlockingBooking(vehicleId, dateStr, slotIndex) {
             return state.bookings.find(b =>
                 b.vehicleId === vehicleId &&
@@ -1643,6 +1689,9 @@
             }
             if (status === 'rejected') {
                 return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-bold"><i data-lucide="x-circle" class="w-3 h-3"></i> Từ chối</span>`;
+            }
+            if (status === 'cancelled') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold"><i data-lucide="ban" class="w-3 h-3"></i> Đã hủy</span>`;
             }
             return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold"><i data-lucide="clock-4" class="w-3 h-3"></i> Chờ duyệt</span>`;
         }
@@ -2070,7 +2119,7 @@
 
         function renderDriverScheduleTab() {
             const pillsContainer = document.getElementById('driverQuickVehiclePills');
-            const totalActiveAll = state.bookings.filter(b => b.status !== 'rejected').length;
+            const totalActiveAll = state.bookings.filter(b => b.status !== 'rejected' && b.status !== 'cancelled').length;
 
             let pillsHtml = `
                 <button type="button" onclick="selectDriverVehicleFilter('all')"
@@ -2084,7 +2133,7 @@
             `;
 
             pillsHtml += state.vehicles.map(v => {
-                const count = state.bookings.filter(b => b.vehicleId === v.id && b.status !== 'rejected').length;
+                const count = state.bookings.filter(b => b.vehicleId === v.id && b.status !== 'rejected' && b.status !== 'cancelled').length;
                 const active = state.driverFilterVehicle === v.id;
                 return `
                     <button type="button" onclick="selectDriverVehicleFilter('${v.id}')"
@@ -2118,7 +2167,7 @@
                 document.getElementById('bannerStatPending').textContent = pendingList.length;
 
                 const upcoming = vBookings
-                    .filter(b => b.status !== 'rejected' && b.date >= todayStr)
+                    .filter(b => b.status !== 'rejected' && b.status !== 'cancelled' && b.date >= todayStr)
                     .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots))[0];
 
                 document.getElementById('bannerNextTrip').innerHTML = upcoming
@@ -2654,6 +2703,8 @@
                     <div><strong>Dự án:</strong> ${escapeHtml(b.project)}</div>
                     <div><strong>Hành trình:</strong> ${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
                     <div><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
+                    ${b.rejectReason ? `<div class="text-rose-700"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason)}</div>` : ''}
+                    ${b.cancelReason ? `<div class="text-amber-700"><strong>Lý do hủy:</strong> ${escapeHtml(b.cancelReason)}</div>` : ''}
                 </div>
             `;
 
@@ -2663,7 +2714,7 @@
                     class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
                     <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
                 </button>
-                ${b.status === 'pending' ? `
+                ${b.status === 'pending' && getActiveUser()?.role === 'supervisor' && b.requesterUserId === getActiveUser()?.id ? `
                     <button type="button" onclick="cancelPendingBooking('${b.id}')"
                         class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
                         Hủy đơn chờ duyệt
@@ -2681,11 +2732,23 @@
         }
 
         async function cancelPendingBooking(id) {
-            state.bookings = state.bookings.filter(b => b.id !== id);
+            const b = state.bookings.find(x => x.id === id);
+            const user = getActiveUser();
+            if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
+                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error'); return;
+            }
+            const reason = prompt('Lý do hủy yêu cầu (bắt buộc):');
+            if (reason === null) return;
+            if (!reason.trim()) { showToast('Vui lòng nhập lý do hủy.', 'error'); return; }
+            b.status = 'cancelled';
+            b.cancelledAt = new Date().toISOString();
+            b.cancelledBy = user.name || 'Giám sát';
+            b.cancelReason = reason.trim();
+            addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason.trim()}`);
             closeDetailModal();
             renderAll();
-            await pushStateToCloud();
-            showToast('Đã hủy đơn chờ duyệt và mở trống khung giờ!', 'success');
+            const saved = await pushStateToCloud();
+            showToast(saved ? 'Đã hủy yêu cầu; lịch sử được giữ lại và khung giờ đã mở.' : 'Đã cập nhật cục bộ; đồng bộ đám mây chưa thành công.', saved ? 'success' : 'error');
         }
 
         function openChangePwdModal() {
@@ -2825,7 +2888,7 @@
             }
             const v = getVehicleById(vehicleId);
             if (!v) return;
-            const hasActiveBookings = state.bookings.some(b => b.vehicleId === vehicleId && b.status !== 'rejected');
+            const hasActiveBookings = state.bookings.some(b => b.vehicleId === vehicleId && b.status !== 'rejected' && b.status !== 'cancelled');
             const confirmMsg = hasActiveBookings
                 ? `Xe "${v.name}" hiện đang có phiếu đăng ký lịch chạy. Bạn có chắc chắn muốn xóa xe này khỏi danh mục không?`
                 : `Bạn có chắc chắn muốn xóa xe "${v.name}" khỏi danh mục đội xe không?`;
@@ -3009,27 +3072,69 @@
         function exportBookingsXLSX() {
             if (!isSystemAdmin()) return;
             if (!window.XLSX) { showToast('Không tải được thư viện Excel. Kiểm tra kết nối Internet rồi thử lại.', 'error'); return; }
-            const rows = getSystemFilteredBookings().map(b => {
-                const v = getVehicleById(b.vehicleId);
+            const filtered = getSystemFilteredBookings();
+            const vehicleMap = new Map(state.vehicles.map(v => [v.id, v]));
+            const statusText = b => ({pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Từ chối',cancelled:'Đã hủy'}[b.status] || b.status || '');
+            const detailRows = filtered.map(b => {
+                const v = vehicleMap.get(b.vehicleId) || {};
+                const slots = Array.isArray(b.slots) ? b.slots : [];
                 return {
-                    'Mã phiếu': b.dispatchCode || b.id, 'Ngày đăng ký': b.date || '',
-                    'Giờ đăng ký': getSlotRangeText(b.slots), 'Số khung 30 phút': Array.isArray(b.slots) ? b.slots.length : 0,
-                    'Người đăng ký': b.requester || '', 'Số điện thoại': b.requesterPhone || '',
-                    'Dự án': b.project || '', 'Xe': v.name || '', 'Biển số': v.plate || '',
-                    'Lái xe': v.driver || '', 'SĐT lái xe': v.phone || '',
-                    'Điểm đi': b.fromLocation || '', 'Điểm đến': b.toLocation || '',
-                    'Mục đích': b.purpose || '', 'Trạng thái': b.status === 'approved' ? 'Đã duyệt' : b.status === 'rejected' ? 'Từ chối' : 'Chờ duyệt',
-                    'Lý do từ chối': b.rejectReason || '', 'Thời điểm tạo phiếu': b.createdAt || '',
-                    'Người duyệt / từ chối': b.approvedBy || b.rejectedBy || '', 'Thời điểm xử lý': b.approvedAt || b.rejectedAt || ''
+                    'Mã phiếu': b.dispatchCode || b.id, 'Ngày điều xe': b.date || '',
+                    'Khung giờ': getSlotRangeText(slots), 'Số khung 30 phút': slots.length, 'Tổng giờ đăng ký': slots.length * 0.5,
+                    'Người đăng ký': b.requester || '', 'Số điện thoại': b.requesterPhone || '', 'Dự án': b.project || '',
+                    'Xe': v.name || '', 'Biển số': v.plate || '', 'Lái xe': v.driver || '', 'SĐT lái xe': v.phone || '',
+                    'Điểm đi': b.fromLocation || '', 'Điểm đến': b.toLocation || '', 'Mục đích': b.purpose || '',
+                    'Trạng thái': statusText(b), 'Lý do từ chối': b.rejectReason || '', 'Lý do hủy': b.cancelReason || '',
+                    'Thời điểm tạo': b.createdAt || '', 'Người xử lý': b.approvedBy || b.rejectedBy || b.cancelledBy || '',
+                    'Thời điểm xử lý': b.approvedAt || b.rejectedAt || b.cancelledAt || ''
                 };
             });
-            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{'Thông tin':'Không có dữ liệu trong khoảng lọc'}]);
-            ws['!cols'] = Object.keys(rows[0] || {'Thông tin':''}).map(k => ({wch: Math.min(32, Math.max(14, k.length + 4))}));
-            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Chi tiet dang ky');
+            const approved = filtered.filter(b => b.status === 'approved');
+            const rejected = filtered.filter(b => b.status === 'rejected');
+            const cancelled = filtered.filter(b => b.status === 'cancelled');
+            const totalSlots = approved.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
+            const operationRows = [{
+                'Từ ngày lọc': document.getElementById('systemFromDate')?.value || 'Tất cả',
+                'Đến ngày lọc': document.getElementById('systemToDate')?.value || 'Tất cả',
+                'Tổng yêu cầu': filtered.length, 'Chờ duyệt': filtered.filter(b=>b.status==='pending').length,
+                'Đã duyệt': approved.length, 'Từ chối': rejected.length, 'Đã hủy': cancelled.length,
+                'Tỷ lệ duyệt (%)': filtered.length ? +(approved.length / filtered.length * 100).toFixed(1) : 0,
+                'Tổng khung 30 phút đã duyệt': totalSlots, 'Tổng giờ xe đã duyệt': totalSlots * 0.5
+            }];
+            const vehicleRows = state.vehicles.map(v => {
+                const list = filtered.filter(b => b.vehicleId === v.id);
+                const ok = list.filter(b => b.status === 'approved');
+                const slots = ok.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
+                const pending = list.filter(b=>b.status==='pending').length;
+                const no = list.filter(b=>b.status==='rejected').length;
+                const cancelledCount = list.filter(b=>b.status==='cancelled').length;
+                return {'Xe':v.name || '', 'Biển số':v.plate || '', 'Lái xe':v.driver || '', 'Số yêu cầu':list.length,
+                    'Số chuyến duyệt':ok.length, 'Chờ duyệt':pending, 'Từ chối':no, 'Đã hủy':cancelledCount,
+                    'Khung giờ hoạt động':slots, 'Giờ hoạt động':slots*0.5,
+                    'Tỷ lệ duyệt (%)':list.length ? +(ok.length/list.length*100).toFixed(1) : 0};
+            });
+            const tripRows = approved.sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(b => {
+                const v = vehicleMap.get(b.vehicleId) || {};
+                return {'Ngày':b.date || '', 'Giờ':getSlotRangeText(b.slots), 'Mã lệnh':b.dispatchCode || b.id,
+                    'Xe':v.name || '', 'Biển số':v.plate || '', 'Tài xế':v.driver || '', 'Người yêu cầu':b.requester || '',
+                    'Dự án':b.project || '', 'Điểm đi':b.fromLocation || '', 'Điểm đến':b.toLocation || '',
+                    'Mục đích':b.purpose || '', 'Số giờ':(Array.isArray(b.slots)?b.slots.length:0)*0.5,
+                    'Người duyệt':b.approvedBy || '', 'Thời điểm duyệt':b.approvedAt || ''};
+            });
             const logRows = (state.auditLogs || []).map(x => ({'Thời điểm':x.at,'Người thao tác':x.actor,'Vai trò':x.role,'Tác vụ':x.action,'Chi tiết':x.detail}));
-            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows.length ? logRows : [{'Thông tin':'Chưa có nhật ký'}]), 'Nhat ky tac vu');
-            XLSX.writeFile(wb, `SGC_Dang_ky_xe_${getLocalDateStr()}.xlsx`);
-            addAuditLog('Xuất báo cáo Excel', `Xuất ${rows.length} phiếu đăng ký theo bộ lọc hiện tại`);
+            const wb = XLSX.utils.book_new();
+            const addSheet = (rows, name, fallback) => {
+                const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{'Thông tin':fallback}]);
+                if (rows.length) ws['!cols'] = Object.keys(rows[0]).map(k => ({wch:Math.min(36,Math.max(14,k.length+4))}));
+                XLSX.utils.book_append_sheet(wb, ws, name);
+            };
+            addSheet(operationRows, 'Tong quan van hanh', 'Không có dữ liệu');
+            addSheet(vehicleRows, 'Hieu suat tung xe', 'Chưa có dữ liệu xe');
+            addSheet(tripRows, 'Lich su dieu xe', 'Chưa có chuyến đã duyệt');
+            addSheet(detailRows, 'Chi tiet yeu cau', 'Không có dữ liệu trong bộ lọc');
+            addSheet(logRows, 'Nhat ky tac vu', 'Chưa có nhật ký');
+            XLSX.writeFile(wb, `SGC_Bao_cao_van_hanh_dieu_xe_${getLocalDateStr()}.xlsx`);
+            addAuditLog('Xuất báo cáo Excel vận hành', `Xuất ${filtered.length} yêu cầu; ${approved.length} chuyến đã duyệt; ${totalSlots*0.5} giờ hoạt động`);
             pushStateToCloud();
         }
 
@@ -3070,57 +3175,61 @@
                 renderMonthlyCalendar();
             });
 
-            // Gửi phiếu đăng ký xe (lấy trực tiếp xe, ngày & khung giờ từ Lịch + Bảng chống trùng)
+            // Gửi phiếu: khóa giao dịch trên Firebase trước khi kiểm tra xung đột.
             document.getElementById('bookingForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const vehicleId = state.selection.vehicleId;
                 const dateStr = state.selectedDate;
                 const slots = [...state.selection.slots].sort((a, b) => a - b);
-
                 if (!vehicleId || slots.length === 0) {
                     showToast('Vui lòng chọn Ngày trên lịch và bấm chọn Xe + Khung giờ ở bảng chống trùng!', 'error');
-                    scrollToMatrix();
-                    return;
+                    scrollToMatrix(); return;
                 }
-
-                const conflict = slots.find(s => findBlockingBooking(vehicleId, dateStr, s));
-                if (conflict !== undefined) {
-                    showToast(`Khung giờ ${TIME_SLOTS[conflict].label} đã có người đặt trước!`, 'error');
-                    return;
-                }
-
                 const btn = document.getElementById('btnSubmitBooking');
                 btn.disabled = true;
-
-                const newBooking = {
-                    id: 'bk-' + Date.now(),
-                    dispatchCode: 'SGC-' + String(Math.floor(10000 + Math.random() * 90000)),
-                    status: 'pending',
-                    vehicleId,
-                    date: dateStr,
-                    slots,
-                    requester: document.getElementById('inputRequester').value.trim(),
-                    requesterUserId: getActiveUser()?.role === 'supervisor' ? getActiveUser().id : '',
-                    requesterPhone: document.getElementById('inputRequesterPhone').value.trim(),
-                    project: document.getElementById('inputProject').value.trim(),
-                    fromLocation: document.getElementById('inputFrom').value.trim(),
-                    toLocation: document.getElementById('inputTo').value.trim(),
-                    purpose: document.getElementById('inputPurpose').value.trim(),
-                    createdAt: new Date().toISOString(),
-                    rejectReason: ''
-                };
-
-                state.bookings.push(newBooking);
-                addAuditLog('Tạo phiếu đăng ký', `${newBooking.requester || ''} • ${newBooking.date || ''} • ${newBooking.project || ''}`);
-                document.getElementById('bookingForm').reset();
-                applyRoleAccess();
-                state.selection = { vehicleId: '', slots: [] };
-                syncSelectionToFormUI();
-                renderAll();
-
-                await pushStateToCloud();
-                btn.disabled = false;
-                showToast('Đã gửi phiếu đăng ký lên Firebase! Trạng thái: Chờ Trưởng phòng duyệt.', 'success');
+                btn.querySelector('span').textContent = 'Đang khóa lịch & kiểm tra...';
+                let scheduleLock = null;
+                try {
+                    if (!activeCloudDbUrl) throw new Error('Chưa cấu hình Firebase Realtime Database; không thể bảo đảm khóa giao dịch phía máy chủ.');
+                    scheduleLock = await acquireScheduleLock(vehicleId, dateStr);
+                    await refreshBookingsFromCloud();
+                    const conflict = slots.find(slot => findBlockingBooking(vehicleId, dateStr, slot));
+                    if (conflict !== undefined) {
+                        throw new Error(`Khung giờ ${TIME_SLOTS[conflict].label} vừa được người khác đăng ký. Vui lòng chọn khung giờ khác.`);
+                    }
+                    const newBooking = {
+                        id: 'bk-' + Date.now() + '-' + Math.random().toString(16).slice(2,6),
+                        dispatchCode: 'SGC-' + String(Math.floor(10000 + Math.random() * 90000)),
+                        status: 'pending', vehicleId, date: dateStr, slots,
+                        requester: document.getElementById('inputRequester').value.trim(),
+                        requesterUserId: getActiveUser()?.role === 'supervisor' ? getActiveUser().id : '',
+                        requesterPhone: document.getElementById('inputRequesterPhone').value.trim(),
+                        project: document.getElementById('inputProject').value.trim(),
+                        fromLocation: document.getElementById('inputFrom').value.trim(),
+                        toLocation: document.getElementById('inputTo').value.trim(),
+                        purpose: document.getElementById('inputPurpose').value.trim(),
+                        createdAt: new Date().toISOString(), rejectReason: ''
+                    };
+                    state.bookings.push(newBooking);
+                    addAuditLog('Tạo phiếu đăng ký', `${newBooking.requester} • ${newBooking.date} • ${newBooking.project}`);
+                    const saved = await pushStateToCloud();
+                    if (!saved) {
+                        state.bookings = state.bookings.filter(x => x.id !== newBooking.id);
+                        throw new Error('Không lưu được phiếu lên Firebase; yêu cầu chưa được xác nhận.');
+                    }
+                    document.getElementById('bookingForm').reset();
+                    applyRoleAccess(); state.selection = { vehicleId: '', slots: [] };
+                    syncSelectionToFormUI(); renderAll();
+                    showToast('Đã đăng ký thành công. Khung giờ đã được khóa và phiếu đang chờ duyệt.', 'success');
+                } catch (err) {
+                    showToast(err.message || 'Không thể hoàn tất giao dịch đặt xe.', 'error');
+                    await refreshBookingsFromCloud().catch(() => {});
+                    renderAll();
+                } finally {
+                    await releaseScheduleLock(scheduleLock);
+                    btn.disabled = false;
+                    btn.querySelector('span').textContent = 'Đăng ký xe';
+                }
             });
 
             // Bộ lọc Tab Danh Sách & Lịch Tài Xế
