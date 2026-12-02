@@ -169,19 +169,19 @@
             </svg>
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">PHÒNG THIẾT KẾ DỊCH VỤ SGC</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
         <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Trưởng phòng →</span></button>
-          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
-          <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài Công ty</div><p class="text-xs text-slate-500 mt-1">Vào thẳng trang đăng ký thuê/đặt xe và tra cứu kết quả phê duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
-          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
-          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin hệ thống</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, theo dõi tác vụ, đặt lại mật khẩu và xuất Excel.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
+          <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài công ty</div><p class="text-xs text-slate-500 mt-1">Vào thẳng trang đăng ký thuê/đặt xe và tra cứu kết quả phê duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản nội bộ để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Quản lý phòng TKDV duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
+          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phòng TKDV</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe, theo dõi tiến độ và thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
+          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, cập nhật tiến độ thi công, quản trị tài khoản và xuất Excel.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
-        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
+        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
         <div class="text-center pt-2">
           <span class="text-xs text-slate-500">Chưa có tài khoản?</span>
-          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Khách hàng</button>
+          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Khách hàng nội bộ SGC</button>
         </div>
         <div id="supervisorRegisterPanel" class="hidden border-t border-[#E5E7EB] pt-4 mt-3">
-          <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Khách hàng</h3>
+          <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Khách hàng nội bộ SGC</h3>
           <p class="text-xs text-slate-500 mb-3">Số điện thoại sẽ được dùng làm tài khoản đăng nhập.</p>
           <form id="supervisorRegisterForm" class="space-y-3">
             <div><label class="block text-xs font-bold mb-1" for="registerSupervisorName">Họ và tên *</label><input id="registerSupervisorName" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập họ và tên"></div>
@@ -193,8 +193,8 @@
           <div class="text-center mt-3"><button type="button" onclick="toggleSupervisorRegistration(false)" class="text-xs text-slate-500 hover:text-[#9E1422]">Quay lại đăng nhập</button></div>
         </div>
       </div>
-        <div id="managerAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Trưởng phòng</div><p class="text-xs text-slate-500 mt-1 mb-4">Tài khoản xử lý phê duyệt và điều hành đội xe.</p><form id="managerAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="managerAccessPassword">Mật khẩu Trưởng phòng</label><input id="managerAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Trưởng phòng"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Trưởng phòng</button></form></div>
-        <div id="systemAdminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin hệ thống</div><p class="text-xs text-slate-500 mt-1 mb-4">Quyền quản trị toàn hệ thống.</p><form id="systemAdminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="systemAdminAccessPassword">Mật khẩu Admin</label><input id="systemAdminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Admin"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Admin hệ thống</button></form></div>
+        <div id="managerAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Quản lý phòng TKDV</div><p class="text-xs text-slate-500 mt-1 mb-4">Tài khoản xử lý phê duyệt và điều hành đội xe.</p><form id="managerAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="managerAccessPassword">Mật khẩu Quản lý phòng TKDV</label><input id="managerAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Quản lý phòng TKDV"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Quản lý phòng TKDV</button></form></div>
+        <div id="systemAdminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin</div><p class="text-xs text-slate-500 mt-1 mb-4">Quyền quản trị toàn hệ thống.</p><form id="systemAdminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="systemAdminAccessPassword">Mật khẩu Admin</label><input id="systemAdminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Admin"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Admin</button></form></div>
         <p class="text-center text-[11px] text-slate-400 mt-6">SGC Fleet • Phòng TKDV SGC</p>
       </div></div>
     </div>
@@ -318,7 +318,7 @@
                     <button type="button" id="navTabApprove" onclick="switchMainTab('approve')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Duyệt Lịch (Trưởng Phòng)</span>
+                        <span>Duyệt Lịch (Quản Lý Phòng TKDV)</span>
                         <span id="pendingBadgeCount" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
                     </button>
 
@@ -338,7 +338,7 @@
                         <span>Tiến Độ Thi Công</span>
                     </button>
                     <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
-                        <i data-lucide="settings" class="w-4 h-4"></i><span>Admin hệ thống</span>
+                        <i data-lucide="settings" class="w-4 h-4"></i><span>Admin</span>
                     </button>
                 </nav>
             </div>
@@ -850,7 +850,7 @@
                 </div>
                 <div>
                     <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Khu Vực Phê Duyệt Nội Bộ</span>
-                    <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Xác Thực Trưởng Phòng TKDV</h2>
+                    <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Xác Thực Quản Lý Phòng TKDV</h2>
                     <p class="text-xs text-slate-500 mt-1">
                         Nhập mật khẩu quản trị để duyệt phiếu đăng ký xe, cấp mã lệnh QR hoặc thu hồi lịch.
                     </p>
@@ -858,7 +858,7 @@
 
                 <form id="adminLoginForm" class="space-y-3.5 text-left">
                     <div>
-                        <label for="adminPwdInput" class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu Trưởng phòng</label>
+                        <label for="adminPwdInput" class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu Quản lý phòng TKDV</label>
                         <div class="relative">
                             <input type="password" id="adminPwdInput" required placeholder="Nhập mật khẩu quản trị..."
                                 class="w-full px-4 py-3 pr-11 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-sm font-bold text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422]">
@@ -881,7 +881,7 @@
                 <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <span class="text-[11px] font-display font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">
-                            Đã xác thực Trưởng Phòng
+                            Đã xác thực Quản Lý Phòng TKDV
                         </span>
                         <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#111827] mt-1">
                             Phê Duyệt Yêu Cầu &amp; Cấp Lệnh Điều Xe
@@ -992,7 +992,7 @@
                 <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
                 <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Khách hàng</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Khách hàng đăng nhập bằng số điện thoại và mật khẩu riêng.</p></div>
+                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Khách hàng nội bộ SGC</h3><p class="text-xs text-slate-500 mt-1">Quản lý phòng TKDV tạo, khóa hoặc xóa tài khoản. Mỗi Khách hàng nội bộ SGC đăng nhập bằng số điện thoại và mật khẩu riêng.</p></div>
                   <form id="createSupervisorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorName">Họ và tên *</label><input id="newSupervisorName" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
@@ -1001,7 +1001,7 @@
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorPassword">Mật khẩu *</label><input id="newSupervisorPassword" type="password" minlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
                     <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-sm">+ Tạo tài khoản</button></div>
                   </form>
-                  <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Khách hàng</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
+                  <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Khách hàng nội bộ SGC</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
                 </div>
             </div>
         </section>
@@ -1009,7 +1009,7 @@
         <section id="tabHours" class="hidden space-y-5 animate-fade-up">
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Thống kê giờ xe chạy</h2><p class="text-xs text-slate-500 mt-1">Tính theo các phiếu đã được Trưởng phòng duyệt; mỗi khung giờ đăng ký tương đương 30 phút.</p></div>
+              <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Thống kê giờ xe chạy</h2><p class="text-xs text-slate-500 mt-1">Tính theo các phiếu đã được Quản lý phòng TKDV duyệt; mỗi khung giờ đăng ký tương đương 30 phút.</p></div>
               <div class="flex flex-wrap gap-2">
                 <select id="hoursPeriod" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="week">Tuần này</option><option value="month" selected>Tháng này</option></select>
                 <select id="hoursVehicle" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="all">Tất cả xe</option></select>
@@ -1058,9 +1058,9 @@
                 <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 font-display font-extrabold text-[10px] uppercase">Trưởng phòng</span>
+                      <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 font-display font-extrabold text-[10px] uppercase">Quản lý phòng TKDV</span>
                     </div>
-                    <div class="font-bold text-xs text-[#111827] mt-1">Tài khoản Trưởng phòng TKDV</div>
+                    <div class="font-bold text-xs text-[#111827] mt-1">Tài khoản Quản lý phòng TKDV</div>
                     <div class="text-[11px] text-slate-500">Mật khẩu mặc định: <b>sgc2026</b></div>
                   </div>
                   <div class="flex flex-col gap-1.5 shrink-0">
@@ -1072,7 +1072,7 @@
                 <div class="p-3.5 rounded-xl bg-violet-50/70 border border-violet-200 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded bg-violet-200/80 text-violet-950 font-display font-extrabold text-[10px] uppercase">Admin Hệ Thống</span>
+                      <span class="px-2 py-0.5 rounded bg-violet-200/80 text-violet-950 font-display font-extrabold text-[10px] uppercase">Admin</span>
                     </div>
                     <div class="font-bold text-xs text-[#111827] mt-1">Tài khoản Quản trị viên</div>
                     <div class="text-[11px] text-slate-500">Toàn quyền cấu hình &amp; dữ liệu</div>
@@ -1525,7 +1525,7 @@
     <div id="changePwdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
             <div class="px-5 py-4 bg-[#111827] text-white flex items-center justify-between">
-                <h3 class="font-display font-extrabold text-base">Đổi Mật Khẩu Trưởng Phòng</h3>
+                <h3 class="font-display font-extrabold text-base">Đổi Mật Khẩu Quản Lý Phòng TKDV</h3>
                 <button type="button" onclick="closeChangePwdModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -2529,7 +2529,7 @@
                 return;
             }
             if (getActiveUser()?.role === 'manager') {
-                showToast('Tài khoản Trưởng phòng chỉ xem lịch và phê duyệt, không thực hiện đăng ký xe.', 'info');
+                showToast('Tài khoản Quản lý phòng TKDV chỉ xem lịch và phê duyệt, không thực hiện đăng ký xe.', 'info');
                 return;
             }
 
@@ -3337,17 +3337,17 @@
                 bar.classList.add('hidden');
                 return;
             }
-            const displayName = user.name || (user.role === 'manager' ? 'Trưởng phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Lái xe');
+            const displayName = user.name || (user.role === 'manager' ? 'Quản lý phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Lái xe');
             txt.textContent = `Xin chào ${displayName}`;
             if (sub) {
                 sub.textContent = user.role === 'supervisor'
-                    ? `Khách hàng${user.project ? ' • Dự án: ' + user.project : ''}`
+                    ? `Khách hàng nội bộ SGC${user.project ? ' • Dự án: ' + user.project : ''}`
                     : user.role === 'external_customer'
                         ? 'Phân hệ Khách hàng ngoài Công ty • Đăng ký & Xem phê duyệt'
                         : user.role === 'manager'
-                            ? 'Vai trò: Trưởng phòng TKDV'
+                            ? 'Vai trò: Quản lý phòng TKDV'
                             : user.role === 'system_admin'
-                                ? 'Vai trò: Admin hệ thống'
+                                ? 'Vai trò: Admin'
                                 : 'Chế độ xem lịch Lái xe';
             }
             bar.classList.remove('hidden');
@@ -3361,7 +3361,7 @@
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             updateTopGreetingBanner(user);
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
-            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
+            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phòng TKDV thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
         function enterExternalCustomerView() { finishAccess({ id: 'external-' + Date.now(), role: 'external_customer', name: 'Khách hàng ngoài Công ty' }); }
@@ -3444,7 +3444,7 @@
             const submitBtnSpan = document.querySelector('#btnSubmitBooking span');
             if (heroTitle) {
                 heroTitle.textContent = isMgr
-                    ? 'Theo Dõi Lịch Điều Phối Đội Xe — Phòng TKDV SGC (Chế độ Trưởng phòng)'
+                    ? 'Theo Dõi Lịch Điều Phối Đội Xe — Phòng TKDV SGC (Chế độ Quản lý phòng TKDV)'
                     : isSysAdmin
                         ? 'Đăng Ký Sử Dụng Xe (Chế Độ Admin Ngoại Lệ) — Phòng TKDV SGC'
                         : isExt
@@ -3458,7 +3458,7 @@
             }
             if (matDesc) {
                 matDesc.innerHTML = isMgr
-                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm trực tiếp vào các ô chờ duyệt (<i data-lucide="lock" class="w-3 h-3 inline text-amber-700"></i>) trên bảng giờ hoặc dùng khung <strong>Phê Duyệt Nhanh</strong> bên dưới để duyệt ngay.'
+                    ? 'Tài khoản <strong>Quản lý phòng TKDV</strong> được khóa chức năng đăng ký xe. Bấm trực tiếp vào các ô chờ duyệt (<i data-lucide="lock" class="w-3 h-3 inline text-amber-700"></i>) trên bảng giờ hoặc dùng khung <strong>Phê Duyệt Nhanh</strong> bên dưới để duyệt ngay.'
                     : isSysAdmin
                         ? 'Admin hệ thống có quyền chọn khung giờ và lập phiếu <strong>đăng ký ngoại lệ</strong> (hoặc đặt hộ Khách hàng) tại Bước 3 bên dưới.'
                         : 'Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.';
@@ -3813,12 +3813,12 @@
 
         function renderSupervisorUsers() {
             const box = document.getElementById('supervisorUsersList'); if (!box) return;
-            if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Khách hàng.</p>'; return; }
+            if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Khách hàng nội bộ SGC.</p>'; return; }
             box.innerHTML = state.supervisorUsers.map(u => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E5E7EB] bg-[#FCFCFB]"><div><div class="font-bold text-sm text-[#111827]">${escapeHtml(u.name)} <span class="text-xs text-slate-400">(${escapeHtml(u.phone || u.username || '')})</span></div><div class="text-xs text-slate-500">${escapeHtml(u.phone)} • ${escapeHtml(u.project)}</div><div class="text-[10px] mt-1 ${u.active === false ? 'text-rose-600' : 'text-emerald-700'}">${u.active === false ? 'Đã khóa' : 'Đang hoạt động'}</div></div><div class="flex gap-2"><button type="button" onclick="toggleSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">${u.active === false ? 'Mở khóa' : 'Khóa'}</button><button type="button" onclick="deleteSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Xóa</button></div></div>`).join('');
         }
 
         async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; addAuditLog(u.active ? 'Mở khóa tài khoản Khách hàng' : 'Khóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
-        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Khách hàng.','success'); }
+        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Khách hàng nội bộ SGC.','success'); }
 
         async function saveFleetVehicle(vehicleId) {
             const v = getVehicleById(vehicleId);
@@ -4049,7 +4049,7 @@
                             </td>
                         </tr>
                     `;
-                }).join('') : `<tr><td colspan="4" class="p-6 text-center text-slate-400">${(state.supervisorUsers || []).length ? 'Không tìm thấy tài khoản phù hợp.' : 'Chưa có tài khoản Khách hàng nào.'}</td></tr>`;
+                }).join('') : `<tr><td colspan="4" class="p-6 text-center text-slate-400">${(state.supervisorUsers || []).length ? 'Không tìm thấy tài khoản phù hợp.' : 'Chưa có tài khoản Khách hàng nội bộ SGC nào.'}</td></tr>`;
             }
             const logBox = document.getElementById('systemAuditLogList');
             logBox.innerHTML = (state.auditLogs || []).length ? state.auditLogs.slice(0,100).map(log => `<div class="border-b border-slate-100 pb-2"><div class="flex justify-between gap-2"><b class="text-xs">${escapeHtml(log.action)}</b><span class="text-[10px] text-slate-400 whitespace-nowrap">${escapeHtml(new Date(log.at).toLocaleString('vi-VN'))}</span></div><div class="text-[11px] text-slate-600 mt-1">${escapeHtml(log.detail)}</div><div class="text-[10px] text-slate-400">${escapeHtml(log.actor)} • ${escapeHtml(log.role)}</div></div>`).join('') : '<p class="text-xs text-slate-400">Chưa có nhật ký tác vụ mới.</p>';
@@ -4058,7 +4058,7 @@
 
         function openAdminCreateUserModal() {
             if (!isSystemAdmin()) return;
-            document.getElementById('adminUserModalTitle').textContent = 'Tạo Tài Khoản Khách Hàng Mới';
+            document.getElementById('adminUserModalTitle').textContent = 'Tạo Tài Khoản Khách Hàng Nội Bộ SGC Mới';
             document.getElementById('adminUserForm').reset();
             document.getElementById('adminEditUserId').value = '';
             document.getElementById('adminUserPwdLabel').textContent = 'Mật khẩu khởi tạo *';
@@ -4096,8 +4096,8 @@
             document.getElementById('rolePwdForm').reset();
             document.getElementById('rolePwdTarget').value = targetRole;
             document.getElementById('rolePwdModalTitle').textContent = targetRole === 'manager'
-                ? 'Đổi Mật Khẩu Trưởng Phòng'
-                : 'Đổi Mật Khẩu Admin Hệ Thống';
+                ? 'Đổi Mật Khẩu Quản Lý Phòng TKDV'
+                : 'Đổi Mật Khẩu Admin';
             document.getElementById('rolePwdModal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -4122,11 +4122,11 @@
             showToast(`Đã reset mật khẩu ${u.name} về sgc2026.`, 'success');
         }
         async function resetManagerPassword() {
-            if (!isSystemAdmin() || !confirm('Đặt lại mật khẩu Trưởng phòng về sgc2026?')) return;
+            if (!isSystemAdmin() || !confirm('Đặt lại mật khẩu Quản lý phòng TKDV về sgc2026?')) return;
             state.managerPassword = 'sgc2026';
             addAuditLog('Reset mật khẩu Trưởng phòng', 'Mật khẩu Trưởng phòng được đặt lại về sgc2026');
             await pushStateToCloud(); renderSystemAdminTab();
-            showToast('Đã reset mật khẩu Trưởng phòng về sgc2026.', 'success');
+            showToast('Đã reset mật khẩu Quản lý phòng TKDV về sgc2026.', 'success');
         }
         function exportBookingsXLSX() {
             if (!isSystemAdmin()) return;
@@ -4511,7 +4511,7 @@
                     ? 'Phân Hệ Admin • Cập Nhật Tiến Độ Thi Công'
                     : isSup
                         ? 'Khách Hàng Theo Dõi Dự Án • Tiến Độ Thi Công'
-                        : 'Báo Cáo Điều Hành Trưởng Phòng • Tiến Độ Thi Công';
+                        : 'Báo Cáo Điều Hành Quản Lý Phòng TKDV • Tiến Độ Thi Công';
             }
             if (heading) {
                 heading.textContent = canEdit
@@ -4522,10 +4522,10 @@
             }
             if (subDesc) {
                 subDesc.textContent = canEdit
-                    ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Trưởng phòng & Khách hàng.'
+                    ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Quản lý phòng TKDV & Khách hàng nội bộ SGC.'
                     : isSup
-                        ? 'Khách hàng theo dõi khối lượng kế hoạch, lũy kế đã thực hiện, khối lượng còn lại và tỷ lệ % hoàn thành theo thời gian thực.'
-                        : 'Trưởng phòng theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
+                        ? 'Khách hàng nội bộ SGC theo dõi khối lượng kế hoạch, lũy kế đã thực hiện, khối lượng còn lại và tỷ lệ % hoàn thành theo thời gian thực.'
+                        : 'Quản lý phòng TKDV theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
             }
 
             const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
@@ -5192,7 +5192,7 @@
                     finishAccess({id:u.id, role:'supervisor', name:u.name, phone:u.phone, project:u.project});
                 } catch(err) { showToast(err.message || 'Không thể xác thực tài khoản.', 'error'); }
             });
-            document.getElementById('managerAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('managerAccessPassword').value; if(pwd!==state.managerPassword){showToast('Mật khẩu Trưởng phòng không chính xác.','error');return;} document.getElementById('managerAccessForm').reset(); finishAccess({id:'manager',role:'manager',name:'Trưởng phòng TKDV'}); });
+            document.getElementById('managerAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('managerAccessPassword').value; if(pwd!==state.managerPassword){showToast('Mật khẩu Quản lý phòng TKDV không chính xác.','error');return;} document.getElementById('managerAccessForm').reset(); finishAccess({id:'manager',role:'manager',name:'Quản lý phòng TKDV'}); });
             document.getElementById('systemAdminAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('systemAdminAccessPassword').value; if(pwd!==(state.systemAdminPassword || SYSTEM_ADMIN_PWD)){showToast('Mật khẩu Admin không chính xác.','error');return;} document.getElementById('systemAdminAccessForm').reset(); finishAccess({id:'system-admin',role:'system_admin',name:'Admin hệ thống'}); });
             document.getElementById('createSupervisorForm').addEventListener('submit', async e => {
                 e.preventDefault();
@@ -5210,7 +5210,7 @@
                     addAuditLog('Tạo tài khoản Khách hàng', `${name} (${normalizedPhone})`);
                     document.getElementById('createSupervisorForm').reset();
                     renderSupervisorUsers(); await pushStateToCloud();
-                    showToast('Đã tạo tài khoản Khách hàng. Đăng nhập bằng số điện thoại.', 'success');
+                    showToast('Đã tạo tài khoản Khách hàng nội bộ SGC. Đăng nhập bằng số điện thoại.', 'success');
                 } catch(err) { showToast(err.message || 'Không thể tạo tài khoản.', 'error'); }
             });
 
@@ -5335,7 +5335,7 @@
                 addAuditLog('Đổi mật khẩu Trưởng phòng', 'Trưởng phòng tự đổi mật khẩu');
                 closeChangePwdModal();
                 await pushStateToCloud();
-                showToast('Đã đổi mật khẩu Trưởng phòng & đồng bộ lên Firebase!', 'success');
+                showToast('Đã đổi mật khẩu Quản lý phòng TKDV & đồng bộ lên Firebase!', 'success');
             });
 
 
