@@ -246,7 +246,7 @@
                     <button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
                         class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/12 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
                         <i data-lucide="user-check" class="w-4 h-4 text-[#F5C542]"></i>
-                        <span id="headerAdminStatusText" class="hidden sm:inline">Trưởng phòng</span>
+                        <span id="headerAdminStatusText" class="hidden sm:inline">Đăng xuất</span>
                     </button>
 
                     <!-- Badge ngôn ngữ VN-VI giống Sun Phú Quốc Airways -->
@@ -1598,6 +1598,7 @@
             if (data.managerPassword && data.managerPassword !== state.managerPassword) { state.managerPassword = data.managerPassword; changed = true; }
             else if (data.adminPassword && data.adminPassword !== state.managerPassword) { state.managerPassword = data.adminPassword; changed = true; }
             if (Array.isArray(data.auditLogs) && JSON.stringify(state.auditLogs) !== JSON.stringify(data.auditLogs)) { state.auditLogs = data.auditLogs; changed = true; }
+            if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
             hasReceivedInitialCloudPayload = true;
             saveToLocalCache();
             return changed;
@@ -2041,7 +2042,7 @@
 
             const adminStatusTxt = document.getElementById('headerAdminStatusText');
             if (adminStatusTxt) {
-                adminStatusTxt.textContent = isAdminUnlocked() ? 'Trưởng phòng (Đã mở)' : 'Trưởng phòng';
+                adminStatusTxt.textContent = getActiveUser() ? 'Đăng xuất' : 'Đăng nhập';
             }
         }
 
@@ -2205,6 +2206,16 @@
             renderDriverScheduleTab();
         }
 
+        function isOwnSupervisorBooking(b, user) {
+            if (!b || !user || user.role !== 'supervisor') return false;
+            if (b.requesterUserId && b.requesterUserId === user.id) return true;
+            const uPhone = normalizePhone(user.phone || '');
+            const bPhone = normalizePhone(b.requesterPhone || '');
+            if (uPhone && bPhone && uPhone === bPhone) return true;
+            if (!b.requesterUserId && user.name && b.requester && b.requester.trim().toLowerCase() === user.name.trim().toLowerCase()) return true;
+            return false;
+        }
+
         function getFilteredBookings() {
             const monthVal = document.getElementById('filterListMonth').value;
             const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
@@ -2214,7 +2225,7 @@
             return state.bookings
                 .filter(b => {
                     if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
-                    if (activeUser?.role === 'supervisor' && b.requesterUserId !== activeUser.id) return false;
+                    if (activeUser?.role === 'supervisor' && !isOwnSupervisorBooking(b, activeUser)) return false;
                     if (monthVal && !b.date.startsWith(monthVal)) return false;
                     if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
                     if (statusVal !== 'all' && b.status !== statusVal) return false;
@@ -2354,7 +2365,7 @@
                                         ${b.cancelReason ? `<div class="text-rose-700 font-semibold mt-0.5 truncate">Lý do hủy: ${escapeHtml(b.cancelReason)}</div>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
-                                        ${b.status === 'pending' && activeUser?.role === 'supervisor' && b.requesterUserId === activeUser.id ? `
+                                        ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
                                                 <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
@@ -2405,7 +2416,7 @@
                                 <td class="px-3.5 py-3">${renderStatusPill(b.status)}</td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
-                                        ${b.status === 'pending' && activeUser?.role === 'supervisor' && b.requesterUserId === activeUser.id ? `
+                                        ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
                                                 <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy
@@ -2642,7 +2653,7 @@
             setActiveUser(user);
             if (user.role === 'supervisor' || user.role === 'manager') requestBrowserNotificationPermission();
             document.getElementById('accessGate').classList.add('hidden');
-            document.getElementById('headerAdminStatusText').textContent = `Xin chào ${user.name || (user.role === 'manager' ? 'Trưởng phòng' : user.role === 'system_admin' ? 'Admin hệ thống' : 'Lái xe')}`;
+            document.getElementById('headerAdminStatusText').textContent = 'Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
@@ -2663,7 +2674,7 @@
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver);
             ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
-            if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; }
+            if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; document.getElementById('filterListMonth').value=''; }
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
         }
@@ -2849,7 +2860,7 @@
                     class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
                     <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
                 </button>
-                ${b.status === 'pending' && getActiveUser()?.role === 'supervisor' && b.requesterUserId === getActiveUser()?.id ? `
+                ${b.status === 'pending' && isOwnSupervisorBooking(b, getActiveUser()) ? `
                     <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                         class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
                         Hủy yêu cầu
@@ -2869,7 +2880,7 @@
         function openSupervisorCancelModal(id) {
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
-            if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
+            if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
                 showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
                 return;
             }
@@ -3289,7 +3300,7 @@
             applyRoleAccess();
             document.getElementById('heroSelectedDateLabel').textContent = formatDisplayDate(todayStr);
             document.getElementById('gridDateDisplayBadge').textContent = formatDisplayDate(todayStr);
-            document.getElementById('filterListMonth').value = todayStr.slice(0, 7);
+            document.getElementById('filterListMonth').value = getActiveUser()?.role === 'supervisor' ? '' : todayStr.slice(0, 7);
 
             // Điều hướng tháng
             document.getElementById('btnPrevMonth').addEventListener('click', () => {
@@ -3490,7 +3501,7 @@
                 const id = state.activeSupervisorCancelId;
                 const b = state.bookings.find(x => x.id === id);
                 const user = getActiveUser();
-                if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
+                if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
                     showToast('Không thể hủy phiếu này (có thể phiếu đã được duyệt hoặc không thuộc quyền của bạn).', 'error');
                     closeSupervisorCancelModal();
                     return;
