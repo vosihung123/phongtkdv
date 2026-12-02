@@ -365,7 +365,7 @@
                             </span>
                             <span class="text-xs font-medium text-slate-500">Khung giờ chia 30 phút (07:00 – 17:00)</span>
                         </div>
-                        <h1 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-1">
+                        <h1 id="heroMainTitle" class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-1">
                             Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC
                         </h1>
                     </div>
@@ -477,10 +477,10 @@
                             <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bảng Khóa Giờ Chống Trùng</span>
                             <span id="gridDateDisplayBadge" class="px-2.5 py-0.5 rounded-md bg-[#111827] text-white font-display text-xs font-bold">--/--/----</span>
                         </div>
-                        <h2 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
+                        <h2 id="matrixSectionTitle" class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
                             Bước 2: Chọn Xe &amp; Khung Giờ 30 Phút (07:00 – 17:00) Trên Bảng Chống Trùng
                         </h2>
-                        <p class="text-xs text-slate-500">
+                        <p id="matrixSectionDesc" class="text-xs text-slate-500">
                             Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.
                         </p>
                     </div>
@@ -539,8 +539,8 @@
             <div id="bookingFormCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm transition-all duration-300">
                     <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E5E7EB]">
                         <div>
-                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bước 3 • Phiếu Yêu Cầu Điều Xe</span>
-                            <h2 class="font-display font-extrabold text-lg text-[#111827]">Điền Thông Tin Đăng Ký</h2>
+                            <span id="bookingFormStepBadge" class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bước 3 • Phiếu Yêu Cầu Điều Xe</span>
+                            <h2 id="bookingFormTitle" class="font-display font-extrabold text-lg text-[#111827]">Điền Thông Tin Đăng Ký</h2>
                         </div>
                         <button type="button" onclick="clearSlotSelection()" class="text-xs font-semibold text-slate-400 hover:text-[#9E1422] transition cursor-pointer">
                             Đặt lại giờ
@@ -740,7 +740,7 @@
                         <select id="filterListStatus"
                             class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
                             <option value="all">Tất cả trạng thái</option>
-                            <option value="approved">Đã duyệt (Có lệnh QR)</option>
+                            <option value="approved">Đã duyệt</option>
                             <option value="pending">Chờ duyệt</option>
                             <option value="rejected">Từ chối</option>
                             <option value="cancelled">Đã hủy</option>
@@ -784,7 +784,7 @@
                                 <th class="px-3.5 py-3">Hành Trình (Đi ⇄ Tới)</th>
                                 <th class="px-3.5 py-3">Người Đặt &amp; Dự Án</th>
                                 <th class="px-3.5 py-3">Trạng Thái</th>
-                                <th class="px-3.5 py-3 text-right">Thẻ Lệnh</th>
+                                <th class="px-3.5 py-3 text-right">Thao Tác</th>
                             </tr>
                         </thead>
                         <tbody id="bookingsTableBody" class="divide-y divide-[#E5E7EB] text-xs"></tbody>
@@ -1015,12 +1015,12 @@
     </footer>
 
     <!-- ========================================================= -->
-    <!-- MODAL 1: THẺ LỆNH ĐIỀU XE ĐIỆN TỬ (SPA BOARDING PASS QR)  -->
+    <!-- MODAL 1: LỆNH ĐIỀU ĐỘNG XE ĐIỆN TỬ (ĐỐI CHIẾU)            -->
     <!-- ========================================================= -->
     <div id="dispatchPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="w-full max-w-md my-auto animate-fade-up">
             <div class="flex items-center justify-between text-white mb-2.5 px-1">
-                <span class="text-xs font-display font-bold uppercase tracking-wider text-[#F5C542]">Thẻ Lệnh Điều Xe Điện Tử (Boarding Pass)</span>
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-[#F5C542]">Lệnh Điều Động Xe Điện Tử</span>
                 <button type="button" onclick="closeDispatchPassModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -1052,7 +1052,7 @@
                     </div>
                 </div>
 
-                <!-- Thông tin xe & tuyến đường kiểu vé hàng không SPA -->
+                <!-- Thông tin xe & tuyến đường -->
                 <div class="p-5 space-y-4">
                     <div class="flex items-center justify-between bg-[#F8F7F5] rounded-xl p-3.5 border border-[#E5E7EB]">
                         <div>
@@ -1127,7 +1127,7 @@
                             ĐÃ DUYỆT ĐIỀU XE
                         </span>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Xuất trình thẻ lệnh điện tử này cho bảo vệ cổng hoặc tài xế SGC trước khi xuất bến.
+                            Xuất trình lệnh điều động xe này để Giám sát và Lái xe đối chiếu trước khi xuất bến.
                         </p>
                     </div>
                     <div class="p-2 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs shrink-0">
@@ -1969,6 +1969,10 @@
                 openDetailModal(existing.id);
                 return;
             }
+            if (getActiveUser()?.role === 'manager') {
+                showToast('Tài khoản Trưởng phòng chỉ xem lịch và phê duyệt, không thực hiện đăng ký xe.', 'info');
+                return;
+            }
 
             if (state.selection.vehicleId !== vehicleId) {
                 state.selection = { vehicleId, slots: [slotIndex] };
@@ -2187,12 +2191,13 @@
                         `;
                     }
 
+                    const isManager = getActiveUser()?.role === 'manager';
                     return `
                         <td class="p-1 border-r border-[#E5E7EB] text-center">
                             <button type="button" onclick="toggleGridSlot('${v.id}', ${slot.index})"
-                                title="Trống: ${v.name} (${slot.label})"
-                                class="w-full h-11 rounded-lg bg-[#F8F7F5] hover:bg-[#FDF2F3] hover:border-[#9E1422]/40 border border-transparent text-slate-300 hover:text-[#9E1422] flex items-center justify-center transition cursor-pointer">
-                                <span class="text-[10px] font-bold">+</span>
+                                title="${isManager ? `Trống: ${v.name} (${slot.label}) — Trưởng phòng chỉ xem lịch` : `Trống: ${v.name} (${slot.label})`}"
+                                class="w-full h-11 rounded-lg bg-[#F8F7F5] ${isManager ? 'opacity-60 cursor-default text-slate-300' : 'hover:bg-[#FDF2F3] hover:border-[#9E1422]/40 text-slate-300 hover:text-[#9E1422] cursor-pointer'} border border-transparent flex items-center justify-center transition">
+                                <span class="text-[10px] font-bold">${isManager ? '—' : '+'}</span>
                             </button>
                         </td>
                     `;
@@ -2404,11 +2409,13 @@
                                                 <span>Hủy yêu cầu</span>
                                             </button>
                                         ` : ''}
-                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
-                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                                            <span>Thẻ Lệnh QR</span>
-                                        </button>
+                                        ${canViewDispatchOrder(activeUser?.role) ? `
+                                            <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
+                                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+                                                <span>Lệnh Điều Xe</span>
+                                            </button>
+                                        ` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -2454,10 +2461,12 @@
                                                 <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy
                                             </button>
                                         ` : ''}
-                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
-                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
-                                        </button>
+                                        ${canViewDispatchOrder(activeUser?.role) ? `
+                                            <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${b.status === 'approved' ? 'bg-[#111827] hover:bg-[#9E1422] text-white' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Lệnh Điều Xe
+                                            </button>
+                                        ` : ''}
                                     </div>
                                 </td>
                             </tr>
@@ -2469,8 +2478,12 @@
         }
 
         // ---------------------------------------------------------
-        // 8. THẺ LỆNH ĐIỀU XE ĐIỆN TỬ (BOARDING PASS + QR + PNG)
+        // 8. LỆNH ĐIỀU ĐỘNG XE ĐIỆN TỬ (ĐỐI CHIẾU GIÁM SÁT & LÁI XE)
         // ---------------------------------------------------------
+        function canViewDispatchOrder(role) {
+            return role === 'supervisor' || role === 'driver';
+        }
+
         function drawDeterministicQR(canvas, seedText) {
             const ctx = canvas.getContext('2d');
             const size = canvas.width;
@@ -2517,6 +2530,11 @@
         }
 
         function openDispatchPassModal(bookingId) {
+            const role = getActiveUser()?.role;
+            if (!canViewDispatchOrder(role)) {
+                showToast('Lệnh điều động xe chỉ hiển thị cho Giám sát và Lái xe đối chiếu.', 'info');
+                return;
+            }
             const b = state.bookings.find(item => item.id === bookingId);
             if (!b) return;
             state.activePassId = bookingId;
@@ -2544,6 +2562,9 @@
             } else if (b.status === 'pending') {
                 stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold';
                 stBadge.textContent = 'PHIẾU CHỜ DUYỆT';
+            } else if (b.status === 'cancelled') {
+                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-extrabold';
+                stBadge.textContent = 'ĐÃ HỦY';
             } else {
                 stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-extrabold';
                 stBadge.textContent = 'ĐÃ TỪ CHỐI';
@@ -2644,13 +2665,13 @@
 
             ctx.fillStyle = '#64748B';
             ctx.font = '18px sans-serif';
-            ctx.fillText('Xuất trình thẻ lệnh điện tử cho bảo vệ / tài xế SGC.', 36, 850);
+            ctx.fillText('Giám sát và Lái xe đối chiếu lệnh điều động trước khi xuất bến.', 36, 850);
 
             const link = document.createElement('a');
             link.download = `Lenh_Dieu_Xe_${code}_${v.name}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
-            showToast('Đã tải ảnh Thẻ Lệnh Điều Xe PNG về máy!', 'success');
+            showToast('Đã tải ảnh Lệnh Điều Động Xe PNG về máy!', 'success');
         }
 
         // ---------------------------------------------------------
@@ -2701,7 +2722,7 @@
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
-            document.getElementById('bookingFormCard').classList.toggle('hidden', driver);
+            document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver);
@@ -2709,6 +2730,46 @@
             if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; document.getElementById('filterListMonth').value=''; }
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
+            const isMgr = role === 'manager';
+            const isSysAdmin = role === 'system_admin';
+            const heroTitle = document.getElementById('heroMainTitle');
+            const matTitle = document.getElementById('matrixSectionTitle');
+            const matDesc = document.getElementById('matrixSectionDesc');
+            const formStepBadge = document.getElementById('bookingFormStepBadge');
+            const formTitle = document.getElementById('bookingFormTitle');
+            const submitBtnSpan = document.querySelector('#btnSubmitBooking span');
+            if (heroTitle) {
+                heroTitle.textContent = isMgr
+                    ? 'Theo Dõi Lịch Điều Phối Đội Xe — Phòng TKDV SGC (Chế độ Trưởng phòng)'
+                    : isSysAdmin
+                        ? 'Đăng Ký Sử Dụng Xe (Chế Độ Admin Ngoại Lệ) — Phòng TKDV SGC'
+                        : 'Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC';
+            }
+            if (matTitle) {
+                matTitle.textContent = isMgr
+                    ? 'Bảng Tổng Hợp Khung Giờ Xe Chạy Trong Ngày (07:00 – 17:00)'
+                    : 'Bước 2: Chọn Xe & Khung Giờ 30 Phút (07:00 – 17:00) Trên Bảng Chống Trùng';
+            }
+            if (matDesc) {
+                matDesc.innerHTML = isMgr
+                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm vào các ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) để xem chi tiết chuyến xe hoặc sang tab <strong>Duyệt Lịch</strong> để phê duyệt.'
+                    : isSysAdmin
+                        ? 'Admin hệ thống có quyền chọn khung giờ và lập phiếu <strong>đăng ký ngoại lệ</strong> (hoặc đặt hộ Giám sát) tại Bước 3 bên dưới.'
+                        : 'Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.';
+            }
+            if (formStepBadge) {
+                formStepBadge.textContent = isSysAdmin ? 'Bước 3 • Phiếu Đăng Ký Ngoại Lệ (Admin)' : 'Bước 3 • Phiếu Yêu Cầu Điều Xe';
+            }
+            if (formTitle) {
+                formTitle.textContent = isSysAdmin ? 'Điền Thông Tin Đăng Ký Ngoại Lệ' : 'Điền Thông Tin Đăng Ký';
+            }
+            if (submitBtnSpan) {
+                submitBtnSpan.textContent = isSysAdmin ? 'Tạo phiếu đăng ký ngoại lệ' : 'Đăng ký xe';
+            }
+            if (isSysAdmin && !document.getElementById('inputRequester').value.trim()) {
+                document.getElementById('inputRequester').value = u.name || 'Admin hệ thống';
+            }
+            if (isMgr && state.selection.slots.length > 0) { state.selection = { vehicleId: '', slots: [] }; syncSelectionToFormUI(); }
         }
         function isAdminUnlocked() { return ['manager','system_admin','admin'].includes(getActiveUser()?.role) && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
         function isSystemAdmin() { return getActiveUser()?.role === 'system_admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
@@ -2796,7 +2857,7 @@
                             ${b.status === 'pending' ? `
                                 <button type="button" onclick="approveBooking('${b.id}')"
                                     class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                                    <i data-lucide="check" class="w-4 h-4"></i> Duyệt &amp; Cấp Lệnh QR
+                                    <i data-lucide="check" class="w-4 h-4"></i> Phê duyệt
                                 </button>
                                 <button type="button" onclick="openRejectModal('${b.id}')"
                                     class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
@@ -2804,10 +2865,7 @@
                                 </button>
                             ` : ''}
                             ${b.status === 'approved' ? `
-                                <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                    class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 transition cursor-pointer">
-                                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Xem Thẻ Lệnh
-                                </button>
+
                                 <button type="button" onclick="openRejectModal('${b.id}')"
                                     class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
                                     Thu hồi
@@ -2839,8 +2897,7 @@
             b.rejectReason = '';
             renderAll();
             await pushStateToCloud();
-            showToast('Đã phê duyệt lệnh điều xe & cấp mã QR!', 'success');
-            openDispatchPassModal(id);
+            showToast('Đã phê duyệt yêu cầu đăng ký xe!', 'success');
         }
 
         function openRejectModal(id) {
@@ -2888,10 +2945,12 @@
 
             const footer = document.getElementById('detailModalFooter');
             footer.innerHTML = `
-                <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
-                    class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
-                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
-                </button>
+                ${canViewDispatchOrder(getActiveUser()?.role) ? `
+                    <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
+                        class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Lệnh Điều Xe
+                    </button>
+                ` : ''}
                 ${b.status === 'pending' && isOwnSupervisorBooking(b, getActiveUser()) ? `
                     <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                         class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
@@ -3354,6 +3413,10 @@
             // Gửi phiếu: khóa giao dịch trên Firebase trước khi kiểm tra xung đột.
             document.getElementById('bookingForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (getActiveUser()?.role === 'manager' || getActiveUser()?.role === 'driver') {
+                    showToast('Tài khoản hiện tại không có quyền đăng ký xe.', 'error');
+                    return;
+                }
                 const vehicleId = state.selection.vehicleId;
                 const dateStr = state.selectedDate;
                 const slots = [...state.selection.slots].sort((a, b) => a - b);
@@ -3384,10 +3447,15 @@
                         fromLocation: document.getElementById('inputFrom').value.trim(),
                         toLocation: document.getElementById('inputTo').value.trim(),
                         purpose: document.getElementById('inputPurpose').value.trim(),
+                        isExceptionBooking: getActiveUser()?.role === 'system_admin',
+                        createdByRole: getActiveUser()?.role || '',
                         createdAt: new Date().toISOString(), rejectReason: ''
                     };
                     state.bookings.push(newBooking);
-                    addAuditLog('Tạo phiếu đăng ký', `${newBooking.requester} • ${newBooking.date} • ${newBooking.project}`);
+                    addAuditLog(
+                        getActiveUser()?.role === 'system_admin' ? 'Admin tạo phiếu đăng ký ngoại lệ' : 'Tạo phiếu đăng ký',
+                        `${newBooking.requester} • ${newBooking.date} • ${newBooking.project}`
+                    );
                     const saved = await pushStateToCloud();
                     if (!saved) {
                         state.bookings = state.bookings.filter(x => x.id !== newBooking.id);
