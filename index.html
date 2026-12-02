@@ -1164,6 +1164,34 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 3B: GIÁM SÁT HỦY YÊU CẦU ĐĂNG KÝ XE                -->
+    <!-- ========================================================= -->
+    <div id="supervisorCancelModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Hủy Yêu Cầu Đăng Ký Xe</h3>
+                <button type="button" onclick="closeSupervisorCancelModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="supervisorCancelForm" class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">
+                    Khi xác nhận hủy, phiếu sẽ chuyển sang trạng thái <strong>Đã hủy</strong> (vẫn lưu lịch sử) và các khung giờ đã đặt sẽ tự động <strong>mở khóa</strong> cho người khác đăng ký.
+                </p>
+                <div>
+                    <label for="supervisorCancelReasonInput" class="block text-xs font-bold text-[#111827] mb-1">Lý do hủy yêu cầu *</label>
+                    <textarea id="supervisorCancelReasonInput" rows="3" required placeholder="VD: Thay đổi kế hoạch thi công / Hoãn vận chuyển vật tư..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#9E1422]"></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeSupervisorCancelModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Đóng</button>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary text-xs font-bold cursor-pointer">Xác Nhận Hủy Phiếu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 4: ĐỔI MẬT KHẨU TRƯỞNG PHÒNG                        -->
     <!-- ========================================================= -->
     <div id="changePwdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1315,6 +1343,7 @@
             approveFilter: 'pending',
             activeDetailId: null,
             activeRejectId: null,
+            activeSupervisorCancelId: null,
             activePassId: null,
             isCloudConnected: false
         };
@@ -2322,12 +2351,22 @@
                                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E7EB] text-[11px]">
                                     <div class="truncate text-slate-600">
                                         Đặt bởi: <strong class="text-[#111827]">${escapeHtml(b.requester)}</strong> • <span>${escapeHtml(b.project)}</span>
+                                        ${b.cancelReason ? `<div class="text-rose-700 font-semibold mt-0.5 truncate">Lý do hủy: ${escapeHtml(b.cancelReason)}</div>` : ''}
                                     </div>
-                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                        class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
-                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                                        <span>Thẻ Lệnh QR</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        ${b.status === 'pending' && activeUser?.role === 'supervisor' && b.requesterUserId === activeUser.id ? `
+                                            <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                                                <span>Hủy yêu cầu</span>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
+                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                            <span>Thẻ Lệnh QR</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -2365,10 +2404,18 @@
                                 </td>
                                 <td class="px-3.5 py-3">${renderStatusPill(b.status)}</td>
                                 <td class="px-3.5 py-3 text-right">
-                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
-                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
-                                    </button>
+                                    <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${b.status === 'pending' && activeUser?.role === 'supervisor' && b.requesterUserId === activeUser.id ? `
+                                            <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
+                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         `;
@@ -2803,9 +2850,9 @@
                     <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
                 </button>
                 ${b.status === 'pending' && getActiveUser()?.role === 'supervisor' && b.requesterUserId === getActiveUser()?.id ? `
-                    <button type="button" onclick="cancelPendingBooking('${b.id}')"
+                    <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                         class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
-                        Hủy đơn chờ duyệt
+                        Hủy yêu cầu
                     </button>
                 ` : ''}
                 <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#111827] text-xs font-bold cursor-pointer">Đóng</button>
@@ -2819,24 +2866,22 @@
             document.getElementById('detailModal').classList.add('hidden');
         }
 
-        async function cancelPendingBooking(id) {
+        function openSupervisorCancelModal(id) {
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
             if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
-                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error'); return;
+                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
+                return;
             }
-            const reason = prompt('Lý do hủy yêu cầu (bắt buộc):');
-            if (reason === null) return;
-            if (!reason.trim()) { showToast('Vui lòng nhập lý do hủy.', 'error'); return; }
-            b.status = 'cancelled';
-            b.cancelledAt = new Date().toISOString();
-            b.cancelledBy = user.name || 'Giám sát';
-            b.cancelReason = reason.trim();
-            addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason.trim()}`);
-            closeDetailModal();
-            renderAll();
-            const saved = await pushStateToCloud();
-            showToast(saved ? 'Đã hủy yêu cầu; lịch sử được giữ lại và khung giờ đã mở.' : 'Đã cập nhật cục bộ; đồng bộ đám mây chưa thành công.', saved ? 'success' : 'error');
+            state.activeSupervisorCancelId = id;
+            document.getElementById('supervisorCancelReasonInput').value = '';
+            document.getElementById('supervisorCancelModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeSupervisorCancelModal() {
+            document.getElementById('supervisorCancelModal').classList.add('hidden');
+            state.activeSupervisorCancelId = null;
         }
 
         function openChangePwdModal() {
@@ -3437,6 +3482,37 @@
                 renderAll();
                 await pushStateToCloud();
                 showToast('Đã từ chối đơn và mở trống khung giờ!', 'warning');
+            });
+
+            // Form Giám sát hủy yêu cầu đăng ký xe
+            document.getElementById('supervisorCancelForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = state.activeSupervisorCancelId;
+                const b = state.bookings.find(x => x.id === id);
+                const user = getActiveUser();
+                if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
+                    showToast('Không thể hủy phiếu này (có thể phiếu đã được duyệt hoặc không thuộc quyền của bạn).', 'error');
+                    closeSupervisorCancelModal();
+                    return;
+                }
+                const reason = document.getElementById('supervisorCancelReasonInput').value.trim();
+                if (!reason) {
+                    showToast('Vui lòng nhập lý do hủy yêu cầu.', 'error');
+                    return;
+                }
+                b.status = 'cancelled';
+                b.cancelledAt = new Date().toISOString();
+                b.cancelledBy = user.name || 'Giám sát';
+                b.cancelReason = reason;
+                addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
+                closeSupervisorCancelModal();
+                closeDetailModal();
+                renderAll();
+                const saved = await pushStateToCloud();
+                showToast(
+                    saved ? 'Đã hủy yêu cầu đăng ký xe và mở trống khung giờ trên lịch!' : 'Đã hủy cục bộ; đồng bộ Firebase chưa thành công.',
+                    saved ? 'success' : 'error'
+                );
             });
 
             // Form Đổi mật khẩu
