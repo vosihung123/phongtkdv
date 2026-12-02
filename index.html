@@ -110,6 +110,41 @@
         }
         .ticket-notch-left { left: -11px; }
         .ticket-notch-right { right: -11px; }
+
+        /* Responsive refinement: desktop density + mobile touch ergonomics */
+        html { scroll-behavior: smooth; }
+        button, a, input, select, textarea { touch-action: manipulation; }
+        button { -webkit-tap-highlight-color: transparent; }
+        input, select, textarea { min-width: 0; }
+        @media (max-width: 767px) {
+            body { font-size: 14px; }
+            header nav { gap: .5rem !important; padding-bottom: 1px; scrollbar-width: none; }
+            header nav::-webkit-scrollbar { display: none; }
+            header nav button { min-height: 48px; padding: .7rem .75rem !important; font-size: 11px !important; white-space: nowrap; }
+            main { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: 1rem !important; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important; gap: 1rem !important; }
+            main section { min-width: 0; }
+            main .rounded-2xl { scroll-margin-top: 1rem; }
+            main input:not([type=checkbox]):not([type=radio]), main select, main textarea,
+            #accessGate input, #accessGate select, #accessGate textarea { font-size: 16px !important; }
+            main button, #accessGate button { min-height: 42px; }
+            #toastContainer { left: .75rem !important; right: .75rem !important; bottom: calc(.75rem + env(safe-area-inset-bottom)) !important; max-width: none !important; }
+            #toastContainer > div { width: 100%; }
+            .custom-scrollbar { -webkit-overflow-scrolling: touch; }
+            table { min-width: 720px; }
+            #bookingsCardsContainer, #approveCardsList { grid-template-columns: minmax(0, 1fr) !important; }
+            .ticket-notch-left, .ticket-notch-right { width: 18px; height: 18px; }
+        }
+        @media (min-width: 768px) and (max-width: 1199px) {
+            main { padding-left: 1.25rem; padding-right: 1.25rem; }
+            header nav { gap: 1.25rem !important; }
+        }
+        @media (min-width: 1200px) {
+            main { padding-top: 1.75rem; padding-bottom: 2rem; }
+            main section { min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
@@ -1461,6 +1496,27 @@
             }
         }
 
+        function notifySupervisorApproval(booking) {
+            const user = getActiveUser();
+            if (!user || user.role !== 'supervisor' || booking.requesterUserId !== user.id) return;
+            const vehicle = getVehicleById(booking.vehicleId) || {};
+            const title = 'SGC Fleet: Yêu cầu xe đã được duyệt';
+            const message = `${vehicle.name || 'Phương tiện'} • ${formatDisplayDate(booking.date)} • ${getSlotRangeText(booking.slots)}. Mã lệnh: ${booking.dispatchCode || booking.id}`;
+            showToast(message, 'success');
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    const n = new Notification(title, { body: message, tag: `sgc-approval-${booking.id}`, icon: 'https://cdn-icons-png.flaticon.com/512/744/744465.png' });
+                    n.onclick = () => { window.focus(); switchMainTab('list'); n.close(); };
+                } catch (e) { /* Trình duyệt không hỗ trợ thông báo nền */ }
+            }
+        }
+
+        function enableSupervisorNotifications() {
+            if (!('Notification' in window) || Notification.permission !== 'default') return;
+            // Chỉ xin quyền sau thao tác đăng nhập chủ động của người dùng.
+            Notification.requestPermission().catch(() => {});
+        }
+
         function applyCloudPayload(data) {
             if (!data || typeof data !== 'object') return false;
             let changed = false;
@@ -1477,6 +1533,13 @@
                     ? data.bookings.filter(Boolean)
                     : Object.values(data.bookings || {}).filter(Boolean);
                 if (JSON.stringify(state.bookings) !== JSON.stringify(normalized)) {
+                    const previousById = new Map(state.bookings.map(b => [b.id, b]));
+                    normalized.forEach(next => {
+                        const previous = previousById.get(next.id);
+                        if (previous && previous.status === 'pending' && next.status === 'approved') {
+                            notifySupervisorApproval(next);
+                        }
+                    });
                     state.bookings = normalized;
                     changed = true;
                 }
@@ -2507,7 +2570,9 @@
             ['supervisorLoginPanel','managerAccessPanel','systemAdminAccessPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
         }
         function finishAccess(user) {
-            setActiveUser(user); document.getElementById('accessGate').classList.add('hidden');
+            setActiveUser(user);
+            if (user.role === 'supervisor') enableSupervisorNotifications();
+            document.getElementById('accessGate').classList.add('hidden');
             document.getElementById('headerAdminStatusText').textContent = user.role === 'system_admin' ? 'Admin hệ thống • Đăng xuất' : user.role === 'manager' ? 'Trưởng phòng • Đăng xuất' : user.role === 'supervisor' ? user.name + ' • Đăng xuất' : 'Lái xe • Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
@@ -2654,6 +2719,7 @@
             b.status = 'approved';
             b.approvedAt = new Date().toISOString();
             b.approvedBy = getActiveUser()?.name || 'Trưởng phòng';
+            b.statusNoticeAt = b.approvedAt;
             addAuditLog('Duyệt phiếu đăng ký', `${b.dispatchCode || b.id} • ${b.requester || ''} • ${b.date || ''}`);
             if (!b.dispatchCode) {
                 b.dispatchCode = 'SGC-' + String(Math.floor(10000 + Math.random() * 90000));
