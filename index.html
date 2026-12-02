@@ -765,6 +765,29 @@
             <!-- Dải thống kê & lọc nhanh trạng thái yêu cầu dành cho Khách hàng (Đang xử lý / Đã duyệt / Đã hủy / Từ chối) -->
             <div id="supervisorStatusSummaryStrip" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E5E7EB] shadow-2xs"></div>
 
+            <!-- GIAO DIỆN CHUYÊN BIỆT CHO LÁI XE: THEO TUẦN + TÁCH RIÊNG THEO TỪNG NGÀY -->
+            <div id="driverWeeklyGroupedView" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div>
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Lịch Công Tác Theo Tuần</span>
+                            <h3 id="driverWeekTitle" class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">Tuần này</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="shiftDriverWeek(-1)" class="px-3 py-2 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-xs font-bold text-[#111827] cursor-pointer">← Tuần trước</button>
+                            <button type="button" onclick="resetDriverWeekToday()" class="px-3 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">Tuần này</button>
+                            <button type="button" onclick="shiftDriverWeek(1)" class="px-3 py-2 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-xs font-bold text-[#111827] cursor-pointer">Tuần sau →</button>
+                        </div>
+                    </div>
+
+                    <!-- Thanh 7 ngày trong tuần (T2 -> CN) để bấm nhảy tới hoặc lọc từng ngày -->
+                    <div id="driverWeekDaysStrip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+                </div>
+
+                <!-- Danh sách công việc đã duyệt được tách riêng theo từng ngày -->
+                <div id="driverDayGroupedList" class="space-y-4"></div>
+            </div>
+
             <!-- Thanh bộ lọc & chuyển đổi chế độ xem -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -2853,6 +2876,177 @@
             }
         }
 
+
+        // ---------------------------------------------------------
+        // GIAO DIỆN LÁI XE: THEO TUẦN & DANH SÁCH TÁCH RIÊNG THEO NGÀY
+        // ---------------------------------------------------------
+        let driverWeekAnchorStr = todayStr;
+        let driverSelectedDayInWeek = 'all'; // 'all' hoặc 'YYYY-MM-DD'
+
+        function parseLocalDate(dateStr) {
+            const [y, m, d] = String(dateStr || todayStr).split('-').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1);
+        }
+
+        function getWeekDaysFromAnchor(anchorStr) {
+            const base = parseLocalDate(anchorStr);
+            const dayIdx = base.getDay(); // 0=CN..6=T7
+            const diffToMon = dayIdx === 0 ? -6 : 1 - dayIdx;
+            const monday = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diffToMon);
+            const dayLabels = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+            return Array.from({ length: 7 }, (_, i) => {
+                const dt = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+                return {
+                    dateStr: getLocalDateStr(dt),
+                    dayName: dayLabels[i],
+                    shortDate: `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`
+                };
+            });
+        }
+
+        function shiftDriverWeek(deltaWeeks) {
+            const dt = parseLocalDate(driverWeekAnchorStr);
+            dt.setDate(dt.getDate() + deltaWeeks * 7);
+            driverWeekAnchorStr = getLocalDateStr(dt);
+            driverSelectedDayInWeek = 'all';
+            renderDriverScheduleTab();
+        }
+
+        function resetDriverWeekToday() {
+            driverWeekAnchorStr = todayStr;
+            driverSelectedDayInWeek = 'all';
+            renderDriverScheduleTab();
+        }
+
+        function selectDriverWeekDay(dateStr) {
+            driverSelectedDayInWeek = (driverSelectedDayInWeek === dateStr) ? 'all' : dateStr;
+            renderDriverScheduleTab();
+        }
+
+        function renderDriverWeeklyGroupedView() {
+            const wrap = document.getElementById('driverWeeklyGroupedView');
+            if (!wrap) return;
+
+            const weekDays = getWeekDaysFromAnchor(driverWeekAnchorStr);
+            const weekStart = weekDays[0].dateStr;
+            const weekEnd = weekDays[6].dateStr;
+
+            const titleEl = document.getElementById('driverWeekTitle');
+            if (titleEl) {
+                titleEl.textContent = `Tuần ${formatDisplayDate(weekStart)} – ${formatDisplayDate(weekEnd)}`;
+            }
+
+            const approvedForVehicle = state.bookings
+                .filter(b => b.status === 'approved' && (state.driverFilterVehicle === 'all' || b.vehicleId === state.driverFilterVehicle))
+                .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots));
+
+            const stripEl = document.getElementById('driverWeekDaysStrip');
+            if (stripEl) {
+                stripEl.innerHTML = weekDays.map(d => {
+                    const count = approvedForVehicle.filter(b => b.date === d.dateStr).length;
+                    const isSelected = driverSelectedDayInWeek === d.dateStr;
+                    const isToday = d.dateStr === todayStr;
+                    const activeCls = isSelected
+                        ? 'bg-[#9E1422] text-white border-[#9E1422] shadow-xs'
+                        : count > 0
+                            ? 'bg-emerald-50/80 hover:bg-emerald-100/80 text-[#111827] border-emerald-300'
+                            : 'bg-[#F8F7F5] hover:bg-slate-200/60 text-slate-600 border-[#E5E7EB]';
+                    return `
+                        <button type="button" onclick="selectDriverWeekDay('${d.dateStr}')"
+                            class="p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between gap-1 ${activeCls}">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[11px] font-bold ${isSelected ? 'text-[#F5C542]' : (isToday ? 'text-[#9E1422]' : 'text-slate-500')}">${d.dayName}${isToday ? ' • Hôm nay' : ''}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-display font-extrabold ${isSelected ? 'bg-white/20 text-white' : (count > 0 ? 'bg-emerald-700 text-white' : 'bg-white text-slate-500 border border-[#E5E7EB]')}">${count} việc</span>
+                            </div>
+                            <div class="font-display font-extrabold text-sm">${d.shortDate}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const daysToRender = driverSelectedDayInWeek !== 'all'
+                ? weekDays.filter(d => d.dateStr === driverSelectedDayInWeek)
+                : weekDays;
+
+            const listEl = document.getElementById('driverDayGroupedList');
+            if (!listEl) return;
+
+            const hasAnyInScope = daysToRender.some(d => approvedForVehicle.some(b => b.date === d.dateStr));
+            if (!hasAnyInScope) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-[#E5E7EB] text-xs sm:text-sm text-slate-500">
+                        Không có chuyến xe nào đã duyệt ${driverSelectedDayInWeek !== 'all' ? 'trong ngày ' + formatDisplayDate(driverSelectedDayInWeek) : 'trong tuần này'}.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = daysToRender.map(d => {
+                const jobs = approvedForVehicle.filter(b => b.date === d.dateStr);
+                if (jobs.length === 0 && driverSelectedDayInWeek === 'all') return '';
+
+                const dayLabelMap = {
+                    '2026-12-02': 'Hôm nay',
+                };
+                const badgeExtra = d.dateStr === todayStr ? ' • Hôm nay' : (dayLabelMap[d.dateStr] ? ' • ' + dayLabelMap[d.dateStr] : '');
+
+                return `
+                    <div class="bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs overflow-hidden">
+                        <div class="px-4 sm:px-5 py-3 bg-[#111827] text-white flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#9E1422] text-[#F5C542] font-display font-extrabold text-xs">
+                                    ${d.dayName} • ${formatDisplayDate(d.dateStr)}${badgeExtra}
+                                </span>
+                                <span class="text-xs font-bold text-white/85">${jobs.length} công việc cần chạy</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 space-y-3">
+                            ${jobs.length === 0 ? `
+                                <div class="text-xs text-slate-400 py-2">Ngày này chưa có lịch chạy được duyệt.</div>
+                            ` : jobs.map((b, idx) => {
+                                const v = getVehicleById(b.vehicleId);
+                                return `
+                                    <div class="p-3.5 sm:p-4 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                                        <div class="space-y-1.5 min-w-0">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="w-6 h-6 rounded-full bg-[#9E1422] text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 font-display font-extrabold text-xs">
+                                                    ${getSlotRangeText(b.slots)}
+                                                </span>
+                                                <span class="font-display font-extrabold text-xs text-[#111827]">
+                                                    ${escapeHtml(v.name)} ${v.plate && !v.plate.includes('Chưa cập nhật') ? '• ' + escapeHtml(v.plate) : ''}
+                                                </span>
+                                            </div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-[#111827] pl-8">
+                                                ${escapeHtml(b.fromLocation)} → ${escapeHtml(b.toLocation)}
+                                            </div>
+                                            <div class="text-xs text-slate-600 pl-8">
+                                                <strong>Nội dung:</strong> ${escapeHtml(b.purpose)}
+                                            </div>
+                                            <div class="text-[11px] text-slate-500 pl-8">
+                                                Người đặt: <strong class="text-[#111827]">${escapeHtml(b.requester)}</strong>${b.requesterPhone ? ' (' + escapeHtml(b.requesterPhone) + ')' : ''} • Dự án/Đơn vị: <strong>${escapeHtml(b.project)}</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-2 pl-8 md:pl-0 shrink-0">
+                                            <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                                class="px-3.5 py-2 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+                                                <span>Lệnh điều xe</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ root: listEl });
+        }
+
         function renderDriverScheduleTab() {
             const activeUser = getActiveUser();
             const isSup = activeUser?.role === 'supervisor';
@@ -2965,6 +3159,19 @@
                 banner.classList.remove('hidden');
             } else {
                 banner.classList.add('hidden');
+            }
+
+            const weeklyView = document.getElementById('driverWeeklyGroupedView');
+            const filterBox = document.querySelector('#tabList > div.bg-white.rounded-2xl.p-4.sm\:p-5.border.border-\[\#E5E7EB\].shadow-2xs.space-y-4');
+            if (isDrv) {
+                if (weeklyView) weeklyView.classList.remove('hidden');
+                if (filterBox) filterBox.classList.add('hidden');
+                renderDriverWeeklyGroupedView();
+                lucide.createIcons();
+                return;
+            } else {
+                if (weeklyView) weeklyView.classList.add('hidden');
+                if (filterBox) filterBox.classList.remove('hidden');
             }
 
             // Danh sách phiếu
