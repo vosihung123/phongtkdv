@@ -201,6 +201,16 @@
     <!-- TOP HEADER: SUN PHÚ QUỐC AIRWAYS (SPA) CRIMSON & GOLD     -->
     <!-- ========================================================= -->
     <header class="sticky top-0 z-40 shadow-sm" style="padding-top: env(safe-area-inset-top, 0px);">
+        <!-- Dải lời chào trên cùng của trang web -->
+        <div id="topUserGreetingBar" class="hidden bg-[#7F0F1B] text-white border-b border-white/15">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-[#F5C542] shrink-0"></span>
+                    <span id="topUserGreetingText" class="font-display font-bold tracking-wide text-[#F5C542] truncate">Xin chào</span>
+                </div>
+                <span id="topUserGreetingSub" class="hidden sm:inline text-[11px] text-white/80 truncate">Phòng TKDV SGC</span>
+            </div>
+        </div>
         <!-- Dải Header Đỏ Đô Trầm #9E1422 cao 64px -->
         <div class="bg-[#9E1422] text-white h-16 border-b border-white/10">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
@@ -363,7 +373,7 @@
                             <span class="text-[11px] font-display font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/20">
                                 Lịch Điều Xe Trực Tuyến
                             </span>
-                            <span class="text-xs font-medium text-slate-500">Khung giờ chia 30 phút (07:00 – 17:00)</span>
+                            <span class="text-xs font-medium text-slate-500">Khung giờ 30 phút (07:00 – 11:00 &amp; 13:00 – 17:00)</span>
                         </div>
                         <h1 id="heroMainTitle" class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-1">
                             Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC
@@ -463,7 +473,7 @@
                     <div id="dayFleetOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
                     <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                        <span>Thanh màu biểu thị tỷ lệ khung giờ (07:00 – 17:00) đã đăng ký</span>
+                        <span>Thanh màu biểu thị tỷ lệ khung giờ (07:00 – 11:00 &amp; 13:00 – 17:00) đã đăng ký</span>
                         <span class="font-bold text-[#9E1422]">Bước 2 ở ngay bên dưới ↓</span>
                     </div>
                 </div>
@@ -478,7 +488,7 @@
                             <span id="gridDateDisplayBadge" class="px-2.5 py-0.5 rounded-md bg-[#111827] text-white font-display text-xs font-bold">--/--/----</span>
                         </div>
                         <h2 id="matrixSectionTitle" class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
-                            Bước 2: Chọn Xe &amp; Khung Giờ 30 Phút (07:00 – 17:00) Trên Bảng Chống Trùng
+                            Bước 2: Chọn Xe &amp; Khung Giờ 30 Phút (07:00 – 11:00 &amp; 13:00 – 17:00) Trên Bảng Chống Trùng
                         </h2>
                         <p id="matrixSectionDesc" class="text-xs text-slate-500">
                             Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.
@@ -1333,13 +1343,15 @@
             { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: 'Chưa cập nhật biển số', driver: 'Võ Thanh Hải', phone: '0913 774 850', note: 'Xe bồn cấp nước công viên & khu đô thị' }
         ];
 
-        // 20 khung giờ chia theo 30 phút từ 07:00 đến 17:00
+        // Khung giờ tiêu chuẩn 07:00 - 11:00 và 13:00 - 17:00 (bỏ khung nghỉ trưa 11:00 - 13:00: index 8, 9, 10, 11)
         const TIME_SLOTS = Array.from({ length: 20 }, (_, i) => {
             const sMins = 7 * 60 + i * 30;
             const eMins = sMins + 30;
             const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
             return { index: i, start: fmt(sMins), end: fmt(eMins), label: `${fmt(sMins)} - ${fmt(eMins)}` };
         });
+        const LUNCH_SLOT_INDICES = new Set([8, 9, 10, 11]); // 11:00 - 13:00
+        const ACTIVE_TIME_SLOTS = TIME_SLOTS.filter(s => !LUNCH_SLOT_INDICES.has(s.index));
 
         function getLocalDateStr(d = new Date()) {
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1825,8 +1837,16 @@
 
         function getSlotRangeText(slots) {
             if (!slots || !slots.length) return '--:--';
-            const min = Math.min(...slots);
-            const max = Math.max(...slots);
+            const sorted = [...slots].filter(i => TIME_SLOTS[i]).sort((a, b) => a - b);
+            if (!sorted.length) return '--:--';
+            const morning = sorted.filter(i => i < 8);
+            const afternoon = sorted.filter(i => i >= 12);
+            const middle = sorted.filter(i => i >= 8 && i < 12);
+            if (morning.length && afternoon.length && !middle.length) {
+                return `${TIME_SLOTS[morning[0]].start} - ${TIME_SLOTS[morning[morning.length - 1]].end}, ${TIME_SLOTS[afternoon[0]].start} - ${TIME_SLOTS[afternoon[afternoon.length - 1]].end}`;
+            }
+            const min = sorted[0];
+            const max = sorted[sorted.length - 1];
             return `${TIME_SLOTS[min].start} - ${TIME_SLOTS[max].end}`;
         }
 
@@ -1922,10 +1942,9 @@
 
             if (state.selection.vehicleId && state.selection.slots.length > 0) {
                 const v = getVehicleById(state.selection.vehicleId);
-                const min = Math.min(...state.selection.slots);
-                const max = Math.max(...state.selection.slots);
-                const timeRangeStr = `${TIME_SLOTS[min].start} - ${TIME_SLOTS[max].end}`;
-                const minsTotal = (max - min + 1) * 30;
+                const activeChosen = state.selection.slots.filter(i => !LUNCH_SLOT_INDICES.has(i));
+                const timeRangeStr = getSlotRangeText(activeChosen);
+                const minsTotal = activeChosen.length * 30;
                 const hrs = (minsTotal / 60).toFixed(minsTotal % 60 === 0 ? 0 : 1);
 
                 badge.textContent = `${timeRangeStr} (${hrs} giờ)`;
@@ -1988,6 +2007,7 @@
                     const span = [];
                     let blocked = false;
                     for (let i = min; i <= max; i++) {
+                        if (LUNCH_SLOT_INDICES.has(i)) continue;
                         if (findBlockingBooking(vehicleId, state.selectedDate, i)) {
                             blocked = true;
                             break;
@@ -2033,14 +2053,15 @@
                 );
                 let approvedSlots = 0;
                 let pendingSlots = 0;
+                const totalDailySlots = ACTIVE_TIME_SLOTS.length;
                 vBookings.forEach(b => {
-                    const cnt = Array.isArray(b.slots) ? b.slots.length : 0;
+                    const cnt = Array.isArray(b.slots) ? b.slots.filter(i => !LUNCH_SLOT_INDICES.has(i)).length : 0;
                     if (b.status === 'approved') approvedSlots += cnt;
                     else pendingSlots += cnt;
                 });
-                const freeSlots = Math.max(0, 20 - approvedSlots - pendingSlots);
-                const appPct = Math.round((approvedSlots / 20) * 100);
-                const penPct = Math.round((pendingSlots / 20) * 100);
+                const freeSlots = Math.max(0, totalDailySlots - approvedSlots - pendingSlots);
+                const appPct = Math.round((approvedSlots / totalDailySlots) * 100);
+                const penPct = Math.round((pendingSlots / totalDailySlots) * 100);
 
                 return `
                     <div onclick="scrollToMatrix()" class="p-2.5 rounded-xl bg-[#F8F7F5] hover:bg-[#FDF2F3]/60 border border-[#E5E7EB] hover:border-[#9E1422]/35 transition cursor-pointer space-y-1.5">
@@ -2049,7 +2070,7 @@
                                 <span class="font-display font-extrabold text-xs text-[#111827]">${escapeHtml(v.name)}</span>
                                 <span class="text-[10px] text-slate-500 ml-1">(${escapeHtml(v.plate)})</span>
                             </div>
-                            <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded ${freeSlots === 20 ? 'bg-emerald-100 text-emerald-800' : (freeSlots === 0 ? 'bg-rose-100 text-[#9E1422]' : 'bg-white border border-[#E5E7EB] text-slate-700')}">
+                            <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded ${freeSlots === totalDailySlots ? 'bg-emerald-100 text-emerald-800' : (freeSlots === 0 ? 'bg-rose-100 text-[#9E1422]' : 'bg-white border border-[#E5E7EB] text-slate-700')}">
                                 Trống ${(freeSlots * 0.5).toFixed(freeSlots % 2 === 0 ? 0 : 1)}h
                             </span>
                         </div>
@@ -2147,7 +2168,7 @@
                 <th class="sticky left-0 z-20 bg-[#111827] px-3.5 py-3 text-xs font-display font-bold uppercase tracking-wider border-r border-slate-700 min-w-[195px]">
                     Phương Tiện (${state.vehicles.length} Xe)
                 </th>
-                ${TIME_SLOTS.map(s => `
+                ${ACTIVE_TIME_SLOTS.map(s => `
                     <th class="px-1 py-2.5 text-center border-r border-slate-800 min-w-[54px]">
                         <div class="font-display font-bold text-[11px] text-white">${s.start}</div>
                         <div class="font-display text-[9px] text-slate-400">${s.end}</div>
@@ -2157,7 +2178,7 @@
 
             const tbody = document.getElementById('dailyGridBody');
             tbody.innerHTML = state.vehicles.map(v => {
-                const cellsHtml = TIME_SLOTS.map(slot => {
+                const cellsHtml = ACTIVE_TIME_SLOTS.map(slot => {
                     const booking = findBlockingBooking(v.id, state.selectedDate, slot.index);
                     const isSelected = state.selection.vehicleId === v.id && state.selection.slots.includes(slot.index);
 
@@ -2702,19 +2723,44 @@
             document.getElementById('accessRolePicker').classList.remove('hidden');
             ['supervisorLoginPanel','managerAccessPanel','systemAdminAccessPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
         }
+        function updateTopGreetingBanner(user) {
+            const bar = document.getElementById('topUserGreetingBar');
+            const txt = document.getElementById('topUserGreetingText');
+            const sub = document.getElementById('topUserGreetingSub');
+            if (!bar || !txt) return;
+            if (!user) {
+                bar.classList.add('hidden');
+                return;
+            }
+            const displayName = user.name || (user.role === 'manager' ? 'Trưởng phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : 'Lái xe');
+            txt.textContent = `Xin chào ${displayName}`;
+            if (sub) {
+                sub.textContent = user.role === 'supervisor'
+                    ? `Giám sát${user.project ? ' • Dự án: ' + user.project : ''}`
+                    : user.role === 'manager'
+                        ? 'Vai trò: Trưởng phòng TKDV'
+                        : user.role === 'system_admin'
+                            ? 'Vai trò: Admin hệ thống'
+                            : 'Chế độ xem lịch Lái xe';
+            }
+            bar.classList.remove('hidden');
+        }
+
         function finishAccess(user) {
             setActiveUser(user);
             if (user.role === 'supervisor' || user.role === 'manager') requestBrowserNotificationPermission();
             document.getElementById('accessGate').classList.add('hidden');
             document.getElementById('headerAdminStatusText').textContent = 'Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
+            updateTopGreetingBanner(user);
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
-        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
+        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
-            const u = getActiveUser(), role = u?.role, admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver';
+            const u = getActiveUser(), role = u?.role,
+            _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
