@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#9E1422">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SGC Fleet SPA">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Hệ Thống Đăng Ký & Điều Phối Xe Chuyên Dụng — Phòng TKDV SGC (Công ty TNHH Kiến trúc cảnh quan Sun Green)">
+    <title>SGC Fleet | Đăng Ký & Điều Xe — Phòng TKDV SGC</title>
+
+    <!-- Google Fonts: Cinzel (Brand Emblem), Plus Jakarta Sans & Be Vietnam Pro (UI & Vietnamese Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                        serifbrand: ['"Cinzel"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        spa: {
+                            crimson: '#9E1422',
+                            crimsonDark: '#7F0F1B',
+                            crimsonLight: '#FDF2F3',
+                            gold: '#F5C542',
+                            amber: '#E5A93C',
+                            cream: '#F8F7F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F8F7F5;
+            color: #111827;
+            font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+        }
+        .font-serifbrand {
+            font-family: 'Cinzel', Georgia, serif;
+        }
+        /* Nút chính phong cách Sun Phú Quốc Airways (Đỏ đô trầm sang trọng) */
+        .btn-spa-primary {
+            background-color: #9E1422;
+            color: #ffffff;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-spa-primary:hover {
+            background-color: #7F0F1B;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -4px rgba(158, 20, 34, 0.35);
+        }
+        .btn-spa-primary:active {
+            transform: scale(0.98);
+        }
+        /* Thanh cuộn tinh gọn cho bảng ma trận giờ */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F0EE;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Hiệu ứng xuất hiện mượt */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.22s ease-out forwards;
+        }
+        /* Khuyết răng cưa thẻ lên máy bay (Boarding Pass) */
+        .ticket-notch-left, .ticket-notch-right {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: #090d16;
+            border-radius: 9999px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-notch-left { left: -11px; }
+        .ticket-notch-right { right: -11px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
+
+
+    <div id="accessGate" class="fixed inset-0 z-[100] bg-[#F8F7F5] overflow-y-auto">
+      <div class="min-h-screen flex items-center justify-center px-4 py-8"><div class="w-full max-w-4xl">
+        <div class="text-center mb-7"><div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#9E1422] text-[#F5C542] shadow-lg mb-3"><i data-lucide="car-front" class="w-8 h-8"></i></div><div class="font-serifbrand font-black text-2xl text-[#9E1422] tracking-widest">SGC FLEET</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
+        <div id="accessRolePicker" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Giám sát</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản riêng để đăng ký xe và theo dõi phiếu của mình.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="showAccessForm('admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin / Trưởng phòng</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe và cấp tài khoản Giám sát.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập quản trị →</span></button>
+          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Trưởng phòng duyệt.</p><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
+        </div>
+        <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Giám sát</div><p class="text-xs text-slate-500 mt-1 mb-4">Sử dụng tên đăng nhập và mật khẩu do Trưởng phòng cấp.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Tên đăng nhập</label><input id="supervisorUsername" autocomplete="username" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tên đăng nhập"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form></div>
+        <div id="adminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin</div><p class="text-xs text-slate-500 mt-1 mb-4">Dành riêng cho Trưởng phòng TKDV.</p><form id="adminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="adminAccessPassword">Mật khẩu Admin</label><input id="adminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu quản trị"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập quản trị</button></form></div>
+        <p class="text-center text-[11px] text-slate-400 mt-6">SGC Fleet • Phòng TKDV SGC</p>
+      </div></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOP HEADER: SUN PHÚ QUỐC AIRWAYS (SPA) CRIMSON & GOLD     -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 shadow-sm" style="padding-top: env(safe-area-inset-top, 0px);">
+        <!-- Dải Header Đỏ Đô Trầm #9E1422 cao 64px -->
+        <div class="bg-[#9E1422] text-white h-16 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
+                <!-- Bên trái: Biểu tượng mặt trời vàng kim #F5C542 + SGC FLEET / PHÒNG TKDV -->
+                <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+                    <button type="button" onclick="switchMainTab('calendar')" class="flex items-center gap-2.5 sm:gap-3 text-left group cursor-pointer focus:outline-none">
+                        <!-- Sun Emblem SVG Vàng Kim -->
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-12">
+                            <svg class="w-9 h-9 text-[#F5C542]" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="7.5" fill="#F5C542"/>
+                                <path d="M20 3C21.5 7 21.5 9.5 20 11.5C18.5 9.5 18.5 7 20 3Z" fill="#F5C542"/>
+                                <path d="M20 37C21.5 33 21.5 30.5 20 28.5C18.5 30.5 18.5 33 20 37Z" fill="#F5C542"/>
+                                <path d="M3 20C7 18.5 9.5 18.5 11.5 20C9.5 21.5 7 21.5 3 20Z" fill="#F5C542"/>
+                                <path d="M37 20C33 18.5 30.5 18.5 28.5 20C30.5 21.5 33 21.5 37 20Z" fill="#F5C542"/>
+                                <path d="M8 8C11.8 9.8 13.6 11.6 14.5 14.5C11.6 13.6 9.8 11.8 8 8Z" fill="#F5C542"/>
+                                <path d="M32 32C28.2 30.2 26.4 28.4 25.5 25.5C28.4 26.4 30.2 28.2 32 32Z" fill="#F5C542"/>
+                                <path d="M32 8C30.2 11.8 28.4 13.6 25.5 14.5C26.4 11.6 28.2 9.8 32 8Z" fill="#F5C542"/>
+                                <path d="M8 32C9.8 28.2 11.6 26.4 14.5 25.5C13.6 28.4 11.8 30.2 8 32Z" fill="#F5C542"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-serifbrand font-black text-lg sm:text-xl tracking-wider text-white leading-none">
+                                    SGC
+                                </span>
+                                <span class="h-3.5 w-px bg-white/30"></span>
+                                <span class="font-display font-bold text-xs sm:text-sm tracking-widest uppercase text-[#F5C542] truncate">
+                                    PHÒNG TKDV
+                                </span>
+                            </div>
+                            <p class="hidden sm:block text-[10.5px] text-white/80 font-medium tracking-wide mt-0.5 truncate">
+                                Công ty TNHH Kiến trúc cảnh quan Sun Green • Điều Phối Đội Xe
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Liên kết điều hướng phụ kiểu thanh menu SPA -->
+                    <div class="hidden xl:flex items-center gap-6 pl-4 border-l border-white/15 text-[13px] font-semibold text-white/90">
+                        <button type="button" onclick="switchMainTab('calendar')" class="hover:text-[#F5C542] transition cursor-pointer">Đặt xe chuyên dụng</button>
+                        <button type="button" onclick="switchMainTab('list')" class="hover:text-[#F5C542] transition cursor-pointer">Hành trình &amp; Tài xế</button>
+                        <button type="button" onclick="switchMainTab('fleet')" class="hover:text-[#F5C542] transition cursor-pointer">Danh mục đội xe</button>
+                    </div>
+                </div>
+
+                <!-- Bên phải: Chỉ báo kết nối đám mây, Trạng thái Trưởng phòng & Badge VN-VI -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Chỉ báo đồng bộ đám mây thời gian thực -->
+                    <button type="button" id="cloudSyncBtn" onclick="manualCloudRefresh()" title="Bấm để kiểm tra & làm mới đồng bộ thời gian thực từ Firebase dkxe-20a0d"
+                        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/12 hover:bg-white/20 border border-white/20 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
+                        <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-[#F5C542] animate-pulse"></span>
+                        <span id="cloudSyncText" class="hidden md:inline">Đang kết nối...</span>
+                        <span class="md:hidden">Live</span>
+                        <i data-lucide="refresh-cw" class="w-3 h-3 text-white/80"></i>
+                    </button>
+
+                    <!-- Trạng thái Trưởng phòng (giống nút Đăng nhập trên header SPA) -->
+                    <button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
+                        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/12 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
+                        <i data-lucide="user-check" class="w-4 h-4 text-[#F5C542]"></i>
+                        <span id="headerAdminStatusText" class="hidden sm:inline">Trưởng phòng</span>
+                    </button>
+
+                    <!-- Badge ngôn ngữ VN-VI giống Sun Phú Quốc Airways -->
+                    <div class="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/20 border border-white/15 text-[11px] font-display font-bold tracking-wider text-white select-none">
+                        <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 30 20">
+                            <rect width="30" height="20" fill="#DA251D"/>
+                            <polygon fill="#FFFF00" points="15,4 16.76,9.43 22.47,9.43 17.85,12.77 19.61,18.2 15,14.85 10.39,18.2 12.15,12.77 7.53,9.43 13.24,9.43"/>
+                        </svg>
+                        <span>VN-VI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thanh Điều Hướng Tab Trắng Tinh Khôi Với Đường Gạch Chân Đen Dày 2.5px (Kiểu SPA) -->
+        <div class="bg-white border-b border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <nav aria-label="Điều hướng chức năng" class="flex items-center gap-4 sm:gap-8 overflow-x-auto custom-scrollbar">
+                    <button type="button" id="navTabCalendar" onclick="switchMainTab('calendar')"
+                        class="shrink-0 py-3.5 text-xs sm:text-sm font-extrabold text-[#111827] border-b-[2.5px] border-[#111827] flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4 text-[#9E1422]"></i>
+                        <span>Đặt Xe &amp; Lịch Tháng</span>
+                    </button>
+
+                    <button type="button" id="navTabList" onclick="switchMainTab('list')"
+                        class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        <span>Danh Sách &amp; Lịch Tài Xế</span>
+                    </button>
+
+                    <button type="button" id="navTabApprove" onclick="switchMainTab('approve')"
+                        class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Duyệt Lịch (Trưởng Phòng)</span>
+                        <span id="pendingBadgeCount" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
+                    </button>
+
+                    <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
+                        class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="settings-2" class="w-4 h-4"></i>
+                        <span>Quản Lý Đội Xe</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                    -->
+    <!-- ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
+
+        <!-- Cảnh báo quyền Firebase nếu chưa bật Rules (ẩn khi kết nối thành công) -->
+        <div id="firebaseAlertBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
+            <div class="flex items-start gap-2.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div>
+                    <p id="firebaseAlertTitle" class="font-bold text-sm">Đang kiểm tra quyền truy cập Firebase Realtime Database (dkxe-20a0d)...</p>
+                    <p id="firebaseAlertDesc" class="text-amber-800 mt-0.5">Nếu bị lỗi quyền (401/403), hãy mở Firebase Console → dự án <strong>dkxe-20a0d</strong> → Realtime Database → tab <strong>Rules</strong> và đặt <code>".read": true, ".write": true</code> rồi nhấn <strong>Publish</strong>.</p>
+                </div>
+            </div>
+            <button type="button" onclick="manualCloudRefresh()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0 cursor-pointer">
+                Thử kết nối lại
+            </button>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- TAB 1: ĐẶT XE & LỊCH THÁNG                            -->
+        <!-- ===================================================== -->
+        <section id="tabCalendar" class="space-y-6 animate-fade-up">
+
+            <!-- Thanh Tóm Tắt Điều Xe Phong Cách SPA Booking Strip -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#FDF2F3] border border-[#9E1422]/20 text-[#9E1422] flex items-center justify-center shrink-0">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] font-display font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/20">
+                                Lịch Điều Xe Trực Tuyến
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">Khung giờ chia 30 phút (07:00 – 17:00)</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-1">
+                            Đăng Ký Sử Dụng Xe Chuyên Dụng — Phòng TKDV SGC
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Chỉ số nhanh trong ngày chọn -->
+                <div class="grid grid-cols-3 gap-2.5 sm:flex sm:items-center sm:gap-3 shrink-0">
+                    <div class="px-3.5 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ngày sử dụng</div>
+                        <div id="heroSelectedDateLabel" class="font-display font-extrabold text-xs sm:text-sm text-[#111827] mt-0.5">--/--/----</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-amber-50/80 border border-amber-200/80 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Chờ duyệt</div>
+                        <div id="heroPendingCount" class="font-display font-extrabold text-xs sm:text-sm text-amber-800 mt-0.5">0 chuyến</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Đã duyệt</div>
+                        <div id="heroApprovedCount" class="font-display font-extrabold text-xs sm:text-sm text-emerald-800 mt-0.5">0 chuyến</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BƯỚC 1: LỊCH THÁNG THU GỌN TRỰC QUAN + TÌNH TRẠNG 6 XE TRONG NGÀY -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Cột trái (5 cột): Lịch tháng nhỏ gọn, trực quan -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-4 border border-[#E5E7EB] shadow-2xs flex flex-col justify-between space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bước 1 • Chọn Ngày</span>
+                            <h2 id="calendarMonthTitle" class="font-display font-extrabold text-base text-[#111827] leading-tight">
+                                Tháng 12 / 2026
+                            </h2>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <select id="calendarVehicleFilter" aria-label="Lọc lịch tháng theo xe"
+                                class="px-2 py-1.5 rounded-lg bg-[#F8F7F5] border border-[#E5E7EB] text-[11px] font-bold text-[#111827] focus:outline-none focus:border-[#9E1422] max-w-[115px]">
+                                <option value="all">Tất cả 6 xe</option>
+                            </select>
+                            <button type="button" id="btnPrevMonth" title="Tháng trước"
+                                class="w-7 h-7 rounded-lg bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-[#111827] flex items-center justify-center transition cursor-pointer">
+                                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" id="btnTodayMonth"
+                                class="px-2 h-7 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-[11px] font-bold transition cursor-pointer">
+                                Hôm nay
+                            </button>
+                            <button type="button" id="btnNextMonth" title="Tháng sau"
+                                class="w-7 h-7 rounded-lg bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-[#111827] flex items-center justify-center transition cursor-pointer">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tiêu đề thứ gọn -->
+                    <div class="grid grid-cols-7 gap-1 text-center">
+                        <div class="text-[10px] font-display font-bold text-slate-400">T2</div>
+                        <div class="text-[10px] font-display font-bold text-slate-400">T3</div>
+                        <div class="text-[10px] font-display font-bold text-slate-400">T4</div>
+                        <div class="text-[10px] font-display font-bold text-slate-400">T5</div>
+                        <div class="text-[10px] font-display font-bold text-slate-400">T6</div>
+                        <div class="text-[10px] font-display font-bold text-[#E5A93C]">T7</div>
+                        <div class="text-[10px] font-display font-bold text-[#9E1422]">CN</div>
+                    </div>
+
+                    <!-- Lưới lịch tháng thu gọn -->
+                    <div id="monthlyCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+
+                    <!-- Chú thích chấm màu trực quan -->
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500">
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Đã duyệt</span>
+                            <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Chờ duyệt</span>
+                            <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-[#9E1422]"></span> Đang chọn</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400">Bấm ngày để xem giờ</span>
+                    </div>
+                </div>
+
+                <!-- Cột phải (7 cột): Tổng quan trực quan 6 xe trong ngày đang chọn -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs flex flex-col justify-between space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tình Trạng Đội Xe Trong Ngày</span>
+                            <h2 class="font-display font-extrabold text-base text-[#111827]">
+                                Mức Độ Sử Dụng Đội Xe — Ngày <span id="dayOverviewDateLabel" class="text-[#9E1422]">--/--/----</span>
+                            </h2>
+                        </div>
+                        <button type="button" onclick="scrollToMatrix()" class="px-3 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white text-xs font-bold transition cursor-pointer">
+                            Chọn giờ ở bảng dưới ↓
+                        </button>
+                    </div>
+
+                    <!-- 6 thẻ mini trực quan cho 6 xe -->
+                    <div id="dayFleetOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Thanh màu biểu thị tỷ lệ khung giờ (07:00 – 17:00) đã đăng ký</span>
+                        <span class="font-bold text-[#9E1422]">Bước 2 ở ngay bên dưới ↓</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BẢNG MA TRẬN KHUNG GIỜ 30 PHÚT (07:00 - 17:00) CHO 6 XE -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bảng Khóa Giờ Chống Trùng</span>
+                            <span id="gridDateDisplayBadge" class="px-2.5 py-0.5 rounded-md bg-[#111827] text-white font-display text-xs font-bold">--/--/----</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
+                            Bước 2: Chọn Xe &amp; Khung Giờ 30 Phút (07:00 – 17:00) Trên Bảng Chống Trùng
+                        </h2>
+                        <p class="text-xs text-slate-500">
+                            Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.
+                        </p>
+                    </div>
+
+                    <!-- Chú thích ma trận -->
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                        <span class="px-2.5 py-1 rounded-lg bg-[#F8F7F5] border border-[#E5E7EB] text-slate-600">Trống (Bấm chọn)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#9E1422] text-white">Đang chọn</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> Chờ duyệt
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> Đã duyệt
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Bảng cuộn ngang -->
+                <div class="overflow-x-auto custom-scrollbar rounded-xl border border-[#E5E7EB]">
+                    <table class="w-full border-collapse text-left min-w-[1180px]">
+                        <thead>
+                            <tr id="dailyGridHeaderRow" class="bg-[#111827] text-white">
+                                <th class="sticky left-0 z-20 bg-[#111827] px-3.5 py-3 text-xs font-display font-bold uppercase tracking-wider border-r border-slate-700 min-w-[190px]">
+                                    Phương Tiện / Biển Số
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="dailyGridBody" class="divide-y divide-[#E5E7EB] text-xs"></tbody>
+                    </table>
+                </div>
+
+                <!-- Thanh xác nhận khung giờ & chuyển sang Bước 3 điền thông tin -->
+                <div id="gridProceedBar" class="hidden rounded-xl bg-[#FDF2F3] border border-[#9E1422]/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <span class="w-8 h-8 rounded-lg bg-[#9E1422] text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <div class="font-bold text-[#9E1422]">Đã chọn xe &amp; khung giờ trên bảng:</div>
+                            <div id="gridProceedSummary" class="font-display font-extrabold text-sm text-[#111827]">--</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="clearSlotSelection()" class="px-3 py-2 rounded-xl bg-white border border-[#E5E7EB] text-xs font-bold text-slate-600 hover:text-[#9E1422] cursor-pointer">
+                            Chọn lại
+                        </button>
+                        <button type="button" onclick="jumpToBookingForm()" class="px-4 py-2 rounded-xl btn-spa-primary font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <span>Tiếp tục điền thông tin</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BƯỚC 3: ĐIỀN THÔNG TIN CHUYẾN XE -->
+            <div id="bookingFormCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm transition-all duration-300">
+                    <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E5E7EB]">
+                        <div>
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Bước 3 • Phiếu Yêu Cầu Điều Xe</span>
+                            <h2 class="font-display font-extrabold text-lg text-[#111827]">Điền Thông Tin Đăng Ký</h2>
+                        </div>
+                        <button type="button" onclick="clearSlotSelection()" class="text-xs font-semibold text-slate-400 hover:text-[#9E1422] transition cursor-pointer">
+                            Đặt lại giờ
+                        </button>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-4">
+                        <!-- Khối hiển thị tự động Xe, Ngày & Khung giờ đã chọn từ Lịch & Bảng chống trùng -->
+                        <div id="pickedSlotSummaryBox" class="p-3.5 rounded-xl bg-[#FDF2F3]/80 border border-[#9E1422]/25 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422] flex items-center gap-1.5">
+                                    <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                                    Lịch đã chọn từ bảng
+                                </span>
+                                <span id="selectedDurationBadge" class="text-[11px] font-display font-bold px-2.5 py-0.5 rounded-md bg-white text-slate-600 border border-[#E5E7EB]">
+                                    Chưa chọn giờ
+                                </span>
+                            </div>
+
+                            <div id="pickedSlotEmptyPrompt" class="bg-white rounded-xl p-3 border border-dashed border-[#9E1422]/40 text-xs text-slate-600 flex items-center justify-between gap-2">
+                                <span>1. Chọn <strong>Ngày</strong> ở lịch tháng → 2. Bấm chọn <strong>Xe &amp; Khung giờ</strong> ở bảng chống trùng bên dưới.</span>
+                                <button type="button" onclick="scrollToMatrix()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#9E1422] text-white font-bold text-[11px] cursor-pointer">
+                                    Chọn giờ ↑
+                                </button>
+                            </div>
+
+                            <div id="pickedSlotFilledInfo" class="hidden bg-white rounded-xl p-3 border border-[#E5E7EB] space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="pickedVehicleTitle" class="font-display font-extrabold text-sm text-[#111827]">--</span>
+                                    <button type="button" onclick="scrollToMatrix()" class="text-[11px] font-bold text-[#9E1422] hover:underline cursor-pointer">Đổi giờ</button>
+                                </div>
+                                <div class="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <span>📅 Ngày: <strong id="pickedDateText" class="text-[#111827]">--/--/----</strong></span>
+                                    <span>🕒 Giờ: <strong id="pickedTimeText" class="text-[#9E1422]">--:--</strong></span>
+                                </div>
+                                <div id="pickedDriverText" class="text-[11px] text-slate-500">Tài xế: --</div>
+                            </div>
+                        </div>
+
+                        <!-- Dự án đăng ký -->
+                        <div>
+                            <label for="inputProject" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                Dự án đăng ký <span class="text-[#9E1422]">*</span>
+                            </label>
+                            <input type="text" id="inputProject" required placeholder="VD: DA Bà Nà / Công viên Châu Á"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                        </div>
+
+                        <!-- Người đăng ký & SĐT liên hệ -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="inputRequester" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                    Người đăng ký <span class="text-[#9E1422]">*</span>
+                                </label>
+                                <input type="text" id="inputRequester" required placeholder="Họ và tên người đặt"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                            </div>
+                            <div>
+                                <label for="inputRequesterPhone" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                    SĐT liên hệ
+                                </label>
+                                <input type="tel" id="inputRequesterPhone" placeholder="VD: 0905 xxx xxx"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                            </div>
+                        </div>
+
+                        <!-- Địa điểm đi - Địa điểm tới (nhập tay) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="inputFrom" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                    Địa điểm đi <span class="text-[#9E1422]">*</span>
+                                </label>
+                                <input type="text" id="inputFrom" required placeholder="Nhập điểm xuất phát"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                            </div>
+                            <div>
+                                <label for="inputTo" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                    Địa điểm tới <span class="text-[#9E1422]">*</span>
+                                </label>
+                                <input type="text" id="inputTo" required placeholder="Nhập điểm đến"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
+                            </div>
+                        </div>
+
+                        <!-- Mục đích sử dụng -->
+                        <div>
+                            <label for="inputPurpose" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                Mục đích sử dụng <span class="text-[#9E1422]">*</span>
+                            </label>
+                            <textarea id="inputPurpose" rows="2" required placeholder="Nhập chi tiết hàng hóa, cây xanh, vật tư cần vận chuyển hoặc công việc tưới cây, cẩu hàng..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition"></textarea>
+                        </div>
+
+                        <!-- Nút gửi đăng ký phong cách nút "Tìm kiếm →" của Sun Phú Quốc Airways -->
+                        <button type="submit" id="btnSubmitBooking"
+                            class="w-full py-3.5 rounded-xl btn-spa-primary font-display font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Đăng ký xe</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 2: DANH SÁCH & LỊCH TÀI XẾ                        -->
+        <!-- ===================================================== -->
+        <section id="tabList" class="hidden space-y-5 animate-fade-up">
+
+            <!-- Dải thẻ chọn nhanh theo từng xe cho Tài xế -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra Cứu Lịch Chạy Theo Xe</span>
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-[#111827]">Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="exportBookingsCSV('all')"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 text-[#111827] border border-[#E5E7EB] text-xs font-bold transition cursor-pointer">
+                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span>Xuất tất cả Excel</span>
+                        </button>
+                        <button type="button" id="btnExportFilteredVehicle" onclick="exportCurrentFilteredCSV()"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Xuất lịch xe đang chọn</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="driverQuickVehiclePills" class="flex items-center gap-2.5 overflow-x-auto custom-scrollbar pb-1.5"></div>
+            </div>
+
+            <!-- Driver Schedule Banner (Thiết kế kiểu thẻ hành trình hàng không SPA HAN ⇄ PQC) -->
+            <div id="driverBannerCard" class="hidden rounded-2xl bg-gradient-to-r from-[#9E1422] via-[#8B111E] to-[#6E0D17] text-white p-5 sm:p-6 shadow-md border border-[#9E1422] relative overflow-hidden">
+                <div class="absolute right-4 -bottom-8 opacity-10 pointer-events-none">
+                    <svg class="w-48 h-48 text-[#F5C542]" viewBox="0 0 40 40" fill="currentColor">
+                        <circle cx="20" cy="20" r="8"/>
+                        <path d="M20 2l2 8h-4l2-8zm0 36l2-8h-4l2 8zM2 20l8-2v4l-8-2zm36 0l-8-2v4l8-2z"/>
+                    </svg>
+                </div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="bannerVehicleName" class="px-3 py-1 rounded-lg bg-[#F5C542] text-[#111827] font-display font-extrabold text-xs uppercase tracking-wider">Xe tải 1</span>
+                            <span id="bannerVehiclePlate" class="px-3 py-1 rounded-lg bg-black/25 border border-white/20 font-display font-extrabold text-xs tracking-wider text-white">Chưa cập nhật biển số</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl flex flex-wrap items-center gap-3">
+                            <span>Tài xế: <span id="bannerDriverName" class="text-white">--</span></span>
+                            <a id="bannerDriverPhoneLink" href="tel:" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-[#9E1422] hover:bg-[#F5C542] hover:text-[#111827] font-display font-extrabold text-xs transition shadow-2xs">
+                                <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                                <span id="bannerDriverPhone">--</span>
+                            </a>
+                        </h3>
+                        <p id="bannerVehicleNote" class="text-xs text-white/80">--</p>
+                    </div>
+
+                    <!-- Thống kê & Chuyến sắp tới kiểu thẻ hành trình SPA -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:min-w-[440px]">
+                        <div class="p-3.5 rounded-xl bg-black/20 border border-white/15">
+                            <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#F5C542]">Tổng hợp chuyến chạy</div>
+                            <div class="mt-1.5 flex items-center gap-3.5 font-display text-sm font-extrabold">
+                                <span class="text-white">Tổng: <b id="bannerStatTotal">0</b></span>
+                                <span class="text-emerald-300">Duyệt: <b id="bannerStatApproved">0</b></span>
+                                <span class="text-[#F5C542]">Chờ: <b id="bannerStatPending">0</b></span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-white/12 border border-white/20">
+                            <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#F5C542] flex items-center gap-1">
+                                <i data-lucide="arrow-right-left" class="w-3 h-3"></i> Hành trình sắp tới gần nhất
+                            </div>
+                            <div id="bannerNextTrip" class="mt-1 text-xs font-bold text-white leading-snug">
+                                Chưa có lịch chạy sắp tới
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh bộ lọc & chuyển đổi chế độ xem -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Lọc theo tháng</label>
+                        <input type="month" id="filterListMonth"
+                            class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Chọn phương tiện</label>
+                        <select id="filterListVehicle"
+                            class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                            <option value="all">Tất cả 6 xe</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Trạng thái duyệt</label>
+                        <select id="filterListStatus"
+                            class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="approved">Đã duyệt (Có lệnh QR)</option>
+                            <option value="pending">Chờ duyệt</option>
+                            <option value="rejected">Từ chối</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tìm kiếm nhanh</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="filterListSearch" placeholder="Tìm người đặt, dự án, điểm đi/tới, mã lệnh..."
+                                class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-medium text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh chuyển chế độ xem Thẻ Lịch Chạy / Bảng Chi Tiết -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <span id="listResultCounter" class="text-xs font-bold text-slate-500">Hiển thị 0 phiếu đăng ký</span>
+                    <div class="inline-flex p-1 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB]">
+                        <button type="button" id="btnViewCards" onclick="setDriverViewMode('cards')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Thẻ Lịch Chạy
+                        </button>
+                        <button type="button" id="btnViewTable" onclick="setDriverViewMode('table')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i> Dạng Bảng
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chế độ 1: Dạng Thẻ Hành Trình SPA -->
+                <div id="bookingsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Chế độ 2: Dạng Bảng Chi Tiết -->
+                <div id="bookingsTableContainer" class="hidden overflow-x-auto custom-scrollbar rounded-xl border border-[#E5E7EB]">
+                    <table class="w-full text-left border-collapse min-w-[960px]">
+                        <thead>
+                            <tr class="bg-[#111827] text-white text-[11px] font-display uppercase tracking-wider">
+                                <th class="px-3.5 py-3">Ngày &amp; Giờ</th>
+                                <th class="px-3.5 py-3">Xe / Biển Số / Tài Xế</th>
+                                <th class="px-3.5 py-3">Hành Trình (Đi ⇄ Tới)</th>
+                                <th class="px-3.5 py-3">Người Đặt &amp; Dự Án</th>
+                                <th class="px-3.5 py-3">Trạng Thái</th>
+                                <th class="px-3.5 py-3 text-right">Thẻ Lệnh</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody" class="divide-y divide-[#E5E7EB] text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 3: DUYỆT LỊCH (TRƯỞNG PHÒNG - BẢO VỆ MẬT KHẨU)    -->
+        <!-- ===================================================== -->
+        <section id="tabApprove" class="hidden space-y-5 animate-fade-up">
+
+            <!-- Màn hình Khóa Mật Khẩu Trưởng Phòng -->
+            <div id="adminLockScreen" class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] shadow-md text-center space-y-5 my-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#9E1422] text-[#F5C542] flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="lock-keyhole" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Khu Vực Phê Duyệt Nội Bộ</span>
+                    <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Xác Thực Trưởng Phòng TKDV</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Nhập mật khẩu quản trị để duyệt phiếu đăng ký xe, cấp mã lệnh QR hoặc thu hồi lịch.
+                    </p>
+                </div>
+
+                <form id="adminLoginForm" class="space-y-3.5 text-left">
+                    <div>
+                        <label for="adminPwdInput" class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu Trưởng phòng</label>
+                        <div class="relative">
+                            <input type="password" id="adminPwdInput" required placeholder="Nhập mật khẩu quản trị..."
+                                class="w-full px-4 py-3 pr-11 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-sm font-bold text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422]">
+                            <button type="button" onclick="toggleAdminPwdVisibility()" title="Ẩn/hiện mật khẩu"
+                                class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#111827] cursor-pointer">
+                                <i id="adminPwdEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-xl btn-spa-primary font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Mở khóa quyền duyệt</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Giao diện Quản trị & Phê duyệt sau khi mở khóa -->
+            <div id="adminDashboardPanel" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-display font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">
+                            Đã xác thực Trưởng Phòng
+                        </span>
+                        <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#111827] mt-1">
+                            Phê Duyệt Yêu Cầu &amp; Cấp Lệnh Điều Xe
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openChangePwdModal()"
+                            class="px-3.5 py-2 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 text-[#111827] border border-[#E5E7EB] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Đổi mật khẩu
+                        </button>
+                        <button type="button" onclick="lockAdminSession()"
+                            class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Khóa phiên
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc trạng thái duyệt -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="appFilterPending" onclick="setApproveFilter('pending')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-[#9E1422] text-white cursor-pointer">
+                        Chờ duyệt (<span id="countTabPending">0</span>)
+                    </button>
+                    <button type="button" id="appFilterApproved" onclick="setApproveFilter('approved')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111827] border border-[#E5E7EB] hover:bg-[#F8F7F5] cursor-pointer">
+                        Đã duyệt (<span id="countTabApproved">0</span>)
+                    </button>
+                    <button type="button" id="appFilterRejected" onclick="setApproveFilter('rejected')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111827] border border-[#E5E7EB] hover:bg-[#F8F7F5] cursor-pointer">
+                        Đã từ chối (<span id="countTabRejected">0</span>)
+                    </button>
+                    <button type="button" id="appFilterAll" onclick="setApproveFilter('all')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111827] border border-[#E5E7EB] hover:bg-[#F8F7F5] cursor-pointer">
+                        Tất cả (<span id="countTabAll">0</span>)
+                    </button>
+                </div>
+
+                <!-- Danh sách phiếu cần duyệt -->
+                <div id="approveCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 4: QUẢN LÝ ĐỘI XE (BẢO VỆ MẬT KHẨU + THÊM/XÓA XE) -->
+        <!-- ===================================================== -->
+        <section id="tabFleet" class="hidden space-y-5 animate-fade-up">
+            <!-- Màn hình Khóa Mật Khẩu cho Tab Quản Lý Đội Xe -->
+            <div id="fleetLockScreen" class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] shadow-md text-center space-y-5 my-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#9E1422] text-[#F5C542] flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="lock-keyhole" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Khu Vực Quản Trị Đội Xe</span>
+                    <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Xác Thực Quản Lý Đội Xe</h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Nhập mật khẩu quản trị để đổi tên xe, cập nhật biển số/tài xế, thêm xe mới hoặc xóa xe.
+                    </p>
+                </div>
+
+                <form id="fleetLoginForm" class="space-y-3.5 text-left">
+                    <div>
+                        <label for="fleetPwdInput" class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu quản trị</label>
+                        <div class="relative">
+                            <input type="password" id="fleetPwdInput" required placeholder="Nhập mật khẩu quản trị..."
+                                class="w-full px-4 py-3 pr-11 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-sm font-bold text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422]">
+                            <button type="button" onclick="toggleFleetPwdVisibility()" title="Ẩn/hiện mật khẩu"
+                                class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#111827] cursor-pointer">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-xl btn-spa-primary font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Mở khóa quản lý đội xe</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Giao diện Quản Lý Đội Xe sau khi mở khóa -->
+            <div id="fleetDashboardPanel" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-display font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">
+                            Đã xác thực Quản Trị Đội Xe
+                        </span>
+                        <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#111827] mt-1">
+                            Quản Lý Danh Mục Đội Xe (<span id="fleetTotalCountLabel">6</span> Xe) — Phòng TKDV SGC
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Chỉnh sửa Tên xe, Biển số, Tài xế, hoặc Thêm / Xóa xe. Dữ liệu đồng bộ tức thì lên Firebase.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openAddVehicleModal()"
+                            class="px-4 py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Thêm Xe Mới
+                        </button>
+                        <button type="button" onclick="lockAdminSession()"
+                            class="px-3.5 py-2.5 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Khóa phiên
+                        </button>
+                    </div>
+                </div>
+
+                <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+                  <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản trị người dùng</span><h3 class="font-display font-extrabold text-lg text-[#111827] mt-1">Cấp tài khoản cho Giám sát</h3><p class="text-xs text-slate-500 mt-1">Trưởng phòng tạo, khóa hoặc xóa tài khoản. Mỗi Giám sát sử dụng tên đăng nhập và mật khẩu riêng.</p></div>
+                  <form id="createSupervisorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorUsername">Tên đăng nhập *</label><input id="newSupervisorUsername" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="giam_sat_01"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorName">Họ và tên *</label><input id="newSupervisorName" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorPhone">Số điện thoại *</label><input id="newSupervisorPhone" type="tel" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorProject">Dự án quản lý *</label><input id="newSupervisorProject" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorPassword">Mật khẩu *</label><input id="newSupervisorPassword" type="password" minlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
+                    <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-sm">+ Tạo tài khoản</button></div>
+                  </form>
+                  <div><h4 class="text-sm font-display font-extrabold text-[#111827] mb-2">Danh sách tài khoản Giám sát</h4><div id="supervisorUsersList" class="space-y-2"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="bg-white border-t border-[#E5E7EB] py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>
+                <span class="font-serifbrand font-bold text-[#9E1422]">SGC FLEET</span> • Phòng TKDV SGC — Công ty TNHH Kiến trúc cảnh quan Sun Green
+            </div>
+            <div class="text-[11px] text-slate-400">
+                Đồng bộ đám mây Firebase (dkxe-20a0d) thời gian thực • Khung giờ tiêu chuẩn 07:00 – 17:00
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: THẺ LỆNH ĐIỀU XE ĐIỆN TỬ (SPA BOARDING PASS QR)  -->
+    <!-- ========================================================= -->
+    <div id="dispatchPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="w-full max-w-md my-auto animate-fade-up">
+            <div class="flex items-center justify-between text-white mb-2.5 px-1">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-[#F5C542]">Thẻ Lệnh Điều Xe Điện Tử (Boarding Pass)</span>
+                <button type="button" onclick="closeDispatchPassModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Khung Thẻ Lệnh Phong Cách Sun Phú Quốc Airways -->
+            <div id="boardingPassCaptureArea" class="bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#E5E7EB]">
+                <!-- Header Đỏ Đô #9E1422 & Vàng Kim #F5C542 -->
+                <div class="bg-[#9E1422] text-white px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-7 h-7 text-[#F5C542] shrink-0" viewBox="0 0 40 40" fill="currentColor">
+                            <circle cx="20" cy="20" r="8"/>
+                            <path d="M20 2l2 8h-4l2-8zm0 36l2-8h-4l2 8zM2 20l8-2v4l-8-2zm36 0l-8-2v4l8-2z"/>
+                        </svg>
+                        <div>
+                            <div class="text-[10px] font-display font-bold uppercase tracking-widest text-[#F5C542]">SUN GREEN LANDSCAPE • TKDV SGC</div>
+                            <div class="font-display font-extrabold text-base tracking-tight">LỆNH ĐIỀU ĐỘNG XE</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] uppercase text-white/75 font-semibold">Mã Lệnh</div>
+                        <div id="passCodeDisplay" class="font-display font-extrabold text-xs bg-black/25 px-2.5 py-1 rounded-md tracking-wider text-[#F5C542]">SGC-0000</div>
+                    </div>
+                </div>
+
+                <!-- Thông tin xe & tuyến đường kiểu vé hàng không SPA -->
+                <div class="p-5 space-y-4">
+                    <div class="flex items-center justify-between bg-[#F8F7F5] rounded-xl p-3.5 border border-[#E5E7EB]">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase text-slate-400">Phương tiện điều động</div>
+                            <div id="passVehicleName" class="font-display font-extrabold text-base text-[#111827]">Xe tải 1</div>
+                            <div class="text-xs font-medium text-slate-600 mt-0.5">Tài xế: <strong id="passDriverName" class="text-[#111827]">--</strong></div>
+                        </div>
+                        <div class="text-right">
+                            <span id="passVehiclePlate" class="inline-block px-3 py-1.5 rounded-lg bg-[#111827] text-[#F5C542] font-display font-extrabold text-xs tracking-wider">
+                                Chưa cập nhật
+                            </span>
+                            <div id="passDriverPhone" class="font-display text-[11px] font-bold text-slate-500 mt-1">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Tuyến đường Điểm đi ⇄ Điểm tới -->
+                    <div class="grid grid-cols-11 items-center gap-2 px-1">
+                        <div class="col-span-5">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">Điểm đi</div>
+                            <div id="passFromLocation" class="text-xs sm:text-sm font-extrabold text-[#111827] leading-snug mt-0.5">--</div>
+                        </div>
+                        <div class="col-span-1 flex justify-center">
+                            <div class="w-7 h-7 rounded-full bg-[#FDF2F3] text-[#9E1422] flex items-center justify-center">
+                                <i data-lucide="arrow-right-left" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <div class="col-span-5 text-right">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">Điểm tới</div>
+                            <div id="passToLocation" class="text-xs sm:text-sm font-extrabold text-[#111827] leading-snug mt-0.5">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Ngày & Giờ chạy -->
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="p-3 rounded-xl bg-[#FDF2F3]/70 border border-[#9E1422]/20">
+                            <div class="text-[10px] font-bold uppercase text-[#9E1422]">Ngày sử dụng</div>
+                            <div id="passDate" class="font-display font-extrabold text-sm text-[#111827] mt-0.5">--/--/----</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#FDF2F3]/70 border border-[#9E1422]/20">
+                            <div class="text-[10px] font-bold uppercase text-[#9E1422]">Khung giờ chạy</div>
+                            <div id="passTimeRange" class="font-display font-extrabold text-sm text-[#111827] mt-0.5">07:00 - 09:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết người đặt & dự án -->
+                    <div class="text-xs space-y-1.5 border-t border-slate-100 pt-3">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Người đăng ký:</span>
+                            <span id="passRequester" class="font-bold text-[#111827] text-right">--</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Dự án:</span>
+                            <span id="passProject" class="font-bold text-[#111827] text-right">--</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500">Mục đích sử dụng:</span>
+                            <p id="passPurpose" class="font-medium text-slate-800 mt-1 bg-[#F8F7F5] p-2.5 rounded-xl border border-[#E5E7EB]">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đường cắt răng cưa vé điện tử -->
+                <div class="relative border-t-2 border-dashed border-[#E5E7EB] my-1">
+                    <div class="ticket-notch-left"></div>
+                    <div class="ticket-notch-right"></div>
+                </div>
+
+                <!-- Khu vực Mã QR Xác Thực -->
+                <div class="px-5 py-4 bg-[#F8F7F5] flex items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span id="passStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold">
+                            ĐÃ DUYỆT ĐIỀU XE
+                        </span>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            Xuất trình thẻ lệnh điện tử này cho bảo vệ cổng hoặc tài xế SGC trước khi xuất bến.
+                        </p>
+                    </div>
+                    <div class="p-2 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs shrink-0">
+                        <canvas id="passQrCanvas" width="92" height="92" class="block"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút tải ảnh PNG & đóng -->
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+                <button type="button" onclick="downloadBoardingPassPNG()"
+                    class="py-3 rounded-xl btn-spa-primary font-display font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="image-down" class="w-4 h-4"></i>
+                    <span>Tải Ảnh PNG (Gửi Zalo)</span>
+                </button>
+                <button type="button" onclick="closeDispatchPassModal()"
+                    class="py-3 rounded-xl bg-white hover:bg-slate-100 text-[#111827] font-display font-bold text-xs sm:text-sm shadow-md cursor-pointer">
+                    Đóng lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: CHI TIẾT KHUNG GIỜ & HỦY ĐƠN CHỜ DUYỆT           -->
+    <!-- ========================================================= -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Chi Tiết Lịch Đăng Ký Xe</h3>
+                <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="detailModalBody" class="p-5 space-y-3 text-xs sm:text-sm"></div>
+            <div id="detailModalFooter" class="px-5 py-3.5 bg-[#F8F7F5] border-t border-[#E5E7EB] flex items-center justify-end gap-2"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: TỪ CHỐI ĐƠN (NHẬP LÝ DO)                         -->
+    <!-- ========================================================= -->
+    <div id="rejectModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Từ Chối / Thu Hồi Lịch Xe</h3>
+                <button type="button" onclick="closeRejectModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="rejectForm" class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">
+                    Khi từ chối, các khung giờ của phiếu này sẽ tự động được <strong>mở khóa</strong> trên lịch để nhân viên khác đăng ký.
+                </p>
+                <div>
+                    <label for="rejectReasonInput" class="block text-xs font-bold text-[#111827] mb-1">Lý do từ chối *</label>
+                    <textarea id="rejectReasonInput" rows="3" required placeholder="VD: Xe bảo dưỡng định kỳ / Ưu tiên dự án khẩn cấp..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#9E1422]"></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeRejectModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary text-xs font-bold cursor-pointer">Xác Nhận Từ Chối</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: ĐỔI MẬT KHẨU TRƯỞNG PHÒNG                        -->
+    <!-- ========================================================= -->
+    <div id="changePwdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#111827] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Đổi Mật Khẩu Trưởng Phòng</h3>
+                <button type="button" onclick="closeChangePwdModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="changePwdForm" class="p-5 space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu hiện tại *</label>
+                    <input type="password" id="oldPwdInput" required class="w-full px-3.5 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#111827] mb-1">Mật khẩu mới *</label>
+                    <input type="password" id="newPwdInput" required minlength="4" class="w-full px-3.5 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#111827] mb-1">Nhập lại mật khẩu mới *</label>
+                    <input type="password" id="confirmPwdInput" required minlength="4" class="w-full px-3.5 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeChangePwdModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Đóng</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl btn-spa-primary text-xs font-bold cursor-pointer">Lưu Mật Khẩu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5: THÊM XE CHUYÊN DỤNG MỚI                          -->
+    <!-- ========================================================= -->
+    <div id="addVehicleModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Thêm Xe Chuyên Dụng Mới</h3>
+                <button type="button" onclick="closeAddVehicleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="addVehicleForm" class="p-5 space-y-3.5 text-xs">
+                <div>
+                    <label for="newVehName" class="block font-bold text-[#111827] mb-1">Tên xe hiển thị *</label>
+                    <input type="text" id="newVehName" required placeholder="VD: Xe tải 3 / Xe bán tải / Xe bồn 4"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                </div>
+                <div>
+                    <label for="newVehPlate" class="block font-bold text-[#111827] mb-1">Biển số xe</label>
+                    <input type="text" id="newVehPlate" placeholder="VD: 43C-345.67 (để trống nếu chưa có)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="newVehDriver" class="block font-bold text-[#111827] mb-1">Tên tài xế *</label>
+                        <input type="text" id="newVehDriver" required placeholder="Họ tên tài xế"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="newVehPhone" class="block font-bold text-[#111827] mb-1">SĐT tài xế</label>
+                        <input type="tel" id="newVehPhone" placeholder="0905 xxx xxx"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="newVehNote" class="block font-bold text-[#111827] mb-1">Ghi chú kỹ thuật / Tải trọng</label>
+                    <input type="text" id="newVehNote" placeholder="VD: Xe tải 1.5 tấn chuyên chở cây hoa cảnh"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm text-slate-700 focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddVehicleModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary font-bold cursor-pointer">Thêm Xe &amp; Đồng Bộ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC (FIREBASE REALTIME dkxe-20a0d + QR)      -->
+    <!-- ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. CẤU HÌNH FIREBASE REALTIME DATABASE (DỰ ÁN: dkxe-20a0d)
+        // ---------------------------------------------------------
+        const FIREBASE_ENDPOINTS = [
+            'https://dkxe-20a0d-default-rtdb.firebaseio.com/tkdv_sgc_spa_v1',
+            'https://dkxe-20a0d-default-rtdb.asia-southeast1.firebasedatabase.app/tkdv_sgc_spa_v1'
+        ];
+        let activeCloudDbUrl = FIREBASE_ENDPOINTS[0];
+        const LOCAL_STORAGE_KEY = 'sgc_tkdv_spa_fleet_v1';
+        const SESSION_ADMIN_KEY = 'sgc_tkdv_admin_unlocked';
+        const SESSION_USER_KEY = 'sgc_tkdv_active_user';
+        const DEFAULT_ADMIN_PWD = 'admin';
+
+        // 6 chiếc xe cố định của Phòng TKDV SGC (biển số bổ sung sau tại Tab 4 - ứng với lái xe)
+        const DEFAULT_VEHICLES = [
+            { id: 'xe-tai-1', order: 1, name: 'Xe tải 1', plate: 'Chưa cập nhật biển số', driver: 'Lê Văn Hoàng', phone: '0905 112 334', note: 'Xe tải thùng 2.5 tấn chở vật tư, cây bụi cảnh quan' },
+            { id: 'xe-tai-2', order: 2, name: 'Xe tải 2', plate: 'Chưa cập nhật biển số', driver: 'Phạm Quốc Bảo', phone: '0914 556 789', note: 'Xe tải ben 3.5 tấn chở đất màu, cát, giá thể' },
+            { id: 'xe-cau-tai', order: 3, name: 'Xe cẩu tải', plate: 'Chưa cập nhật biển số', driver: 'Trần Đình Dũng', phone: '0905 889 412', note: 'Xe tải gắn cẩu 5 tấn cẩu cây bóng mát & thiết bị' },
+            { id: 'xe-bon-1', order: 4, name: 'Xe bồn 1', plate: 'Chưa cập nhật biển số', driver: 'Nguyễn Văn Sơn', phone: '0935 221 908', note: 'Xe bồn 8m³ tưới dưỡng cây xanh & rửa đường' },
+            { id: 'xe-bon-2', order: 5, name: 'Xe bồn 2', plate: 'Chưa cập nhật biển số', driver: 'Đặng Minh Tâm', phone: '0905 667 321', note: 'Xe bồn chuyên trách tuyến cảnh quan Bà Nà' },
+            { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: 'Chưa cập nhật biển số', driver: 'Võ Thanh Hải', phone: '0913 774 850', note: 'Xe bồn cấp nước công viên & khu đô thị' }
+        ];
+
+        // 20 khung giờ chia theo 30 phút từ 07:00 đến 17:00
+        const TIME_SLOTS = Array.from({ length: 20 }, (_, i) => {
+            const sMins = 7 * 60 + i * 30;
+            const eMins = sMins + 30;
+            const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+            return { index: i, start: fmt(sMins), end: fmt(eMins), label: `${fmt(sMins)} - ${fmt(eMins)}` };
+        });
+
+        function getLocalDateStr(d = new Date()) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        const todayStr = getLocalDateStr();
+        const nowObj = new Date();
+
+        const state = {
+            vehicles: JSON.parse(JSON.stringify(DEFAULT_VEHICLES)),
+            bookings: [],
+            adminPassword: DEFAULT_ADMIN_PWD,
+            supervisorUsers: [],
+            currentMonth: nowObj.getMonth(),
+            currentYear: nowObj.getFullYear(),
+            selectedDate: todayStr,
+            calendarVehicleFilter: 'all',
+            selection: { vehicleId: '', slots: [] },
+            driverFilterVehicle: 'all',
+            driverViewMode: 'cards',
+            approveFilter: 'pending',
+            activeDetailId: null,
+            activeRejectId: null,
+            activePassId: null,
+            isCloudConnected: false
+        };
+
+        let eventSource = null;
+        let pollTimer = null;
+
+        // ---------------------------------------------------------
+        // 2. DỮ LIỆU MẪU THỰC TẾ PHÒNG TKDV SGC
+        // ---------------------------------------------------------
+        function buildInitialBookings() {
+            return [
+                {
+                    id: 'bk-sgc-101',
+                    dispatchCode: 'SGC-26101',
+                    status: 'approved',
+                    vehicleId: 'xe-tai-1',
+                    date: todayStr,
+                    slots: [2, 3, 4, 5],
+                    requester: 'Nguyễn Minh Tuấn',
+                    requesterPhone: '0905 441 209',
+                    project: 'DA-SGC-01 (Cảnh quan Công viên Châu Á)',
+                    fromLocation: 'Vườn ươm Hòa Vang',
+                    toLocation: 'Công viên Châu Á (Asia Park)',
+                    purpose: 'Vận chuyển 350 bầu cây bụi hoa giấy và phân hữu cơ cải tạo thảm xanh',
+                    createdAt: new Date(Date.now() - 7200000).toISOString(),
+                    rejectReason: ''
+                },
+                {
+                    id: 'bk-sgc-102',
+                    dispatchCode: 'SGC-26102',
+                    status: 'approved',
+                    vehicleId: 'xe-bon-1',
+                    date: todayStr,
+                    slots: [0, 1, 2, 3],
+                    requester: 'Lê Thị Thu Hà',
+                    requesterPhone: '0935 778 120',
+                    project: 'DA-SGC-02 (Tuyến cảnh quan Bà Nà Hills)',
+                    fromLocation: 'Trạm cấp nước Suối Mơ',
+                    toLocation: 'Khu vực Chân núi Bà Nà Hills',
+                    purpose: 'Tưới dưỡng cây xanh tuyến đường nội bộ và rửa bụi cảnh quan',
+                    createdAt: new Date(Date.now() - 9000000).toISOString(),
+                    rejectReason: ''
+                },
+                {
+                    id: 'bk-sgc-103',
+                    dispatchCode: 'SGC-26103',
+                    status: 'pending',
+                    vehicleId: 'xe-cau-tai',
+                    date: todayStr,
+                    slots: [6, 7, 8, 9],
+                    requester: 'Trần Văn Hùng',
+                    requesterPhone: '0914 902 331',
+                    project: 'DA-SGC-04 (Công viên Biển Đông)',
+                    fromLocation: 'Kho vật tư SGC Cẩm Lệ',
+                    toLocation: 'Công viên Biển Đông - Sơn Trà',
+                    purpose: 'Cẩu trồng bổ sung 6 cây bàng vuông và di dời khối đá cảnh quan',
+                    createdAt: new Date(Date.now() - 1800000).toISOString(),
+                    rejectReason: ''
+                },
+                {
+                    id: 'bk-sgc-104',
+                    dispatchCode: 'SGC-26104',
+                    status: 'pending',
+                    vehicleId: 'xe-tai-2',
+                    date: todayStr,
+                    slots: [13, 14, 15],
+                    requester: 'Phạm Hữu Nghĩa',
+                    requesterPhone: '0905 339 817',
+                    project: 'DA-SGC-05 (Khu đô thị Hòa Xuân)',
+                    fromLocation: 'Bãi tập kết đất màu Hòa Nhơn',
+                    toLocation: 'Công viên ven sông Hòa Xuân',
+                    purpose: 'Chở 2 chuyến đất màu và giá thể trồng cỏ nhung Nhật',
+                    createdAt: new Date(Date.now() - 900000).toISOString(),
+                    rejectReason: ''
+                }
+            ];
+        }
+
+        // ---------------------------------------------------------
+        // 3. ĐỒNG BỘ FIREBASE REALTIME (dkxe-20a0d: SSE + POLLING 3S + LOCAL CACHE)
+        // ---------------------------------------------------------
+        function updateCloudBadge(status, label) {
+            const btn = document.getElementById('cloudSyncBtn');
+            const dot = document.getElementById('cloudSyncDot');
+            const txt = document.getElementById('cloudSyncText');
+            if (!btn || !dot || !txt) return;
+
+            if (status === 'live') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                txt.textContent = label || 'Đám mây (Realtime)';
+            } else if (status === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-[#F5C542] animate-ping';
+                txt.textContent = label || 'Đang đồng bộ...';
+            } else if (status === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                txt.textContent = label || 'Lỗi quyền Firebase';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+                txt.textContent = label || 'Lưu cục bộ';
+            }
+        }
+
+        function showFirebaseAlert(title, desc) {
+            const box = document.getElementById('firebaseAlertBanner');
+            if (!box) return;
+            document.getElementById('firebaseAlertTitle').textContent = title;
+            document.getElementById('firebaseAlertDesc').innerHTML = desc;
+            box.classList.remove('hidden');
+            lucide.createIcons({ root: box });
+        }
+
+        function hideFirebaseAlert() {
+            const box = document.getElementById('firebaseAlertBanner');
+            if (box) box.classList.add('hidden');
+        }
+
+        function saveToLocalCache() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    vehicles: state.vehicles,
+                    bookings: state.bookings,
+                    adminPassword: state.adminPassword,
+                    supervisorUsers: state.supervisorUsers
+                }));
+            } catch (e) { /* Bỏ qua nếu đầy bộ nhớ */ }
+        }
+
+        function loadFromLocalCache() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.vehicles) && parsed.vehicles.length > 0) state.vehicles = parsed.vehicles;
+                    if (Array.isArray(parsed.bookings)) state.bookings = parsed.bookings;
+                    if (parsed.adminPassword) state.adminPassword = parsed.adminPassword;
+                    if (Array.isArray(parsed.supervisorUsers)) state.supervisorUsers = parsed.supervisorUsers;
+                    return true;
+                }
+            } catch (e) { /* Lỗi parse */ }
+            return false;
+        }
+
+        async function pushStateToCloud() {
+            saveToLocalCache();
+            updateCloudBadge('syncing', 'Đang lưu...');
+            try {
+                const payload = {
+                    vehicles: state.vehicles,
+                    bookings: state.bookings,
+                    adminPassword: state.adminPassword,
+                    supervisorUsers: state.supervisorUsers,
+                    updatedAt: new Date().toISOString()
+                };
+                const res = await fetch(`${activeCloudDbUrl}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    state.isCloudConnected = true;
+                    updateCloudBadge('live', 'Đám mây (Realtime)');
+                    hideFirebaseAlert();
+                    return true;
+                } else {
+                    updateCloudBadge('error', `Lỗi Firebase (${res.status})`);
+                    showFirebaseAlert(
+                        `Không thể lưu dữ liệu lên Firebase (Lỗi ${res.status})`,
+                        'Vui lòng mở Firebase Console → dự án <strong>dkxe-20a0d</strong> → Realtime Database → tab <strong>Rules</strong> và đặt <code>".read": true, ".write": true</code> rồi nhấn <strong>Publish</strong>.'
+                    );
+                    return false;
+                }
+            } catch (err) {
+                updateCloudBadge('local', 'Lưu cục bộ');
+                return false;
+            }
+        }
+
+        function applyCloudPayload(data) {
+            if (!data || typeof data !== 'object') return false;
+            let changed = false;
+
+            if (Array.isArray(data.vehicles) && data.vehicles.length > 0) {
+                if (JSON.stringify(state.vehicles) !== JSON.stringify(data.vehicles)) {
+                    state.vehicles = data.vehicles;
+                    changed = true;
+                }
+            }
+
+            if (data.bookings !== undefined) {
+                const normalized = Array.isArray(data.bookings)
+                    ? data.bookings.filter(Boolean)
+                    : Object.values(data.bookings || {}).filter(Boolean);
+                if (JSON.stringify(state.bookings) !== JSON.stringify(normalized)) {
+                    state.bookings = normalized;
+                    changed = true;
+                }
+            }
+
+            if (data.adminPassword && data.adminPassword !== state.adminPassword) state.adminPassword = data.adminPassword;
+            if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
+
+            saveToLocalCache();
+            return changed;
+        }
+
+        async function initRealtimeSync() {
+            const hasLocal = loadFromLocalCache();
+            if (!hasLocal) {
+                state.bookings = buildInitialBookings();
+                saveToLocalCache();
+            }
+            renderAll();
+
+            updateCloudBadge('syncing', 'Đang kết nối...');
+            for (const endpoint of FIREBASE_ENDPOINTS) {
+                try {
+                    const res = await fetch(`${endpoint}.json`, { cache: 'no-store' });
+                    if (res.ok) {
+                        activeCloudDbUrl = endpoint;
+                        const cloudData = await res.json();
+                        if (cloudData && (cloudData.vehicles || cloudData.bookings)) {
+                            applyCloudPayload(cloudData);
+                            renderAll();
+                        } else {
+                            // Khởi tạo dữ liệu lên Firebase dkxe-20a0d nếu nhánh đang trống
+                            await pushStateToCloud();
+                        }
+                        state.isCloudConnected = true;
+                        updateCloudBadge('live', 'Đám mây (Realtime)');
+                        hideFirebaseAlert();
+                        startCloudSSEListener();
+                        return;
+                    } else if (res.status === 401 || res.status === 403) {
+                        activeCloudDbUrl = endpoint;
+                        updateCloudBadge('error', `Lỗi quyền (${res.status})`);
+                        showFirebaseAlert(
+                            `Firebase Realtime Database từ chối truy cập (Lỗi ${res.status})`,
+                            'Mở Firebase Console → dự án <strong>dkxe-20a0d</strong> → Realtime Database → tab <strong>Rules</strong> → sửa thành <code>{ "rules": { ".read": true, ".write": true } }</code> và nhấn <strong>Publish</strong>.'
+                        );
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Kiểm tra endpoint thất bại:', endpoint, err);
+                }
+            }
+
+            updateCloudBadge('local', 'Lưu cục bộ');
+            showFirebaseAlert(
+                'Chưa kết nối được tới máy chủ Firebase (dkxe-20a0d)',
+                'Kiểm tra kết nối Internet hoặc xác nhận bạn đã tạo xong Realtime Database trong dự án <strong>dkxe-20a0d</strong>.'
+            );
+        }
+
+        async function fetchCloudSnapshot() {
+            try {
+                const res = await fetch(`${activeCloudDbUrl}.json`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && applyCloudPayload(data)) {
+                        renderAll();
+                    }
+                    updateCloudBadge('live', 'Đám mây (Realtime)');
+                    hideFirebaseAlert();
+                }
+            } catch (e) { /* Bỏ qua lỗi mạng tạm thời */ }
+        }
+
+        function startCloudSSEListener() {
+            if (eventSource) {
+                try { eventSource.close(); } catch (e) {}
+            }
+            if (pollTimer) clearInterval(pollTimer);
+
+            try {
+                eventSource = new EventSource(`${activeCloudDbUrl}.json`);
+                eventSource.addEventListener('put', (e) => {
+                    try {
+                        const msg = JSON.parse(e.data);
+                        if (msg.path === '/' && msg.data) {
+                            if (applyCloudPayload(msg.data)) renderAll();
+                        } else {
+                            fetchCloudSnapshot();
+                        }
+                        updateCloudBadge('live', 'Đám mây (Realtime)');
+                    } catch (err) { /* ignore */ }
+                });
+                eventSource.addEventListener('patch', () => {
+                    fetchCloudSnapshot();
+                });
+                eventSource.onerror = () => {
+                    updateCloudBadge('live', 'Đám mây (Tự động)');
+                };
+            } catch (e) { /* SSE không khả dụng */ }
+
+            // Dự phòng kiểm tra định kỳ mỗi 3 giây cho Safari / iOS
+            pollTimer = setInterval(fetchCloudSnapshot, 3000);
+        }
+
+        async function manualCloudRefresh() {
+            updateCloudBadge('syncing', 'Đang làm mới...');
+            await initRealtimeSync();
+            showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase (dkxe-20a0d)!', 'success');
+        }
+
+        // ---------------------------------------------------------
+        // 4. TIỆN ÍCH HIỂN THỊ & TOAST
+        // ---------------------------------------------------------
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgMap = {
+                success: 'bg-emerald-700 text-white',
+                error: 'bg-[#9E1422] text-white',
+                warning: 'bg-amber-600 text-white',
+                info: 'bg-[#111827] text-white'
+            };
+            const iconMap = {
+                success: 'check-circle-2',
+                error: 'alert-circle',
+                warning: 'alert-triangle',
+                info: 'info'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold animate-fade-up ${bgMap[type] || bgMap.info}`;
+            toast.innerHTML = `<i data-lucide="${iconMap[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons({ root: toast });
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.2s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 3400);
+        }
+
+        function getVehicleById(id) {
+            return state.vehicles.find(v => v.id === id) || state.vehicles[0];
+        }
+
+        function findBlockingBooking(vehicleId, dateStr, slotIndex) {
+            return state.bookings.find(b =>
+                b.vehicleId === vehicleId &&
+                b.date === dateStr &&
+                (b.status === 'pending' || b.status === 'approved') &&
+                Array.isArray(b.slots) &&
+                b.slots.includes(slotIndex)
+            );
+        }
+
+        function getSlotRangeText(slots) {
+            if (!slots || !slots.length) return '--:--';
+            const min = Math.min(...slots);
+            const max = Math.max(...slots);
+            return `${TIME_SLOTS[min].start} - ${TIME_SLOTS[max].end}`;
+        }
+
+        function renderStatusPill(status) {
+            if (status === 'approved') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Đã duyệt</span>`;
+            }
+            if (status === 'rejected') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-bold"><i data-lucide="x-circle" class="w-3 h-3"></i> Từ chối</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold"><i data-lucide="clock-4" class="w-3 h-3"></i> Chờ duyệt</span>`;
+        }
+
+        // ---------------------------------------------------------
+        // 5. ĐIỀU HƯỚNG 4 TAB (SPA UNDERLINE TAB STYLE)
+        // ---------------------------------------------------------
+        function switchMainTab(tab) {
+            const role = getActiveUser()?.role;
+            if (role === 'driver' && tab !== 'list') tab = 'list';
+            if (role === 'supervisor' && (tab === 'approve' || tab === 'fleet')) tab = 'calendar';
+            if (!role && tab !== 'calendar') tab = 'calendar';
+            const map = {
+                calendar: { sec: 'tabCalendar', btn: 'navTabCalendar' },
+                list: { sec: 'tabList', btn: 'navTabList' },
+                approve: { sec: 'tabApprove', btn: 'navTabApprove' },
+                fleet: { sec: 'tabFleet', btn: 'navTabFleet' }
+            };
+            Object.keys(map).forEach(k => {
+                const isActive = k === tab;
+                document.getElementById(map[k].sec).classList.toggle('hidden', !isActive);
+                const btn = document.getElementById(map[k].btn);
+                btn.className = isActive
+                    ? 'shrink-0 py-3.5 text-xs sm:text-sm font-extrabold text-[#111827] border-b-[2.5px] border-[#111827] flex items-center gap-2 transition cursor-pointer'
+                    : 'shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer';
+            });
+
+            if (tab === 'list') renderDriverScheduleTab();
+            if (tab === 'approve') renderApproveTab();
+            if (tab === 'fleet') renderFleetTab();
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 6. TAB 1: LỊCH THÁNG, BẢNG KHÓA GIỜ 30 PHÚT & BIỂU MẪU
+        // ---------------------------------------------------------
+        function populateVehicleDropdowns() {
+            const calFilter = document.getElementById('calendarVehicleFilter');
+            const listFilter = document.getElementById('filterListVehicle');
+
+            const currentCalVal = calFilter.value || 'all';
+            const currentListVal = state.driverFilterVehicle || 'all';
+
+            const filterOpts = `<option value="all">Tất cả ${state.vehicles.length} xe</option>` +
+                state.vehicles.map(v => `<option value="${v.id}">${escapeHtml(v.name)} (${escapeHtml(v.plate)})</option>`).join('');
+            calFilter.innerHTML = filterOpts;
+            calFilter.value = currentCalVal;
+
+            listFilter.innerHTML = filterOpts;
+            listFilter.value = currentListVal;
+        }
+
+        function scrollToMatrix() {
+            const grid = document.getElementById('dailyGridBody');
+            if (grid) {
+                grid.closest('.bg-white').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function jumpToBookingForm() {
+            const card = document.getElementById('bookingFormCard');
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-2', 'ring-[#9E1422]');
+                setTimeout(() => card.classList.remove('ring-2', 'ring-[#9E1422]'), 1400);
+                const projInput = document.getElementById('inputProject');
+                if (projInput) setTimeout(() => projInput.focus(), 350);
+            }
+        }
+
+        function syncSelectionToFormUI() {
+            const badge = document.getElementById('selectedDurationBadge');
+            const emptyPrompt = document.getElementById('pickedSlotEmptyPrompt');
+            const filledInfo = document.getElementById('pickedSlotFilledInfo');
+            const proceedBar = document.getElementById('gridProceedBar');
+
+            if (state.selection.vehicleId && state.selection.slots.length > 0) {
+                const v = getVehicleById(state.selection.vehicleId);
+                const min = Math.min(...state.selection.slots);
+                const max = Math.max(...state.selection.slots);
+                const timeRangeStr = `${TIME_SLOTS[min].start} - ${TIME_SLOTS[max].end}`;
+                const minsTotal = (max - min + 1) * 30;
+                const hrs = (minsTotal / 60).toFixed(minsTotal % 60 === 0 ? 0 : 1);
+
+                badge.textContent = `${timeRangeStr} (${hrs} giờ)`;
+                badge.className = 'text-[11px] font-display font-bold px-2.5 py-0.5 rounded-md bg-[#9E1422] text-white';
+
+                emptyPrompt.classList.add('hidden');
+                filledInfo.classList.remove('hidden');
+
+                document.getElementById('pickedVehicleTitle').textContent = `${v.name} (${v.plate})`;
+                document.getElementById('pickedDateText').textContent = formatDisplayDate(state.selectedDate);
+                document.getElementById('pickedTimeText').textContent = `${timeRangeStr} (${hrs} giờ)`;
+                document.getElementById('pickedDriverText').textContent = `Tài xế phụ trách: ${v.driver}${v.phone ? ' • ' + v.phone : ''}`;
+
+                if (proceedBar) {
+                    proceedBar.classList.remove('hidden');
+                    document.getElementById('gridProceedSummary').textContent = `${v.name} (${v.plate}) • Ngày ${formatDisplayDate(state.selectedDate)} • Khung giờ ${timeRangeStr} (${hrs} giờ)`;
+                }
+            } else {
+                badge.textContent = 'Chưa chọn giờ';
+                badge.className = 'text-[11px] font-display font-bold px-2.5 py-0.5 rounded-md bg-white text-slate-600 border border-[#E5E7EB]';
+
+                emptyPrompt.classList.remove('hidden');
+                filledInfo.classList.add('hidden');
+                if (proceedBar) proceedBar.classList.add('hidden');
+            }
+        }
+
+        function clearSlotSelection() {
+            state.selection = { vehicleId: '', slots: [] };
+            syncSelectionToFormUI();
+            renderDailyTimeGrid();
+            lucide.createIcons();
+            if (state.selection.slots.length === 1) {
+                showToast(`Đã chọn ${getVehicleById(vehicleId).name} lúc ${TIME_SLOTS[slotIndex].start}. Bấm thêm ô giờ kết thúc hoặc điền thông tin phía trên!`, 'info');
+            }
+        }
+
+        function toggleGridSlot(vehicleId, slotIndex) {
+            const existing = findBlockingBooking(vehicleId, state.selectedDate, slotIndex);
+            if (existing) {
+                openDetailModal(existing.id);
+                return;
+            }
+
+            if (state.selection.vehicleId !== vehicleId) {
+                state.selection = { vehicleId, slots: [slotIndex] };
+            } else {
+                const idx = state.selection.slots.indexOf(slotIndex);
+                if (idx > -1) {
+                    state.selection.slots.splice(idx, 1);
+                } else if (state.selection.slots.length === 0) {
+                    state.selection.slots = [slotIndex];
+                } else {
+                    const min = Math.min(...state.selection.slots, slotIndex);
+                    const max = Math.max(...state.selection.slots, slotIndex);
+                    const span = [];
+                    let blocked = false;
+                    for (let i = min; i <= max; i++) {
+                        if (findBlockingBooking(vehicleId, state.selectedDate, i)) {
+                            blocked = true;
+                            break;
+                        }
+                        span.push(i);
+                    }
+                    state.selection.slots = blocked ? [slotIndex] : span;
+                }
+            }
+
+            syncSelectionToFormUI();
+            renderDailyTimeGrid();
+        }
+
+        function selectDate(dateStr) {
+            state.selectedDate = dateStr;
+            const [y, m] = dateStr.split('-').map(Number);
+            state.currentYear = y;
+            state.currentMonth = m - 1;
+            state.selection.slots = [];
+
+            document.getElementById('heroSelectedDateLabel').textContent = formatDisplayDate(dateStr);
+            document.getElementById('gridDateDisplayBadge').textContent = formatDisplayDate(dateStr);
+
+            syncSelectionToFormUI();
+            renderMonthlyCalendar();
+            renderDailyTimeGrid();
+            updateHeroStats();
+        }
+
+        function renderDayFleetOverview() {
+            const label = document.getElementById('dayOverviewDateLabel');
+            const grid = document.getElementById('dayFleetOverviewGrid');
+            if (!label || !grid) return;
+
+            label.textContent = formatDisplayDate(state.selectedDate);
+
+            grid.innerHTML = state.vehicles.map(v => {
+                const vBookings = state.bookings.filter(b =>
+                    b.vehicleId === v.id &&
+                    b.date === state.selectedDate &&
+                    (b.status === 'approved' || b.status === 'pending')
+                );
+                let approvedSlots = 0;
+                let pendingSlots = 0;
+                vBookings.forEach(b => {
+                    const cnt = Array.isArray(b.slots) ? b.slots.length : 0;
+                    if (b.status === 'approved') approvedSlots += cnt;
+                    else pendingSlots += cnt;
+                });
+                const freeSlots = Math.max(0, 20 - approvedSlots - pendingSlots);
+                const appPct = Math.round((approvedSlots / 20) * 100);
+                const penPct = Math.round((pendingSlots / 20) * 100);
+
+                return `
+                    <div onclick="scrollToMatrix()" class="p-2.5 rounded-xl bg-[#F8F7F5] hover:bg-[#FDF2F3]/60 border border-[#E5E7EB] hover:border-[#9E1422]/35 transition cursor-pointer space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-display font-extrabold text-xs text-[#111827]">${escapeHtml(v.name)}</span>
+                                <span class="text-[10px] text-slate-500 ml-1">(${escapeHtml(v.plate)})</span>
+                            </div>
+                            <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded ${freeSlots === 20 ? 'bg-emerald-100 text-emerald-800' : (freeSlots === 0 ? 'bg-rose-100 text-[#9E1422]' : 'bg-white border border-[#E5E7EB] text-slate-700')}">
+                                Trống ${(freeSlots * 0.5).toFixed(freeSlots % 2 === 0 ? 0 : 1)}h
+                            </span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden flex">
+                            <div style="width: ${appPct}%" class="bg-emerald-500 h-full" title="Đã duyệt"></div>
+                            <div style="width: ${penPct}%" class="bg-amber-400 h-full" title="Chờ duyệt"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateHeroStats() {
+            const dayBookings = state.bookings.filter(b => b.date === state.selectedDate);
+            const pendingCount = dayBookings.filter(b => b.status === 'pending').length;
+            const approvedCount = dayBookings.filter(b => b.status === 'approved').length;
+
+            document.getElementById('heroPendingCount').textContent = `${pendingCount} chuyến`;
+            document.getElementById('heroApprovedCount').textContent = `${approvedCount} chuyến`;
+            renderDayFleetOverview();
+
+            const totalPendingAll = state.bookings.filter(b => b.status === 'pending').length;
+            const badge = document.getElementById('pendingBadgeCount');
+            badge.textContent = totalPendingAll;
+            badge.classList.toggle('hidden', totalPendingAll === 0);
+
+            const adminStatusTxt = document.getElementById('headerAdminStatusText');
+            if (adminStatusTxt) {
+                adminStatusTxt.textContent = isAdminUnlocked() ? 'Trưởng phòng (Đã mở)' : 'Trưởng phòng';
+            }
+        }
+
+        function renderMonthlyCalendar() {
+            const year = state.currentYear;
+            const month = state.currentMonth;
+            document.getElementById('calendarMonthTitle').textContent = `Tháng ${String(month + 1).padStart(2, '0')} / ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            let startWeekDay = firstDay.getDay();
+            startWeekDay = startWeekDay === 0 ? 6 : startWeekDay - 1;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const grid = document.getElementById('monthlyCalendarGrid');
+            let html = '';
+
+            for (let i = 0; i < startWeekDay; i++) {
+                html += `<div class="h-9 sm:h-10 rounded-lg bg-[#F8F7F5]/50"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isSelected = dateStr === state.selectedDate;
+                const isToday = dateStr === todayStr;
+
+                const dayBookings = state.bookings.filter(b =>
+                    b.date === dateStr &&
+                    (b.status === 'approved' || b.status === 'pending') &&
+                    (state.calendarVehicleFilter === 'all' || b.vehicleId === state.calendarVehicleFilter)
+                );
+
+                const appCount = dayBookings.filter(b => b.status === 'approved').length;
+                const penCount = dayBookings.filter(b => b.status === 'pending').length;
+                const totalCount = appCount + penCount;
+
+                let cellClass = 'bg-white border-[#E5E7EB] hover:border-[#9E1422] text-[#111827]';
+                if (isSelected) {
+                    cellClass = 'bg-[#9E1422] border-[#9E1422] text-white shadow-xs';
+                } else if (isToday) {
+                    cellClass = 'bg-[#FDF2F3] border-[#9E1422]/45 text-[#9E1422]';
+                } else if (totalCount > 0) {
+                    cellClass = 'bg-slate-50/90 border-slate-300/80 hover:border-[#9E1422] text-[#111827]';
+                }
+
+                const titleTip = totalCount > 0
+                    ? `${formatDisplayDate(dateStr)}: ${appCount} đã duyệt, ${penCount} chờ duyệt`
+                    : `${formatDisplayDate(dateStr)}: Trống lịch`;
+
+                html += `
+                    <button type="button" onclick="selectDate('${dateStr}')" title="${titleTip}"
+                        class="h-9 sm:h-10 px-1 rounded-lg border flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${cellClass}">
+                        <span class="font-display font-extrabold text-xs leading-none">${day}</span>
+                        <div class="flex items-center justify-center gap-0.5 h-1.5">
+                            ${appCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-emerald-500'}"></span>` : ''}
+                            ${penCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#F5C542]' : 'bg-amber-400'}"></span>` : ''}
+                        </div>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderDailyTimeGrid() {
+            const headerRow = document.getElementById('dailyGridHeaderRow');
+            headerRow.innerHTML = `
+                <th class="sticky left-0 z-20 bg-[#111827] px-3.5 py-3 text-xs font-display font-bold uppercase tracking-wider border-r border-slate-700 min-w-[195px]">
+                    Phương Tiện (${state.vehicles.length} Xe)
+                </th>
+                ${TIME_SLOTS.map(s => `
+                    <th class="px-1 py-2.5 text-center border-r border-slate-800 min-w-[54px]">
+                        <div class="font-display font-bold text-[11px] text-white">${s.start}</div>
+                        <div class="font-display text-[9px] text-slate-400">${s.end}</div>
+                    </th>
+                `).join('')}
+            `;
+
+            const tbody = document.getElementById('dailyGridBody');
+            tbody.innerHTML = state.vehicles.map(v => {
+                const cellsHtml = TIME_SLOTS.map(slot => {
+                    const booking = findBlockingBooking(v.id, state.selectedDate, slot.index);
+                    const isSelected = state.selection.vehicleId === v.id && state.selection.slots.includes(slot.index);
+
+                    if (booking) {
+                        const isApproved = booking.status === 'approved';
+                        const bg = isApproved
+                            ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300'
+                            : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300';
+                        const shortName = booking.requester.split(' ').pop();
+                        return `
+                            <td class="p-1 border-r border-[#E5E7EB] text-center">
+                                <button type="button" onclick="toggleGridSlot('${v.id}', ${slot.index})"
+                                    title="${escapeHtml(booking.requester)} • ${escapeHtml(booking.project)} (${isApproved ? 'Đã duyệt' : 'Chờ duyệt'})"
+                                    class="w-full h-11 rounded-lg border ${bg} flex flex-col items-center justify-center px-0.5 transition cursor-pointer">
+                                    <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+                                    <span class="text-[9px] font-bold truncate max-w-[46px] mt-0.5">${escapeHtml(shortName)}</span>
+                                </button>
+                            </td>
+                        `;
+                    }
+
+                    if (isSelected) {
+                        return `
+                            <td class="p-1 border-r border-[#E5E7EB] text-center">
+                                <button type="button" onclick="toggleGridSlot('${v.id}', ${slot.index})"
+                                    class="w-full h-11 rounded-lg bg-[#9E1422] text-white font-display font-bold text-[10px] flex flex-col items-center justify-center transition cursor-pointer">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    <span>Chọn</span>
+                                </button>
+                            </td>
+                        `;
+                    }
+
+                    return `
+                        <td class="p-1 border-r border-[#E5E7EB] text-center">
+                            <button type="button" onclick="toggleGridSlot('${v.id}', ${slot.index})"
+                                title="Trống: ${v.name} (${slot.label})"
+                                class="w-full h-11 rounded-lg bg-[#F8F7F5] hover:bg-[#FDF2F3] hover:border-[#9E1422]/40 border border-transparent text-slate-300 hover:text-[#9E1422] flex items-center justify-center transition cursor-pointer">
+                                <span class="text-[10px] font-bold">+</span>
+                            </button>
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-[#F8F7F5]/60">
+                        <td class="sticky left-0 z-10 bg-white px-3.5 py-2.5 border-r border-[#E5E7EB] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+                            <div class="font-display font-extrabold text-xs text-[#111827]">${escapeHtml(v.name)}</div>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <span class="font-display text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 truncate max-w-[115px]">${escapeHtml(v.plate)}</span>
+                                <span class="text-[10px] text-slate-500 truncate max-w-[85px]">${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</span>
+                            </div>
+                        </td>
+                        ${cellsHtml}
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons({ root: tbody });
+        }
+
+        // ---------------------------------------------------------
+        // 7. TAB 2: DANH SÁCH & LỊCH TÀI XẾ + THẺ LỆNH ĐIỀU XE QR
+        // ---------------------------------------------------------
+        function selectDriverVehicleFilter(vehicleId) {
+            state.driverFilterVehicle = vehicleId;
+            document.getElementById('filterListVehicle').value = vehicleId;
+            renderDriverScheduleTab();
+        }
+
+        function setDriverViewMode(mode) {
+            state.driverViewMode = mode;
+            const btnCards = document.getElementById('btnViewCards');
+            const btnTable = document.getElementById('btnViewTable');
+            if (mode === 'cards') {
+                btnCards.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs flex items-center gap-1.5 cursor-pointer';
+                btnTable.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] flex items-center gap-1.5 cursor-pointer';
+            } else {
+                btnTable.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs flex items-center gap-1.5 cursor-pointer';
+                btnCards.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] flex items-center gap-1.5 cursor-pointer';
+            }
+            renderDriverScheduleTab();
+        }
+
+        function getFilteredBookings() {
+            const monthVal = document.getElementById('filterListMonth').value;
+            const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
+            const searchVal = document.getElementById('filterListSearch').value.trim().toLowerCase();
+
+            const activeUser = getActiveUser();
+            return state.bookings
+                .filter(b => {
+                    if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
+                    if (activeUser?.role === 'supervisor' && b.requesterUserId !== activeUser.id) return false;
+                    if (monthVal && !b.date.startsWith(monthVal)) return false;
+                    if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
+                    if (statusVal !== 'all' && b.status !== statusVal) return false;
+                    if (searchVal) {
+                        const v = getVehicleById(b.vehicleId);
+                        const hay = `${b.dispatchCode || ''} ${b.requester} ${b.project} ${b.fromLocation} ${b.toLocation} ${b.purpose} ${v.name} ${v.plate} ${v.driver}`.toLowerCase();
+                        if (!hay.includes(searchVal)) return false;
+                    }
+                    return true;
+                })
+                .sort((a, b) => {
+                    if (a.date !== b.date) return b.date.localeCompare(a.date);
+                    return Math.min(...a.slots) - Math.min(...b.slots);
+                });
+        }
+
+        function renderDriverScheduleTab() {
+            const pillsContainer = document.getElementById('driverQuickVehiclePills');
+            const totalActiveAll = state.bookings.filter(b => b.status !== 'rejected').length;
+
+            let pillsHtml = `
+                <button type="button" onclick="selectDriverVehicleFilter('all')"
+                    class="shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${state.driverFilterVehicle === 'all' ? 'bg-[#9E1422] border-[#9E1422] text-white shadow-sm' : 'bg-[#F8F7F5] border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]/40'}">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-xs">Tất cả ${state.vehicles.length} xe</span>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-display font-extrabold ${state.driverFilterVehicle === 'all' ? 'bg-[#F5C542] text-[#111827]' : 'bg-white border border-[#E5E7EB] text-slate-700'}">${totalActiveAll}</span>
+                    </div>
+                    <div class="text-[10px] opacity-80 mt-0.5">Toàn đội xe Phòng TKDV</div>
+                </button>
+            `;
+
+            pillsHtml += state.vehicles.map(v => {
+                const count = state.bookings.filter(b => b.vehicleId === v.id && b.status !== 'rejected').length;
+                const active = state.driverFilterVehicle === v.id;
+                return `
+                    <button type="button" onclick="selectDriverVehicleFilter('${v.id}')"
+                        class="shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#9E1422] border-[#9E1422] text-white shadow-sm' : 'bg-[#F8F7F5] border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]/40'}">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-xs">${escapeHtml(v.name)}</span>
+                            <span class="px-1.5 py-0.2 rounded text-[10px] font-display font-extrabold ${active ? 'bg-[#F5C542] text-[#111827]' : 'bg-white border border-[#E5E7EB] text-slate-700'}">${count}</span>
+                        </div>
+                        <div class="text-[10px] opacity-85 mt-0.5 font-medium truncate max-w-[165px]">${escapeHtml(v.plate)} • ${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</div>
+                    </button>
+                `;
+            }).join('');
+            pillsContainer.innerHTML = pillsHtml;
+
+            // Banner thông tin lịch chạy tài xế khi chọn 1 xe cụ thể
+            const banner = document.getElementById('driverBannerCard');
+            if (state.driverFilterVehicle !== 'all') {
+                const v = getVehicleById(state.driverFilterVehicle);
+                const vBookings = state.bookings.filter(b => b.vehicleId === v.id);
+                const approvedList = vBookings.filter(b => b.status === 'approved');
+                const pendingList = vBookings.filter(b => b.status === 'pending');
+
+                document.getElementById('bannerVehicleName').textContent = v.name;
+                document.getElementById('bannerVehiclePlate').textContent = v.plate;
+                document.getElementById('bannerDriverName').textContent = v.driver;
+                document.getElementById('bannerDriverPhone').textContent = v.phone || 'Chưa có SĐT';
+                document.getElementById('bannerDriverPhoneLink').href = `tel:${(v.phone || '').replace(/\s+/g, '')}`;
+                document.getElementById('bannerVehicleNote').textContent = v.note || '';
+                document.getElementById('bannerStatTotal').textContent = vBookings.length;
+                document.getElementById('bannerStatApproved').textContent = approvedList.length;
+                document.getElementById('bannerStatPending').textContent = pendingList.length;
+
+                const upcoming = vBookings
+                    .filter(b => b.status !== 'rejected' && b.date >= todayStr)
+                    .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots))[0];
+
+                document.getElementById('bannerNextTrip').innerHTML = upcoming
+                    ? `${formatDisplayDate(upcoming.date)} (${getSlotRangeText(upcoming.slots)})<br><span class="text-[#F5C542]">${escapeHtml(upcoming.fromLocation)} ⇄ ${escapeHtml(upcoming.toLocation)}</span>`
+                    : 'Chưa có chuyến đăng ký mới từ hôm nay';
+
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            // Danh sách phiếu
+            const filtered = getFilteredBookings();
+            document.getElementById('listResultCounter').textContent = `Hiển thị ${filtered.length} phiếu đăng ký`;
+
+            const cardsContainer = document.getElementById('bookingsCardsContainer');
+            const tableContainer = document.getElementById('bookingsTableContainer');
+
+            if (state.driverViewMode === 'cards') {
+                cardsContainer.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+
+                if (filtered.length === 0) {
+                    cardsContainer.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-400 font-medium">Không tìm thấy lịch chạy nào phù hợp với bộ lọc.</div>`;
+                } else {
+                    cardsContainer.innerHTML = filtered.map(b => {
+                        const v = getVehicleById(b.vehicleId);
+                        return `
+                            <div class="rounded-2xl border border-[#E5E7EB] bg-[#F8F7F5]/60 hover:bg-white p-4 transition shadow-2xs flex flex-col justify-between gap-3">
+                                <div class="space-y-3">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <button type="button" onclick="selectDriverVehicleFilter('${v.id}')" class="px-2.5 py-0.5 rounded-md bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-xs transition cursor-pointer">
+                                                    ${escapeHtml(v.name)}
+                                                </button>
+                                                <span class="font-display font-bold text-xs px-2 py-0.5 rounded-md bg-white border border-[#E5E7EB] text-slate-700">${escapeHtml(v.plate)}</span>
+                                            </div>
+                                            <div class="text-[11px] font-medium text-slate-500 mt-1">Tài xế: <strong class="text-[#111827]">${escapeHtml(v.driver)}</strong></div>
+                                        </div>
+                                        ${renderStatusPill(b.status)}
+                                    </div>
+
+                                    <!-- Hành trình kiểu thẻ chuyến bay SPA (Điểm đi ⇄ Điểm tới) -->
+                                    <div class="bg-white p-3.5 rounded-xl border border-[#E5E7EB] space-y-2">
+                                        <div class="flex items-center justify-between text-[11px] font-display font-bold text-[#9E1422]">
+                                            <span>${formatDisplayDate(b.date)}</span>
+                                            <span>${getSlotRangeText(b.slots)}</span>
+                                        </div>
+                                        <div class="grid grid-cols-11 items-center gap-2 pt-1 border-t border-slate-100">
+                                            <div class="col-span-5">
+                                                <div class="text-[10px] uppercase font-bold text-slate-400">Điểm đi</div>
+                                                <div class="text-xs font-extrabold text-[#111827] leading-snug">${escapeHtml(b.fromLocation)}</div>
+                                            </div>
+                                            <div class="col-span-1 flex justify-center text-[#9E1422]">
+                                                <i data-lucide="arrow-right-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                            <div class="col-span-5 text-right">
+                                                <div class="text-[10px] uppercase font-bold text-slate-400">Điểm tới</div>
+                                                <div class="text-xs font-extrabold text-[#111827] leading-snug">${escapeHtml(b.toLocation)}</div>
+                                            </div>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 pt-1.5 border-t border-slate-100 line-clamp-2">${escapeHtml(b.purpose)}</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E7EB] text-[11px]">
+                                    <div class="truncate text-slate-600">
+                                        Đặt bởi: <strong class="text-[#111827]">${escapeHtml(b.requester)}</strong> • <span>${escapeHtml(b.project)}</span>
+                                    </div>
+                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                        class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
+                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                        <span>Thẻ Lệnh QR</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } else {
+                cardsContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+
+                const tbody = document.getElementById('bookingsTableBody');
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Không có dữ liệu phù hợp</td></tr>`;
+                } else {
+                    tbody.innerHTML = filtered.map(b => {
+                        const v = getVehicleById(b.vehicleId);
+                        return `
+                            <tr class="hover:bg-[#F8F7F5]">
+                                <td class="px-3.5 py-3 font-display">
+                                    <div class="font-extrabold text-[#111827]">${formatDisplayDate(b.date)}</div>
+                                    <div class="text-[11px] font-bold text-[#9E1422]">${getSlotRangeText(b.slots)}</div>
+                                </td>
+                                <td class="px-3.5 py-3">
+                                    <button type="button" onclick="selectDriverVehicleFilter('${v.id}')" class="font-display font-extrabold text-[#111827] hover:text-[#9E1422] underline decoration-dotted cursor-pointer">
+                                        ${escapeHtml(v.name)}
+                                    </button>
+                                    <div class="text-[11px] text-slate-600 font-medium">${escapeHtml(v.plate)} • TX: ${escapeHtml(v.driver)}</div>
+                                </td>
+                                <td class="px-3.5 py-3">
+                                    <div class="font-bold text-[#111827]">${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
+                                    <div class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(b.purpose)}</div>
+                                </td>
+                                <td class="px-3.5 py-3">
+                                    <div class="font-bold text-[#111827]">${escapeHtml(b.requester)}</div>
+                                    <div class="text-[11px] text-slate-500">${escapeHtml(b.project)}</div>
+                                </td>
+                                <td class="px-3.5 py-3">${renderStatusPill(b.status)}</td>
+                                <td class="px-3.5 py-3 text-right">
+                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
+                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 8. THẺ LỆNH ĐIỀU XE ĐIỆN TỬ (BOARDING PASS + QR + PNG)
+        // ---------------------------------------------------------
+        function drawDeterministicQR(canvas, seedText) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            const modules = 21;
+            const cell = Math.floor((size - 12) / modules);
+            const offset = Math.floor((size - cell * modules) / 2);
+
+            let hash = 2166136261;
+            for (let i = 0; i < seedText.length; i++) {
+                hash ^= seedText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            const drawFinder = (gx, gy) => {
+                ctx.fillStyle = '#111827';
+                ctx.fillRect(offset + gx * cell, offset + gy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(offset + (gx + 1) * cell, offset + (gy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = '#9E1422';
+                ctx.fillRect(offset + (gx + 2) * cell, offset + (gy + 2) * cell, 3 * cell, 3 * cell);
+            };
+
+            drawFinder(0, 0);
+            drawFinder(modules - 7, 0);
+            drawFinder(0, modules - 7);
+
+            for (let r = 0; r < modules; r++) {
+                for (let c = 0; c < modules; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= modules - 8;
+                    const inBottomLeft = r >= modules - 8 && c < 8;
+                    if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+                    hash = (hash * 1664525 + 1013904223 + r * 31 + c * 17) >>> 0;
+                    if ((hash & 3) === 0 || (hash & 7) === 3) {
+                        ctx.fillStyle = '#111827';
+                        ctx.fillRect(offset + c * cell, offset + r * cell, cell - 0.5, cell - 0.5);
+                    }
+                }
+            }
+        }
+
+        function openDispatchPassModal(bookingId) {
+            const b = state.bookings.find(item => item.id === bookingId);
+            if (!b) return;
+            state.activePassId = bookingId;
+
+            const v = getVehicleById(b.vehicleId);
+            const code = b.dispatchCode || ('SGC-' + b.id.slice(-5).toUpperCase());
+
+            document.getElementById('passCodeDisplay').textContent = code;
+            document.getElementById('passVehicleName').textContent = v.name;
+            document.getElementById('passVehiclePlate').textContent = v.plate;
+            document.getElementById('passDriverName').textContent = v.driver;
+            document.getElementById('passDriverPhone').textContent = v.phone || '';
+            document.getElementById('passFromLocation').textContent = b.fromLocation;
+            document.getElementById('passToLocation').textContent = b.toLocation;
+            document.getElementById('passDate').textContent = formatDisplayDate(b.date);
+            document.getElementById('passTimeRange').textContent = getSlotRangeText(b.slots);
+            document.getElementById('passRequester').textContent = b.requester + (b.requesterPhone ? ` (${b.requesterPhone})` : '');
+            document.getElementById('passProject').textContent = b.project;
+            document.getElementById('passPurpose').textContent = b.purpose;
+
+            const stBadge = document.getElementById('passStatusBadge');
+            if (b.status === 'approved') {
+                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold';
+                stBadge.textContent = 'ĐÃ DUYỆT ĐIỀU XE';
+            } else if (b.status === 'pending') {
+                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold';
+                stBadge.textContent = 'PHIẾU CHỜ DUYỆT';
+            } else {
+                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-extrabold';
+                stBadge.textContent = 'ĐÃ TỪ CHỐI';
+            }
+
+            const qrCanvas = document.getElementById('passQrCanvas');
+            drawDeterministicQR(qrCanvas, `${code}|${v.plate}|${b.date}|${getSlotRangeText(b.slots)}`);
+
+            document.getElementById('dispatchPassModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDispatchPassModal() {
+            document.getElementById('dispatchPassModal').classList.add('hidden');
+        }
+
+        function downloadBoardingPassPNG() {
+            const b = state.bookings.find(item => item.id === state.activePassId);
+            if (!b) return;
+            const v = getVehicleById(b.vehicleId);
+            const code = b.dispatchCode || ('SGC-' + b.id.slice(-5).toUpperCase());
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 720;
+            canvas.height = 960;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 720, 960);
+
+            // Header Đỏ Đô SPA #9E1422
+            ctx.fillStyle = '#9E1422';
+            ctx.fillRect(0, 0, 720, 145);
+
+            ctx.fillStyle = '#F5C542';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('SUN GREEN LANDSCAPE • PHÒNG TKDV SGC', 36, 52);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 32px sans-serif';
+            ctx.fillText('LỆNH ĐIỀU ĐỘNG XE', 36, 102);
+
+            ctx.fillStyle = '#F5C542';
+            ctx.font = '800 22px sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(code, 684, 100);
+            ctx.textAlign = 'left';
+
+            // Khối xe & biển số
+            ctx.fillStyle = '#F8F7F5';
+            ctx.fillRect(36, 175, 648, 130);
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(36, 175, 648, 130);
+
+            ctx.fillStyle = '#111827';
+            ctx.font = '800 26px sans-serif';
+            ctx.fillText(`${v.name} — ${v.plate}`, 58, 228);
+
+            ctx.fillStyle = '#4B5563';
+            ctx.font = 'bold 21px sans-serif';
+            ctx.fillText(`Tài xế: ${v.driver} (${v.phone || ''})`, 58, 272);
+
+            // Ngày & giờ
+            ctx.fillStyle = '#FDF2F3';
+            ctx.fillRect(36, 330, 648, 95);
+            ctx.fillStyle = '#9E1422';
+            ctx.font = '800 24px sans-serif';
+            ctx.fillText(`Ngày: ${formatDisplayDate(b.date)}   |   Giờ: ${getSlotRangeText(b.slots)}`, 58, 386);
+
+            // Tuyến đường & thông tin
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText(`Điểm đi: ${b.fromLocation}`, 36, 480);
+            ctx.fillText(`Điểm tới: ${b.toLocation}`, 36, 525);
+            ctx.fillText(`Người đặt: ${b.requester}`, 36, 580);
+            ctx.fillText(`Dự án: ${b.project}`, 36, 625);
+
+            ctx.fillStyle = '#4B5563';
+            ctx.font = '20px sans-serif';
+            ctx.fillText(`Mục đích: ${b.purpose.slice(0, 56)}`, 36, 675);
+
+            // Đường cắt nét đứt & QR
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath();
+            ctx.moveTo(36, 725);
+            ctx.lineTo(684, 725);
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const qrSrc = document.getElementById('passQrCanvas');
+            ctx.drawImage(qrSrc, 530, 755, 145, 145);
+
+            ctx.fillStyle = b.status === 'approved' ? '#047857' : '#B45309';
+            ctx.font = '800 24px sans-serif';
+            ctx.fillText(b.status === 'approved' ? 'TRẠNG THÁI: ĐÃ DUYỆT ĐIỀU XE' : 'TRẠNG THÁI: CHỜ DUYỆT', 36, 805);
+
+            ctx.fillStyle = '#64748B';
+            ctx.font = '18px sans-serif';
+            ctx.fillText('Xuất trình thẻ lệnh điện tử cho bảo vệ / tài xế SGC.', 36, 850);
+
+            const link = document.createElement('a');
+            link.download = `Lenh_Dieu_Xe_${code}_${v.name}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Đã tải ảnh Thẻ Lệnh Điều Xe PNG về máy!', 'success');
+        }
+
+        // ---------------------------------------------------------
+        // 9. TAB 3: DUYỆT LỊCH (TRƯỞNG PHÒNG - BẢO VỆ MẬT KHẨU)
+        // ---------------------------------------------------------
+        function getActiveUser() { try { return JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || 'null'); } catch (e) { return null; } }
+        function setActiveUser(user) { sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user)); if (user.role === 'admin') sessionStorage.setItem(SESSION_ADMIN_KEY, 'true'); else sessionStorage.removeItem(SESSION_ADMIN_KEY); }
+        async function hashPassword(password) {
+            if (!window.crypto || !crypto.subtle) throw new Error('Trình duyệt cần HTTPS để xác thực mật khẩu.');
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        function showAccessForm(role) { document.getElementById('accessRolePicker').classList.add('hidden'); document.getElementById('supervisorLoginPanel').classList.toggle('hidden', role !== 'supervisor'); document.getElementById('adminAccessPanel').classList.toggle('hidden', role !== 'admin'); }
+        function backToAccessRoles() { document.getElementById('accessRolePicker').classList.remove('hidden'); document.getElementById('supervisorLoginPanel').classList.add('hidden'); document.getElementById('adminAccessPanel').classList.add('hidden'); }
+        function finishAccess(user) {
+            setActiveUser(user); document.getElementById('accessGate').classList.add('hidden');
+            document.getElementById('headerAdminStatusText').textContent = user.role === 'admin' ? 'Admin • Đăng xuất' : user.role === 'supervisor' ? user.name + ' • Đăng xuất' : 'Lái xe • Đăng xuất';
+            document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
+            applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : 'calendar'); renderAll();
+            showToast(user.role === 'admin' ? 'Đăng nhập Admin thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
+        }
+        function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
+        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
+        function applyRoleAccess() {
+            const u = getActiveUser(), role = u?.role, admin = role === 'admin', driver = role === 'driver';
+            document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
+            document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
+            document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
+            document.getElementById('bookingFormCard').classList.toggle('hidden', driver);
+            document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
+            const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
+            document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver);
+            ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
+            if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; }
+            document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
+            document.getElementById('filterListStatus').disabled = driver;
+        }
+        function isAdminUnlocked() { return getActiveUser()?.role === 'admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
+
+        function toggleAdminPwdVisibility() {
+            const inp = document.getElementById('adminPwdInput');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function lockAdminSession() { logoutCurrentUser(); showToast('Đã đăng xuất và khóa phiên quản trị.', 'info'); }
+
+        function setApproveFilter(status) {
+            state.approveFilter = status;
+            renderApproveTab();
+        }
+
+        function renderApproveTab() {
+            const lockScreen = document.getElementById('adminLockScreen');
+            const panel = document.getElementById('adminDashboardPanel');
+
+            if (!isAdminUnlocked()) {
+                lockScreen.classList.remove('hidden');
+                panel.classList.add('hidden');
+                return;
+            }
+
+            lockScreen.classList.add('hidden');
+            panel.classList.remove('hidden');
+
+            const pending = state.bookings.filter(b => b.status === 'pending');
+            const approved = state.bookings.filter(b => b.status === 'approved');
+            const rejected = state.bookings.filter(b => b.status === 'rejected');
+
+            document.getElementById('countTabPending').textContent = pending.length;
+            document.getElementById('countTabApproved').textContent = approved.length;
+            document.getElementById('countTabRejected').textContent = rejected.length;
+            document.getElementById('countTabAll').textContent = state.bookings.length;
+
+            const filterBtns = {
+                pending: 'appFilterPending',
+                approved: 'appFilterApproved',
+                rejected: 'appFilterRejected',
+                all: 'appFilterAll'
+            };
+            Object.keys(filterBtns).forEach(k => {
+                const btn = document.getElementById(filterBtns[k]);
+                btn.className = k === state.approveFilter
+                    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#9E1422] text-white cursor-pointer'
+                    : 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#111827] border border-[#E5E7EB] hover:bg-[#F8F7F5] cursor-pointer';
+            });
+
+            const list = state.bookings
+                .filter(b => state.approveFilter === 'all' || b.status === state.approveFilter)
+                .sort((a, b) => b.date.localeCompare(a.date) || Math.min(...a.slots) - Math.min(...b.slots));
+
+            const container = document.getElementById('approveCardsList');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-sm text-slate-400 border border-[#E5E7EB]">Không có phiếu đăng ký nào trong mục này.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(b => {
+                const v = getVehicleById(b.vehicleId);
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-[#E5E7EB] shadow-2xs flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span></div>
+                                    <div class="text-xs font-bold text-slate-600 mt-0.5">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div>
+                                </div>
+                                ${renderStatusPill(b.status)}
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs space-y-1">
+                                <div><strong>Người đặt:</strong> ${escapeHtml(b.requester)} ${b.requesterPhone ? `(${escapeHtml(b.requesterPhone)})` : ''}</div>
+                                <div><strong>Dự án:</strong> ${escapeHtml(b.project)}</div>
+                                <div><strong>Hành trình:</strong> ${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
+                                <div><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
+                                ${b.rejectReason ? `<div class="text-rose-700 font-bold pt-1">Lý do từ chối: ${escapeHtml(b.rejectReason)}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                            ${b.status === 'pending' ? `
+                                <button type="button" onclick="approveBooking('${b.id}')"
+                                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="check" class="w-4 h-4"></i> Duyệt &amp; Cấp Lệnh QR
+                                </button>
+                                <button type="button" onclick="openRejectModal('${b.id}')"
+                                    class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
+                                    Từ chối
+                                </button>
+                            ` : ''}
+                            ${b.status === 'approved' ? `
+                                <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                    class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 transition cursor-pointer">
+                                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Xem Thẻ Lệnh
+                                </button>
+                                <button type="button" onclick="openRejectModal('${b.id}')"
+                                    class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                                    Thu hồi
+                                </button>
+                            ` : ''}
+                            <button type="button" onclick="deleteBooking('${b.id}')" title="Xóa phiếu"
+                                class="p-2 rounded-xl text-slate-400 hover:text-[#9E1422] hover:bg-[#FDF2F3] cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ root: container });
+        }
+
+        async function approveBooking(id) {
+            const b = state.bookings.find(item => item.id === id);
+            if (!b) return;
+            b.status = 'approved';
+            if (!b.dispatchCode) {
+                b.dispatchCode = 'SGC-' + String(Math.floor(10000 + Math.random() * 90000));
+            }
+            b.rejectReason = '';
+            renderAll();
+            await pushStateToCloud();
+            showToast('Đã phê duyệt lệnh điều xe & cấp mã QR!', 'success');
+            openDispatchPassModal(id);
+        }
+
+        function openRejectModal(id) {
+            state.activeRejectId = id;
+            document.getElementById('rejectReasonInput').value = '';
+            document.getElementById('rejectModal').classList.remove('hidden');
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').classList.add('hidden');
+            state.activeRejectId = null;
+        }
+
+        async function deleteBooking(id) {
+            state.bookings = state.bookings.filter(b => b.id !== id);
+            renderAll();
+            await pushStateToCloud();
+            showToast('Đã xóa phiếu đăng ký khỏi hệ thống.', 'info');
+        }
+
+        function openDetailModal(bookingId) {
+            const b = state.bookings.find(item => item.id === bookingId);
+            if (!b) return;
+            state.activeDetailId = bookingId;
+            const v = getVehicleById(b.vehicleId);
+
+            document.getElementById('detailModalBody').innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(v.name)} (${escapeHtml(v.plate)})</span>
+                    ${renderStatusPill(b.status)}
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] space-y-1.5 text-xs">
+                    <div><strong>Thời gian:</strong> ${formatDisplayDate(b.date)} (${getSlotRangeText(b.slots)})</div>
+                    <div><strong>Tài xế phụ trách:</strong> ${escapeHtml(v.driver)} (${escapeHtml(v.phone || '')})</div>
+                    <div><strong>Người đăng ký:</strong> ${escapeHtml(b.requester)}</div>
+                    <div><strong>Dự án:</strong> ${escapeHtml(b.project)}</div>
+                    <div><strong>Hành trình:</strong> ${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
+                    <div><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
+                </div>
+            `;
+
+            const footer = document.getElementById('detailModalFooter');
+            footer.innerHTML = `
+                <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
+                    class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
+                </button>
+                ${b.status === 'pending' ? `
+                    <button type="button" onclick="cancelPendingBooking('${b.id}')"
+                        class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
+                        Hủy đơn chờ duyệt
+                    </button>
+                ` : ''}
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#111827] text-xs font-bold cursor-pointer">Đóng</button>
+            `;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        async function cancelPendingBooking(id) {
+            state.bookings = state.bookings.filter(b => b.id !== id);
+            closeDetailModal();
+            renderAll();
+            await pushStateToCloud();
+            showToast('Đã hủy đơn chờ duyệt và mở trống khung giờ!', 'success');
+        }
+
+        function openChangePwdModal() {
+            document.getElementById('changePwdForm').reset();
+            document.getElementById('changePwdModal').classList.remove('hidden');
+        }
+
+        function closeChangePwdModal() {
+            document.getElementById('changePwdModal').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 10. TAB 4: QUẢN LÝ ĐỘI XE (BẢO VỆ MẬT KHẨU + ĐỔI TÊN + THÊM/XÓA XE)
+        // ---------------------------------------------------------
+        function toggleFleetPwdVisibility() {
+            const inp = document.getElementById('fleetPwdInput');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function openAddVehicleModal() {
+            document.getElementById('addVehicleForm').reset();
+            document.getElementById('addVehicleModal').classList.remove('hidden');
+        }
+
+        function closeAddVehicleModal() {
+            document.getElementById('addVehicleModal').classList.add('hidden');
+        }
+
+        function renderFleetTab() {
+            const lockScreen = document.getElementById('fleetLockScreen');
+            const panel = document.getElementById('fleetDashboardPanel');
+
+            if (!isAdminUnlocked()) {
+                lockScreen.classList.remove('hidden');
+                panel.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            lockScreen.classList.add('hidden');
+            panel.classList.remove('hidden');
+
+            const countLbl = document.getElementById('fleetTotalCountLabel');
+            if (countLbl) countLbl.textContent = state.vehicles.length;
+
+            const grid = document.getElementById('fleetCardsGrid');
+            grid.innerHTML = state.vehicles.map((v, idx) => `
+                <div class="bg-white rounded-2xl p-5 border border-[#E5E7EB] shadow-2xs space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-[#FDF2F3] border border-[#9E1422]/20 text-[#9E1422] flex items-center justify-center font-display font-extrabold text-sm shrink-0">
+                                #${idx + 1}
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-display font-extrabold text-base text-[#111827] truncate">${escapeHtml(v.name)}</h3>
+                                <span class="text-[11px] font-semibold text-emerald-700">Sẵn sàng điều động</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteFleetVehicle('${v.id}')" title="Xóa xe này khỏi danh mục"
+                            class="p-2 rounded-xl text-slate-400 hover:text-[#9E1422] hover:bg-[#FDF2F3] transition cursor-pointer shrink-0">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <label class="block font-bold text-[#111827] mb-1">Tên xe hiển thị *</label>
+                            <input type="text" id="fleet-name-${v.id}" value="${escapeHtml(v.name)}"
+                                class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#111827] mb-1">Biển số xe (ứng với lái xe)</label>
+                            <input type="text" id="fleet-plate-${v.id}" value="${escapeHtml(v.plate)}"
+                                class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-[#9E1422] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-[#111827] mb-1">Tên tài xế</label>
+                                <input type="text" id="fleet-driver-${v.id}" value="${escapeHtml(v.driver)}"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[#111827] mb-1">SĐT tài xế</label>
+                                <input type="tel" id="fleet-phone-${v.id}" value="${escapeHtml(v.phone || '')}"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#111827] mb-1">Ghi chú kỹ thuật / Tải trọng</label>
+                            <input type="text" id="fleet-note-${v.id}" value="${escapeHtml(v.note || '')}"
+                                class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 focus:bg-white focus:border-[#9E1422] focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="saveFleetVehicle('${v.id}')"
+                        class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs cursor-pointer">
+                        Lưu &amp; Đồng Bộ Thông Tin Xe
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons({ root: grid });
+            renderSupervisorUsers();
+        }
+
+        function renderSupervisorUsers() {
+            const box = document.getElementById('supervisorUsersList'); if (!box) return;
+            if (!state.supervisorUsers.length) { box.innerHTML = '<p class="text-xs text-slate-400 bg-[#F8F7F5] rounded-xl p-3">Chưa có tài khoản Giám sát.</p>'; return; }
+            box.innerHTML = state.supervisorUsers.map(u => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E5E7EB] bg-[#FCFCFB]"><div><div class="font-bold text-sm text-[#111827]">${escapeHtml(u.name)} <span class="text-xs text-slate-400">(@${escapeHtml(u.username)})</span></div><div class="text-xs text-slate-500">${escapeHtml(u.phone)} • ${escapeHtml(u.project)}</div><div class="text-[10px] mt-1 ${u.active === false ? 'text-rose-600' : 'text-emerald-700'}">${u.active === false ? 'Đã khóa' : 'Đang hoạt động'}</div></div><div class="flex gap-2"><button type="button" onclick="toggleSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">${u.active === false ? 'Mở khóa' : 'Khóa'}</button><button type="button" onclick="deleteSupervisorUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Xóa</button></div></div>`).join('');
+        }
+
+        async function toggleSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u)return; u.active=u.active===false; renderSupervisorUsers(); await pushStateToCloud(); showToast(u.active?'Đã mở khóa tài khoản.':'Đã khóa tài khoản.','success'); }
+        async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); renderSupervisorUsers(); await pushStateToCloud(); showToast('Đã xóa tài khoản Giám sát.','success'); }
+
+        async function saveFleetVehicle(vehicleId) {
+            const v = getVehicleById(vehicleId);
+            if (!v) return;
+            const newName = document.getElementById(`fleet-name-${vehicleId}`).value.trim();
+            if (!newName) {
+                showToast('Tên xe không được để trống!', 'error');
+                return;
+            }
+            v.name = newName;
+            v.plate = document.getElementById(`fleet-plate-${vehicleId}`).value.trim() || 'Chưa cập nhật biển số';
+            v.driver = document.getElementById(`fleet-driver-${vehicleId}`).value.trim() || 'Chưa cập nhật';
+            v.phone = document.getElementById(`fleet-phone-${vehicleId}`).value.trim();
+            v.note = document.getElementById(`fleet-note-${vehicleId}`).value.trim();
+
+            renderAll();
+            await pushStateToCloud();
+            showToast(`Đã cập nhật & đồng bộ ${v.name} (${v.plate}) lên Firebase!`, 'success');
+        }
+
+        async function deleteFleetVehicle(vehicleId) {
+            if (state.vehicles.length <= 1) {
+                showToast('Cần giữ lại ít nhất 1 xe trong hệ thống!', 'warning');
+                return;
+            }
+            const v = getVehicleById(vehicleId);
+            if (!v) return;
+            const hasActiveBookings = state.bookings.some(b => b.vehicleId === vehicleId && b.status !== 'rejected');
+            const confirmMsg = hasActiveBookings
+                ? `Xe "${v.name}" hiện đang có phiếu đăng ký lịch chạy. Bạn có chắc chắn muốn xóa xe này khỏi danh mục không?`
+                : `Bạn có chắc chắn muốn xóa xe "${v.name}" khỏi danh mục đội xe không?`;
+            if (!confirm(confirmMsg)) return;
+
+            state.vehicles = state.vehicles.filter(item => item.id !== vehicleId);
+            state.vehicles.forEach((item, i) => { item.order = i + 1; });
+
+            if (state.selection.vehicleId === vehicleId) {
+                state.selection = { vehicleId: '', slots: [] };
+                syncSelectionToFormUI();
+            }
+            if (state.calendarVehicleFilter === vehicleId) state.calendarVehicleFilter = 'all';
+            if (state.driverFilterVehicle === vehicleId) state.driverFilterVehicle = 'all';
+
+            renderAll();
+            await pushStateToCloud();
+            showToast(`Đã xóa "${v.name}" và đồng bộ danh mục đội xe!`, 'info');
+        }
+
+        // ---------------------------------------------------------
+        // 11. XUẤT FILE EXCEL (.CSV UTF-8 BOM CHUẨN TIẾNG VIỆT)
+        // ---------------------------------------------------------
+        function exportBookingsCSV(vehicleFilter = 'all') {
+            const rows = state.bookings.filter(b => vehicleFilter === 'all' || b.vehicleId === vehicleFilter);
+            if (rows.length === 0) {
+                showToast('Không có dữ liệu lịch chạy để xuất file!', 'warning');
+                return;
+            }
+
+            const statusLabel = { approved: 'Đã duyệt', pending: 'Chờ duyệt', rejected: 'Từ chối' };
+            const headers = ['Mã Lệnh', 'Ngày Sử Dụng', 'Khung Giờ', 'Tên Xe', 'Biển Số', 'Tài Xế', 'Người Đăng Ký', 'Dự Án', 'Điểm Đi', 'Điểm Tới', 'Mục Đích', 'Trạng Thái'];
+            const csvLines = [
+                headers.join(','),
+                ...rows.map(b => {
+                    const v = getVehicleById(b.vehicleId);
+                    const vals = [
+                        b.dispatchCode || b.id,
+                        formatDisplayDate(b.date),
+                        getSlotRangeText(b.slots),
+                        v.name,
+                        v.plate,
+                        v.driver,
+                        b.requester,
+                        b.project,
+                        b.fromLocation,
+                        b.toLocation,
+                        b.purpose,
+                        statusLabel[b.status] || b.status
+                    ];
+                    return vals.map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
+                })
+            ];
+
+            const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Lich_Xe_TKDV_SGC_${vehicleFilter}_${todayStr}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file Excel (.csv) thành công!', 'success');
+        }
+
+        function exportCurrentFilteredCSV() {
+            exportBookingsCSV(state.driverFilterVehicle);
+        }
+
+        // ---------------------------------------------------------
+        // 12. RENDER TỔNG & KHỞI TẠO SỰ KIỆN
+        // ---------------------------------------------------------
+        function renderAll() {
+            populateVehicleDropdowns();
+            updateHeroStats();
+            renderMonthlyCalendar();
+            renderDailyTimeGrid();
+            if (!document.getElementById('tabList').classList.contains('hidden')) renderDriverScheduleTab();
+            if (!document.getElementById('tabApprove').classList.contains('hidden')) renderApproveTab();
+            if (!document.getElementById('tabFleet').classList.contains('hidden')) renderFleetTab();
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateVehicleDropdowns();
+            applyRoleAccess();
+            document.getElementById('heroSelectedDateLabel').textContent = formatDisplayDate(todayStr);
+            document.getElementById('gridDateDisplayBadge').textContent = formatDisplayDate(todayStr);
+            document.getElementById('filterListMonth').value = todayStr.slice(0, 7);
+
+            // Điều hướng tháng
+            document.getElementById('btnPrevMonth').addEventListener('click', () => {
+                state.currentMonth--;
+                if (state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
+                renderMonthlyCalendar();
+            });
+            document.getElementById('btnNextMonth').addEventListener('click', () => {
+                state.currentMonth++;
+                if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+                renderMonthlyCalendar();
+            });
+            document.getElementById('btnTodayMonth').addEventListener('click', () => selectDate(todayStr));
+            document.getElementById('calendarVehicleFilter').addEventListener('change', (e) => {
+                state.calendarVehicleFilter = e.target.value;
+                renderMonthlyCalendar();
+            });
+
+            // Gửi phiếu đăng ký xe (lấy trực tiếp xe, ngày & khung giờ từ Lịch + Bảng chống trùng)
+            document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const vehicleId = state.selection.vehicleId;
+                const dateStr = state.selectedDate;
+                const slots = [...state.selection.slots].sort((a, b) => a - b);
+
+                if (!vehicleId || slots.length === 0) {
+                    showToast('Vui lòng chọn Ngày trên lịch và bấm chọn Xe + Khung giờ ở bảng chống trùng!', 'error');
+                    scrollToMatrix();
+                    return;
+                }
+
+                const conflict = slots.find(s => findBlockingBooking(vehicleId, dateStr, s));
+                if (conflict !== undefined) {
+                    showToast(`Khung giờ ${TIME_SLOTS[conflict].label} đã có người đặt trước!`, 'error');
+                    return;
+                }
+
+                const btn = document.getElementById('btnSubmitBooking');
+                btn.disabled = true;
+
+                const newBooking = {
+                    id: 'bk-' + Date.now(),
+                    dispatchCode: 'SGC-' + String(Math.floor(10000 + Math.random() * 90000)),
+                    status: 'pending',
+                    vehicleId,
+                    date: dateStr,
+                    slots,
+                    requester: document.getElementById('inputRequester').value.trim(),
+                    requesterUserId: getActiveUser()?.role === 'supervisor' ? getActiveUser().id : '',
+                    requesterPhone: document.getElementById('inputRequesterPhone').value.trim(),
+                    project: document.getElementById('inputProject').value.trim(),
+                    fromLocation: document.getElementById('inputFrom').value.trim(),
+                    toLocation: document.getElementById('inputTo').value.trim(),
+                    purpose: document.getElementById('inputPurpose').value.trim(),
+                    createdAt: new Date().toISOString(),
+                    rejectReason: ''
+                };
+
+                state.bookings.push(newBooking);
+                document.getElementById('bookingForm').reset();
+                applyRoleAccess();
+                state.selection = { vehicleId: '', slots: [] };
+                syncSelectionToFormUI();
+                renderAll();
+
+                await pushStateToCloud();
+                btn.disabled = false;
+                showToast('Đã gửi phiếu đăng ký lên Firebase! Trạng thái: Chờ Trưởng phòng duyệt.', 'success');
+            });
+
+            // Bộ lọc Tab Danh Sách & Lịch Tài Xế
+            document.getElementById('filterListMonth').addEventListener('change', renderDriverScheduleTab);
+            document.getElementById('filterListVehicle').addEventListener('change', (e) => {
+                state.driverFilterVehicle = e.target.value;
+                renderDriverScheduleTab();
+            });
+            document.getElementById('filterListStatus').addEventListener('change', renderDriverScheduleTab);
+            document.getElementById('filterListSearch').addEventListener('input', renderDriverScheduleTab);
+
+            document.getElementById('adminLoginForm').addEventListener('submit', e => { e.preventDefault(); showToast(isAdminUnlocked() ? 'Admin đã đăng nhập.' : 'Vui lòng đăng nhập từ màn hình truy cập.', isAdminUnlocked() ? 'success' : 'error'); });
+            document.getElementById('fleetLoginForm').addEventListener('submit', e => { e.preventDefault(); showToast(isAdminUnlocked() ? 'Admin đã đăng nhập.' : 'Vui lòng đăng nhập từ màn hình truy cập.', isAdminUnlocked() ? 'success' : 'error'); });
+            document.getElementById('supervisorLoginForm').addEventListener('submit', async e => {
+                e.preventDefault(); const username=document.getElementById('supervisorUsername').value.trim().toLowerCase(), password=document.getElementById('supervisorPassword').value;
+                try { const hash=await hashPassword(password); const u=state.supervisorUsers.find(x=>x.username.toLowerCase()===username && x.passwordHash===hash && x.active!==false); if(!u){showToast('Thông tin đăng nhập không đúng hoặc tài khoản đã bị khóa.','error');return;} document.getElementById('supervisorLoginForm').reset(); finishAccess({id:u.id,role:'supervisor',username:u.username,name:u.name,phone:u.phone,project:u.project}); }
+                catch(err){showToast(err.message||'Không thể xác thực tài khoản.','error');}
+            });
+            document.getElementById('adminAccessForm').addEventListener('submit', e => { e.preventDefault(); const pwd=document.getElementById('adminAccessPassword').value; if(pwd!==state.adminPassword){showToast('Mật khẩu Admin không chính xác.','error');return;} document.getElementById('adminAccessForm').reset(); finishAccess({id:'admin',role:'admin',name:'Trưởng phòng TKDV'}); });
+            document.getElementById('createSupervisorForm').addEventListener('submit', async e => {
+                e.preventDefault(); if(!isAdminUnlocked()){showToast('Chỉ Admin mới được cấp tài khoản.','error');return;}
+                const username=document.getElementById('newSupervisorUsername').value.trim().toLowerCase(), name=document.getElementById('newSupervisorName').value.trim(), phone=document.getElementById('newSupervisorPhone').value.trim(), project=document.getElementById('newSupervisorProject').value.trim(), password=document.getElementById('newSupervisorPassword').value;
+                if(!/^[a-z0-9._-]{4,30}$/.test(username)){showToast('Tên đăng nhập cần 4–30 ký tự chữ thường, số, dấu chấm, gạch dưới hoặc gạch ngang.','error');return;}
+                if(state.supervisorUsers.some(x=>x.username.toLowerCase()===username)){showToast('Tên đăng nhập đã tồn tại.','error');return;}
+                try { const passwordHash=await hashPassword(password); state.supervisorUsers.push({id:'sup-'+Date.now(),username,name,phone,project,passwordHash,active:true,createdAt:new Date().toISOString()}); document.getElementById('createSupervisorForm').reset(); renderSupervisorUsers(); await pushStateToCloud(); showToast('Đã tạo tài khoản Giám sát.','success'); }
+                catch(err){showToast(err.message||'Không thể tạo tài khoản.','error');}
+            });
+
+            // Form Thêm xe mới
+            document.getElementById('addVehicleForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('newVehName').value.trim();
+                const plate = document.getElementById('newVehPlate').value.trim() || 'Chưa cập nhật biển số';
+                const driver = document.getElementById('newVehDriver').value.trim() || 'Chưa cập nhật';
+                const phone = document.getElementById('newVehPhone').value.trim();
+                const note = document.getElementById('newVehNote').value.trim();
+
+                if (!name) return;
+
+                const newVeh = {
+                    id: 'xe-' + Date.now(),
+                    order: state.vehicles.length + 1,
+                    name,
+                    plate,
+                    driver,
+                    phone,
+                    note
+                };
+
+                state.vehicles.push(newVeh);
+                closeAddVehicleModal();
+                renderAll();
+                await pushStateToCloud();
+                showToast(`Đã thêm "${name}" vào danh mục đội xe & đồng bộ Firebase!`, 'success');
+            });
+
+            // Form Từ chối đơn
+            document.getElementById('rejectForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.activeRejectId) return;
+                const b = state.bookings.find(item => item.id === state.activeRejectId);
+                if (b) {
+                    b.status = 'rejected';
+                    b.rejectReason = document.getElementById('rejectReasonInput').value.trim();
+                }
+                closeRejectModal();
+                renderAll();
+                await pushStateToCloud();
+                showToast('Đã từ chối đơn và mở trống khung giờ!', 'warning');
+            });
+
+            // Form Đổi mật khẩu
+            document.getElementById('changePwdForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const oldP = document.getElementById('oldPwdInput').value;
+                const newP = document.getElementById('newPwdInput').value;
+                const confP = document.getElementById('confirmPwdInput').value;
+
+                if (oldP !== state.adminPassword) {
+                    showToast('Mật khẩu hiện tại không đúng!', 'error');
+                    return;
+                }
+                if (newP !== confP) {
+                    showToast('Mật khẩu mới nhập lại không khớp!', 'error');
+                    return;
+                }
+                state.adminPassword = newP;
+                closeChangePwdModal();
+                await pushStateToCloud();
+                showToast('Đã đổi mật khẩu Trưởng phòng & đồng bộ lên Firebase!', 'success');
+            });
+
+            // Khởi chạy đồng bộ Firebase, sau đó khôi phục phiên đăng nhập nếu còn hợp lệ.
+            initRealtimeSync().then(() => {
+                const u=getActiveUser();
+                if (u && (u.role==='admin' || u.role==='driver' || (u.role==='supervisor' && state.supervisorUsers.some(x=>x.id===u.id && x.active!==false)))) finishAccess(u);
+                else { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); applyRoleAccess(); }
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+</html>
