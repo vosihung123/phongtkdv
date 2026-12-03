@@ -319,7 +319,7 @@
                     <button type="button" id="navTabList" onclick="switchMainTab('list')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="truck" class="w-4 h-4"></i>
-                        <span>Lịch xe chạy</span>
+                        <span>Danh Sách &amp; Lịch Tài Xế</span>
                     </button>
 
                     <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
@@ -2782,14 +2782,13 @@
         function getFilteredBookings() {
             const monthVal = document.getElementById('filterListMonth').value;
             const dateVal = document.getElementById('filterListDate')?.value || '';
-            const currentRole = getActiveUser()?.role;
-            const statusVal = (currentRole !== 'supervisor' && currentRole !== 'external_customer') ? 'approved' : document.getElementById('filterListStatus').value;
+            const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
             const searchVal = document.getElementById('filterListSearch').value.trim().toLowerCase();
 
             const activeUser = getActiveUser();
             return state.bookings
                 .filter(b => {
-                    if (activeUser?.role !== 'supervisor' && activeUser?.role !== 'external_customer' && b.status !== 'approved') return false;
+                    if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
                     if (activeUser?.role === 'supervisor' && !isOwnSupervisorBooking(b, activeUser)) return false;
                     if (activeUser?.role === 'external_customer') {
                         const isExtBooking = b.isExternalCustomer || b.createdByRole === 'external_customer';
@@ -2884,7 +2883,7 @@
             // Base scope of bookings visible to current role
             const isExt = activeUser?.role === 'external_customer';
             const roleScopedBookings = state.bookings.filter(b => {
-                if (isDrv || (!isSup && !isExt)) return b.status === 'approved';
+                if (isDrv) return b.status === 'approved';
                 if (isSup) return isOwnSupervisorBooking(b, activeUser);
                 if (isExt) return Boolean(b.isExternalCustomer || b.createdByRole === 'external_customer');
                 return true;
@@ -2963,9 +2962,9 @@
             const banner = document.getElementById('driverBannerCard');
             if (state.driverFilterVehicle !== 'all') {
                 const v = getVehicleById(state.driverFilterVehicle);
-                const vBookings = state.bookings.filter(b => b.vehicleId === v.id && b.status === 'approved');
-                const approvedList = vBookings;
-                const pendingList = []; // Tab Lịch xe chạy chỉ thống kê lịch đã được duyệt
+                const vBookings = state.bookings.filter(b => b.vehicleId === v.id);
+                const approvedList = vBookings.filter(b => b.status === 'approved');
+                const pendingList = vBookings.filter(b => b.status === 'pending');
 
                 document.getElementById('bannerVehicleName').textContent = v.name;
                 document.getElementById('bannerVehiclePlate').textContent = v.plate;
@@ -2978,7 +2977,7 @@
                 document.getElementById('bannerStatPending').textContent = pendingList.length;
 
                 const upcoming = vBookings
-                    .filter(b => b.status === 'approved' && b.date >= todayStr)
+                    .filter(b => b.status !== 'rejected' && b.status !== 'cancelled' && b.date >= todayStr)
                     .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots))[0];
 
                 document.getElementById('bannerNextTrip').innerHTML = upcoming
@@ -3415,7 +3414,7 @@
             document.getElementById('navTabProgress').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
-            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : role === 'driver' ? 'Lịch Xe Chạy' : 'Lịch xe chạy';
+            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
@@ -3473,10 +3472,9 @@
             const listBadge = document.getElementById('driverListSubBadge');
             const listHeading = document.getElementById('driverListMainHeading');
             if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : isExt ? 'Tra Cứu Trạng Thái Phê Duyệt Yêu Cầu Thuê / Đặt Xe' : 'Tra Cứu Lịch Chạy Theo Xe';
-            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Lịch Xe Chạy Đã Được Duyệt';
+            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy';
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
-            document.getElementById('filterListStatus').disabled = driver || (!isSup && !isExt);
-            if (!isSup && !isExt) document.getElementById('filterListStatus').value = 'approved';
+            document.getElementById('filterListStatus').disabled = driver;
             const isMgr = role === 'manager';
             const isSysAdmin = role === 'system_admin';
             const heroTitle = document.getElementById('heroMainTitle');
