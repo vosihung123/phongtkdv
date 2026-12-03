@@ -762,10 +762,15 @@
 
             <!-- Thanh bộ lọc & chuyển đổi chế độ xem -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Lọc theo tháng</label>
                         <input type="month" id="filterListMonth"
+                            class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Ngày sử dụng</label>
+                        <input type="date" id="filterListDate"
                             class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
                     </div>
                     <div>
@@ -2657,6 +2662,11 @@
             grid.innerHTML = html;
         }
 
+        function getShortVehicleName(vehicle) {
+            const name = String(vehicle?.name || 'Xe').trim();
+            return name.replace(/^Xe tải\s*/i, 'Tải ').replace(/^Xe bồn\s*/i, 'Bồn ').replace(/^Xe cẩu\s*/i, 'Cẩu ');
+        }
+
         function renderDailyTimeGrid() {
             const headerRow = document.getElementById('dailyGridHeaderRow');
             headerRow.innerHTML = `
@@ -2722,7 +2732,7 @@
                 return `
                     <tr class="hover:bg-[#F8F7F5]/60">
                         <td class="sticky left-0 z-10 bg-white px-3.5 py-2.5 border-r border-[#E5E7EB] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
-                            <div class="font-display font-extrabold text-xs text-[#111827]">${escapeHtml(v.name)}</div>
+                            <div class="font-display font-extrabold text-xs text-[#111827]" title="${escapeHtml(v.name)}">${escapeHtml(getShortVehicleName(v))}</div>
                             <div class="flex items-center gap-1.5 mt-0.5">
                                 <span class="font-display text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 truncate max-w-[115px]">${escapeHtml(v.plate)}</span>
                                 <span class="text-[10px] text-slate-500 truncate max-w-[85px]">${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</span>
@@ -2771,6 +2781,7 @@
 
         function getFilteredBookings() {
             const monthVal = document.getElementById('filterListMonth').value;
+            const dateVal = document.getElementById('filterListDate')?.value || '';
             const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
             const searchVal = document.getElementById('filterListSearch').value.trim().toLowerCase();
 
@@ -2784,6 +2795,7 @@
                         if (!isExtBooking) return false;
                     }
                     if (monthVal && !b.date.startsWith(monthVal)) return false;
+                    if (dateVal && b.date !== dateVal) return false;
                     if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
                     if (statusVal !== 'all' && b.status !== statusVal) return false;
                     if (searchVal) {
@@ -2794,8 +2806,17 @@
                     return true;
                 })
                 .sort((a, b) => {
-                    if (a.date !== b.date) return a.date.localeCompare(b.date);
-                    return Math.min(...a.slots) - Math.min(...b.slots);
+                    const aSlot = TIME_SLOTS.find(x => x.index === Math.min(...(a.slots || [0])));
+                    const bSlot = TIME_SLOTS.find(x => x.index === Math.min(...(b.slots || [0])));
+                    const aKey = `${a.date}T${aSlot?.start || '00:00'}`;
+                    const bKey = `${b.date}T${bSlot?.start || '00:00'}`;
+                    if (activeUser?.role === 'supervisor') {
+                        const nowKey = `${getLocalDateStr()}T${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}`;
+                        const aPast = aKey < nowKey, bPast = bKey < nowKey;
+                        if (aPast !== bPast) return aPast ? 1 : -1; // Ngày/giờ đã qua luôn nằm cuối danh sách
+                        return aPast ? bKey.localeCompare(aKey) : aKey.localeCompare(bKey);
+                    }
+                    return aKey.localeCompare(bKey);
                 });
         }
 
@@ -2974,6 +2995,10 @@
 
             const cardsContainer = document.getElementById('bookingsCardsContainer');
             const tableContainer = document.getElementById('bookingsTableContainer');
+            if (cardsContainer) cardsContainer.classList.toggle('md:grid-cols-2', !isSup);
+            if (cardsContainer) cardsContainer.classList.toggle('grid-cols-1', isSup);
+            const viewLabel = document.querySelector('#btnViewCards');
+            if (viewLabel) viewLabel.innerHTML = `<i data-lucide="list" class="w-3.5 h-3.5"></i> ${isSup ? 'Danh sách' : 'Thẻ Lịch Chạy'}`;
 
             if (state.driverViewMode === 'cards') {
                 cardsContainer.classList.remove('hidden');
@@ -3408,6 +3433,7 @@
                 if (lblPurpose) lblPurpose.innerHTML = 'Nội dung yêu cầu <span class="text-[#9E1422]">*</span>';
                 if (inpPurpose) inpPurpose.placeholder = 'Nhập chi tiết nội dung yêu cầu vận chuyển, loại hàng hóa/cây xanh, ghi chú...';
                 document.getElementById('filterListMonth').value = '';
+                document.getElementById('filterListDate').value = '';
                 document.getElementById('filterListStatus').value = 'all';
             } else {
                 if (lblReq) lblReq.innerHTML = 'Người đăng ký <span class="text-[#9E1422]">*</span>';
@@ -3423,10 +3449,12 @@
             }
 
             if (role === 'supervisor') {
+                state.driverViewMode = 'cards';
                 document.getElementById('inputRequester').value=u.name||'';
                 document.getElementById('inputRequesterPhone').value=u.phone||'';
                 document.getElementById('inputProject').value=u.project||'';
                 document.getElementById('filterListMonth').value='';
+                document.getElementById('filterListDate').value='';
                 document.getElementById('filterListStatus').value='all';
             }
             const listBadge = document.getElementById('driverListSubBadge');
@@ -5170,6 +5198,7 @@
 
             // Bộ lọc Tab Danh Sách & Lịch Tài Xế
             document.getElementById('filterListMonth').addEventListener('change', renderDriverScheduleTab);
+            document.getElementById('filterListDate').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListVehicle').addEventListener('change', (e) => {
                 state.driverFilterVehicle = e.target.value;
                 renderDriverScheduleTab();
