@@ -315,17 +315,10 @@
                         <span>Danh Sách &amp; Lịch Tài Xế</span>
                     </button>
 
-                    <button type="button" id="navTabApprove" onclick="switchMainTab('approve')"
-                        class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Duyệt Lịch (Quản Lý Phòng TKDV)</span>
-                        <span id="pendingBadgeCount" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
-                    </button>
-
                     <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings-2" class="w-4 h-4"></i>
-                        <span>Quản Lý Đội Xe</span>
+                        <span>Quản lý Xe - Khách hàng</span>
                     </button>
                     <button type="button" id="navTabHours" onclick="switchMainTab('hours')"
                         class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
@@ -3372,7 +3365,6 @@
             const u = getActiveUser(), role = u?.role,
             _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = ['system_admin','admin'].includes(role), driver = role === 'driver', isExt = role === 'external_customer';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
-            document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
             document.getElementById('navTabProgress').classList.toggle('hidden', !systemAdmin);
