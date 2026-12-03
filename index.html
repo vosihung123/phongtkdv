@@ -171,7 +171,7 @@
         <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài công ty</div><p class="text-xs text-slate-500 mt-1">Vào thẳng trang đăng ký thuê/đặt xe và tra cứu kết quả phê duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
           <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản nội bộ để đăng ký xe và theo dõi phiếu.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
-          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Quản lý phòng TKDV duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
+          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Tài xế</div><p class="text-xs text-slate-500 mt-1">Chọn mã hiệu xe để xem lịch chạy đã được duyệt và chuyến tiếp theo.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
           <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phòng TKDV</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký và theo dõi thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
           <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin</div><p class="text-xs text-slate-500 mt-1">Quản trị hệ thống, quản lý đội xe, tài khoản, cập nhật tiến độ thi công và xuất Excel.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
@@ -689,7 +689,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span id="driverListSubBadge" class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra Cứu Lịch Chạy Theo Xe</span>
-                        <h2 id="driverListMainHeading" class="font-display font-extrabold text-base sm:text-lg text-[#111827]">Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy</h2>
+                        <h2 id="driverListMainHeading" class="font-display font-extrabold text-base sm:text-lg text-[#111827]">Chọn 1 trong 7 mã hiệu xe để xem lịch chạy</h2>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="exportBookingsCSV('all')"
@@ -705,7 +705,7 @@
                     </div>
                 </div>
 
-                <div id="driverQuickVehiclePills" class="flex items-center gap-2.5 overflow-x-auto custom-scrollbar pb-1.5"></div>
+                <div id="driverQuickVehiclePills" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pb-1.5"></div>
             </div>
 
             <!-- Driver Schedule Banner (Thiết kế kiểu thẻ hành trình hàng không SPA HAN ⇄ PQC) -->
@@ -760,7 +760,7 @@
 
             <!-- Thanh bộ lọc & chuyển đổi chế độ xem -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div id="driverScheduleFilters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Lọc theo tháng</label>
                         <input type="month" id="filterListMonth"
@@ -1844,7 +1844,8 @@
             { id: 'xe-cau-tai', order: 3, name: 'Xe cẩu tải', plate: 'Chưa cập nhật biển số', driver: 'Trần Đình Dũng', phone: '0905 889 412', note: 'Xe tải gắn cẩu 5 tấn cẩu cây bóng mát & thiết bị' },
             { id: 'xe-bon-1', order: 4, name: 'Xe bồn 1', plate: 'Chưa cập nhật biển số', driver: 'Nguyễn Văn Sơn', phone: '0935 221 908', note: 'Xe bồn 8m³ tưới dưỡng cây xanh & rửa đường' },
             { id: 'xe-bon-2', order: 5, name: 'Xe bồn 2', plate: 'Chưa cập nhật biển số', driver: 'Đặng Minh Tâm', phone: '0905 667 321', note: 'Xe bồn chuyên trách tuyến cảnh quan Bà Nà' },
-            { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: 'Chưa cập nhật biển số', driver: 'Võ Thanh Hải', phone: '0913 774 850', note: 'Xe bồn cấp nước công viên & khu đô thị' }
+            { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: 'Chưa cập nhật biển số', driver: 'Võ Thanh Hải', phone: '0913 774 850', note: 'Xe bồn cấp nước công viên & khu đô thị' },
+            { id: 'xe-chua-cau-hinh-7', order: 7, name: 'Xe 7 - Chưa cấu hình', plate: 'Chưa cập nhật biển số', driver: 'Chưa phân công', phone: '', note: 'Vui lòng Admin cập nhật mã hiệu, thông tin xe và tài xế.' }
         ];
 
         // Dữ liệu tiến độ thi công lũy kế đến hiện tại (55 hạng mục từ báo cáo SGC)
@@ -1893,6 +1894,7 @@
             calendarVehicleFilter: 'all',
             selection: { vehicleId: '', slots: [] },
             driverFilterVehicle: 'all',
+            lastDriverNextTripId: null,
             driverViewMode: 'cards',
             approveFilter: 'pending',
             calApproveOnlySelectedDate: false,
@@ -2130,8 +2132,12 @@
             let changed = false;
 
             if (Array.isArray(data.vehicles) && data.vehicles.length > 0) {
-                if (JSON.stringify(state.vehicles) !== JSON.stringify(data.vehicles)) {
-                    state.vehicles = data.vehicles;
+                const cloudVehicles = data.vehicles.slice();
+                if (cloudVehicles.length < 7 && !cloudVehicles.some(v => v.id === 'xe-chua-cau-hinh-7')) {
+                    cloudVehicles.push({ id: 'xe-chua-cau-hinh-7', order: 7, name: 'Xe 7 - Chưa cấu hình', plate: 'Chưa cập nhật biển số', driver: 'Chưa phân công', phone: '', note: 'Vui lòng Admin cập nhật mã hiệu, thông tin xe và tài xế.' });
+                }
+                if (JSON.stringify(state.vehicles) !== JSON.stringify(cloudVehicles)) {
+                    state.vehicles = cloudVehicles;
                     changed = true;
                 }
             }
@@ -2176,46 +2182,86 @@
             renderAll();
 
             updateCloudBadge('syncing', 'Đang kết nối...');
+            let lastHttpStatus = null;
+            let lastNetworkError = null;
+
             for (const endpoint of FIREBASE_ENDPOINTS) {
                 try {
-                    const res = await fetch(`${endpoint}.json`, { cache: 'no-store' });
-                    if (res.ok) {
-                        activeCloudDbUrl = endpoint;
-                        const cloudData = await res.json();
-                        if (cloudData && (cloudData.vehicles || cloudData.bookings)) {
-                            applyCloudPayload(cloudData);
-                            if (!Array.isArray(cloudData.constructionProgress) || cloudData.constructionProgress.length === 0) {
-                                await pushStateToCloud();
-                            }
-                            renderAll();
-                        } else {
-                            // Khởi tạo dữ liệu lên Firebase dkxe-20a0d nếu nhánh đang trống
-                            await pushStateToCloud();
+                    const res = await fetch(`${endpoint}.json`, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!res.ok) {
+                        lastHttpStatus = res.status;
+                        console.warn(`Firebase endpoint trả về HTTP ${res.status}:`, endpoint);
+                        // Thử địa chỉ database còn lại trước khi kết luận không kết nối được.
+                        continue;
+                    }
+
+                    let cloudData;
+                    try {
+                        cloudData = await res.json();
+                    } catch (parseError) {
+                        lastNetworkError = 'Firebase trả về dữ liệu không đúng định dạng JSON.';
+                        console.warn(lastNetworkError, parseError);
+                        continue;
+                    }
+
+                    activeCloudDbUrl = endpoint;
+                    let writeOk = true;
+
+                    if (cloudData && (cloudData.vehicles || cloudData.bookings)) {
+                        applyCloudPayload(cloudData);
+                        if (!Array.isArray(cloudData.constructionProgress) || cloudData.constructionProgress.length === 0) {
+                            writeOk = await pushStateToCloud();
                         }
-                        state.isCloudConnected = true;
+                        renderAll();
+                    } else {
+                        // Chỉ khởi tạo nhánh dữ liệu khi database đang trống.
+                        writeOk = await pushStateToCloud();
+                    }
+
+                    // GET thành công xác nhận quyền đọc; PATCH thành công mới xác nhận quyền ghi.
+                    state.isCloudConnected = true;
+                    startCloudSSEListener();
+
+                    if (writeOk) {
                         updateCloudBadge('live', 'Đám mây (Realtime)');
                         hideFirebaseAlert();
-                        startCloudSSEListener();
-                        return;
-                    } else if (res.status === 401 || res.status === 403) {
-                        activeCloudDbUrl = endpoint;
-                        updateCloudBadge('error', `Lỗi quyền (${res.status})`);
+                    } else {
+                        updateCloudBadge('error', 'Firebase: chỉ đọc được');
                         showFirebaseAlert(
-                            `Firebase Realtime Database từ chối truy cập (Lỗi ${res.status})`,
-                            'Mở Firebase Console → dự án <strong>dkxe-20a0d</strong> → Realtime Database → tab <strong>Rules</strong> → sửa thành <code>{ "rules": { ".read": true, ".write": true } }</code> và nhấn <strong>Publish</strong>.'
+                            'Đã kết nối Firebase nhưng không ghi được dữ liệu',
+                            'Máy chủ đã cho phép đọc nhưng từ chối thao tác ghi. Kiểm tra Firebase Authentication, tài khoản đăng nhập và Realtime Database Rules. Không mở quyền đọc/ghi công khai cho dữ liệu nghiệp vụ.'
                         );
-                        return;
                     }
+                    return;
                 } catch (err) {
-                    console.warn('Kiểm tra endpoint thất bại:', endpoint, err);
+                    lastNetworkError = err && err.message ? err.message : String(err);
+                    console.warn('Không thể kết nối Firebase endpoint:', endpoint, err);
                 }
             }
 
+            state.isCloudConnected = false;
             updateCloudBadge('local', 'Lưu cục bộ');
-            showFirebaseAlert(
-                'Chưa kết nối được tới máy chủ Firebase (dkxe-20a0d)',
-                'Kiểm tra kết nối Internet hoặc xác nhận bạn đã tạo xong Realtime Database trong dự án <strong>dkxe-20a0d</strong>.'
-            );
+            if (lastHttpStatus === 401 || lastHttpStatus === 403) {
+                showFirebaseAlert(
+                    `Firebase từ chối truy cập (HTTP ${lastHttpStatus})`,
+                    'Kiểm tra Firebase Authentication và Realtime Database Rules của dự án dkxe-20a0d. Cần cấp quyền phù hợp cho người dùng đã xác thực; không nên bật quyền đọc/ghi công khai.'
+                );
+            } else if (lastHttpStatus) {
+                showFirebaseAlert(
+                    `Không kết nối được Firebase (HTTP ${lastHttpStatus})`,
+                    'Kiểm tra đúng Database URL trong Firebase Console → Realtime Database. Database URL phải khớp chính xác với instance và khu vực đã tạo.'
+                );
+            } else {
+                showFirebaseAlert(
+                    'Chưa kết nối được tới máy chủ Firebase (dkxe-20a0d)',
+                    `Kiểm tra Internet, tên miền Database URL và cấu hình mạng/trình duyệt. ${lastNetworkError ? `Chi tiết: ${lastNetworkError}` : ''}`
+                );
+            }
         }
 
         async function fetchCloudSnapshot() {
@@ -2782,6 +2828,8 @@
         // ---------------------------------------------------------
         function selectDriverVehicleFilter(vehicleId) {
             state.driverFilterVehicle = vehicleId;
+            state.lastDriverNextTripId = null;
+            if (getActiveUser()?.role === 'driver' && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
             document.getElementById('filterListVehicle').value = vehicleId;
             renderDriverScheduleTab();
         }
@@ -2818,6 +2866,7 @@
             const activeUser = getActiveUser();
             return state.bookings
                 .filter(b => {
+                    if (activeUser?.role === 'driver' && state.driverFilterVehicle === 'all') return false;
                     if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
                     if (activeUser?.role === 'supervisor' && !isOwnSupervisorBooking(b, activeUser)) return false;
                     if (activeUser?.role === 'external_customer') {
@@ -2835,8 +2884,8 @@
                     return true;
                 })
                 .sort((a, b) => {
-                    if (a.date !== b.date) return b.date.localeCompare(a.date);
-                    return Math.min(...a.slots) - Math.min(...b.slots);
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
+                    return Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0]));
                 });
         }
 
@@ -2902,30 +2951,19 @@
                 ? roleScopedBookings.length
                 : roleScopedBookings.filter(b => b.status !== 'rejected' && b.status !== 'cancelled').length;
 
-            let pillsHtml = `
-                <button type="button" onclick="selectDriverVehicleFilter('all')"
-                    class="shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${state.driverFilterVehicle === 'all' ? 'bg-[#9E1422] border-[#9E1422] text-white shadow-sm' : 'bg-[#F8F7F5] border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]/40'}">
-                    <div class="flex items-center gap-2">
-                        <span class="font-display font-extrabold text-xs">Tất cả ${state.vehicles.length} xe</span>
-                        <span class="px-1.5 py-0.2 rounded text-[10px] font-display font-extrabold ${state.driverFilterVehicle === 'all' ? 'bg-[#F5C542] text-[#111827]' : 'bg-white border border-[#E5E7EB] text-slate-700'}">${totalScopeCount}</span>
-                    </div>
-                    <div class="text-[10px] opacity-80 mt-0.5">${isSup ? 'Tất cả yêu cầu của tôi' : 'Toàn đội xe Phòng TKDV'}</div>
-                </button>
-            `;
-
-            pillsHtml += state.vehicles.map(v => {
-                const count = isSup
-                    ? roleScopedBookings.filter(b => b.vehicleId === v.id).length
-                    : roleScopedBookings.filter(b => b.vehicleId === v.id && b.status !== 'rejected' && b.status !== 'cancelled').length;
+            let pillsHtml = state.vehicles.slice().sort((a,b) => (a.order||0)-(b.order||0)).map(v => {
+                const count = roleScopedBookings.filter(b => b.vehicleId === v.id && b.status === 'approved').length;
                 const active = state.driverFilterVehicle === v.id;
+                const isPlaceholder = /chưa cấu hình/i.test(v.name || '');
                 return `
                     <button type="button" onclick="selectDriverVehicleFilter('${v.id}')"
-                        class="shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#9E1422] border-[#9E1422] text-white shadow-sm' : 'bg-[#F8F7F5] border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]/40'}">
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-extrabold text-xs">${escapeHtml(v.name)}</span>
-                            <span class="px-1.5 py-0.2 rounded text-[10px] font-display font-extrabold ${active ? 'bg-[#F5C542] text-[#111827]' : 'bg-white border border-[#E5E7EB] text-slate-700'}">${count}</span>
+                        class="min-h-[88px] px-3.5 py-3 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#9E1422] border-[#9E1422] text-white shadow-md' : 'bg-[#F8F7F5] border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]/50 hover:bg-white'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-extrabold text-sm">${escapeHtml(v.name)}</span>
+                            <span class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${active ? 'bg-[#F5C542] text-[#111827]' : 'bg-white border border-[#E5E7EB] text-slate-700'}">${count} chuyến</span>
                         </div>
-                        <div class="text-[10px] opacity-85 mt-0.5 font-medium truncate max-w-[165px]">${escapeHtml(v.plate)} • ${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</div>
+                        <div class="text-[11px] opacity-80 mt-2 font-medium">${escapeHtml(v.plate || 'Chưa cập nhật mã hiệu')}</div>
+                        <div class="text-[10px] opacity-75 mt-0.5">${isPlaceholder ? 'Chờ Admin cấu hình' : 'Nhấn để xem lịch xe'}</div>
                     </button>
                 `;
             }).join('');
@@ -2950,13 +2988,18 @@
                 document.getElementById('bannerStatPending').textContent = pendingList.length;
 
                 const upcoming = vBookings
-                    .filter(b => b.status !== 'rejected' && b.status !== 'cancelled' && b.date >= todayStr)
-                    .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots))[0];
+                    .filter(b => b.status !== 'rejected' && b.status !== 'cancelled' && (!isDrv || b.status === 'approved') && b.date >= todayStr)
+                    .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])))[0];
 
                 document.getElementById('bannerNextTrip').innerHTML = upcoming
-                    ? `${formatDisplayDate(upcoming.date)} (${getSlotRangeText(upcoming.slots)})<br><span class="text-[#F5C542]">${escapeHtml(upcoming.fromLocation)} ⇄ ${escapeHtml(upcoming.toLocation)}</span>`
-                    : 'Chưa có chuyến đăng ký mới từ hôm nay';
+                    ? `<span class="inline-flex items-center gap-1 text-[#F5C542] mb-1"><i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> CHUYẾN TIẾP THEO</span><br><strong>${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}</strong><br><span class="text-white">${escapeHtml(upcoming.fromLocation)} → ${escapeHtml(upcoming.toLocation)}</span><br><span class="text-white/75">${escapeHtml(upcoming.purpose || '')}</span>`
+                    : 'Chưa có chuyến đã duyệt sắp tới';
 
+                const nextId = upcoming ? upcoming.id : null;
+                if (isDrv && state.driverFilterVehicle === v.id && state.lastDriverNextTripId !== null && nextId && nextId !== state.lastDriverNextTripId && 'Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Có cập nhật chuyến xe tiếp theo', { body: `${v.name} • ${formatDisplayDate(upcoming.date)} ${getSlotRangeText(upcoming.slots)} • ${upcoming.fromLocation} → ${upcoming.toLocation}` });
+                }
+                state.lastDriverNextTripId = nextId;
                 banner.classList.remove('hidden');
             } else {
                 banner.classList.add('hidden');
@@ -2964,7 +3007,11 @@
 
             // Danh sách phiếu
             const filtered = getFilteredBookings();
-            document.getElementById('listResultCounter').textContent = `Hiển thị ${filtered.length} phiếu đăng ký`;
+            if (isDrv && state.driverFilterVehicle === 'all') {
+                document.getElementById('listResultCounter').textContent = 'Vui lòng chọn mã hiệu xe để xem lịch';
+            } else {
+                document.getElementById('listResultCounter').textContent = `Hiển thị ${filtered.length} chuyến đã duyệt`;
+            }
 
             const cardsContainer = document.getElementById('bookingsCardsContainer');
             const tableContainer = document.getElementById('bookingsTableContainer');
@@ -3332,7 +3379,7 @@
                 bar.classList.add('hidden');
                 return;
             }
-            const displayName = user.name || (user.role === 'manager' ? 'Quản lý phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Lái xe');
+            const displayName = user.name || (user.role === 'manager' ? 'Quản lý phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Tài xế');
             txt.textContent = `Xin chào ${displayName}`;
             if (sub) {
                 sub.textContent = user.role === 'supervisor'
@@ -3343,7 +3390,7 @@
                             ? 'Vai trò: Quản lý phòng TKDV'
                             : user.role === 'system_admin'
                                 ? 'Vai trò: Admin'
-                                : 'Chế độ xem lịch Lái xe';
+                                : 'Chế độ xem lịch Tài xế';
             }
             bar.classList.remove('hidden');
         }
@@ -3358,7 +3405,7 @@
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phòng TKDV thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
         }
-        function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
+        function enterDriverView() { state.driverFilterVehicle = 'all'; finishAccess({ id: 'driver', role: 'driver', name: 'Tài xế' }); }
         function enterExternalCustomerView() { finishAccess({ id: 'external-' + Date.now(), role: 'external_customer', name: 'Khách hàng ngoài Công ty' }); }
         function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
@@ -3375,6 +3422,8 @@
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver || isExt);
+            const driverFilters = document.getElementById('driverScheduleFilters'); if (driverFilters) driverFilters.classList.toggle('hidden', driver);
+            const exportAll = Array.from(document.querySelectorAll('#tabList button')).find(el => el.getAttribute('onclick') === "exportBookingsCSV('all')"); if (exportAll) exportAll.classList.toggle('hidden', driver);
             ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
 
             // Configure labels & required attributes for External Customer vs Internal Roles
@@ -3425,7 +3474,7 @@
             const listBadge = document.getElementById('driverListSubBadge');
             const listHeading = document.getElementById('driverListMainHeading');
             if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : isExt ? 'Tra Cứu Trạng Thái Phê Duyệt Yêu Cầu Thuê / Đặt Xe' : 'Tra Cứu Lịch Chạy Theo Xe';
-            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy';
+            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Chọn 1 trong 7 mã hiệu xe để xem lịch chạy';
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
             const isMgr = role === 'manager';
