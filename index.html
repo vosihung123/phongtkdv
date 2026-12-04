@@ -3904,9 +3904,6 @@
             document.getElementById('addVehicleModal').classList.add('hidden');
         }
 
-        // Giữ nguyên biểu mẫu đội xe khi Admin đang nhập; dữ liệu realtime không được dựng lại các ô nhập.
-        let fleetFormHasUnsavedChanges = false;
-
         function renderFleetTab() {
             const lockScreen = document.getElementById('fleetLockScreen');
             const panel = document.getElementById('fleetDashboardPanel');
@@ -3925,21 +3922,6 @@
             if (countLbl) countLbl.textContent = state.vehicles.length;
 
             const grid = document.getElementById('fleetCardsGrid');
-            // Khi đang sửa, bỏ qua việc render lại thẻ xe để không làm mất nội dung đang gõ.
-            if (fleetFormHasUnsavedChanges) return;
-            if (grid && !grid.dataset.editGuardBound) {
-                grid.addEventListener('input', (event) => {
-                    if (event.target.matches('input[id^="fleet-"]')) {
-                        fleetFormHasUnsavedChanges = true;
-                        const saveButtons = grid.querySelectorAll('button[onclick^="saveFleetVehicle"]');
-                        saveButtons.forEach(btn => {
-                            btn.textContent = 'Lưu thay đổi (chưa đồng bộ)';
-                            btn.classList.add('ring-2', 'ring-amber-300');
-                        });
-                    }
-                });
-                grid.dataset.editGuardBound = '1';
-            }
             grid.innerHTML = state.vehicles.map((v, idx) => `
                 <div class="bg-white rounded-2xl p-5 border border-[#E5E7EB] shadow-2xs space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
@@ -3986,6 +3968,65 @@
                             <input type="text" id="fleet-note-${v.id}" value="${escapeHtml(v.note || '')}"
                                 class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 focus:bg-white focus:border-[#9E1422] focus:outline-none">
                         </div>
+
+                        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                            <summary class="cursor-pointer font-extrabold text-[#9E1422] select-none">Thông tin kỹ thuật & hồ sơ phương tiện</summary>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Loại phương tiện</label>
+                                    <input id="fleet-type-${v.id}" value="${escapeHtml(v.vehicleType || '')}" placeholder="Xe tải, xe bồn, xe cẩu..."
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Nhãn hiệu / Model</label>
+                                    <input id="fleet-model-${v.id}" value="${escapeHtml(v.model || '')}" placeholder="Hãng xe, model"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Năm sản xuất</label>
+                                    <input type="number" min="1950" max="2100" id="fleet-year-${v.id}" value="${escapeHtml(v.year || '')}" placeholder="VD: 2022"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Tải trọng / Dung tích</label>
+                                    <input id="fleet-capacity-${v.id}" value="${escapeHtml(v.capacity || '')}" placeholder="VD: 3,5 tấn / 8 m³"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Nhiên liệu</label>
+                                    <input id="fleet-fuel-${v.id}" value="${escapeHtml(v.fuel || '')}" placeholder="Diesel, xăng..."
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Định mức nhiên liệu</label>
+                                    <input id="fleet-consumption-${v.id}" value="${escapeHtml(v.fuelConsumption || '')}" placeholder="VD: 15 lít/100 km"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Hạn đăng kiểm</label>
+                                    <input type="date" id="fleet-inspection-${v.id}" value="${escapeHtml(v.inspectionExpiry || '')}"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#111827] mb-1">Hạn bảo hiểm</label>
+                                    <input type="date" id="fleet-insurance-${v.id}" value="${escapeHtml(v.insuranceExpiry || '')}"
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block font-bold text-[#111827] mb-1">Trạng thái phương tiện</label>
+                                    <select id="fleet-status-${v.id}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                                        <option value="active" ${(!v.vehicleStatus || v.vehicleStatus === 'active') ? 'selected' : ''}>Đang hoạt động</option>
+                                        <option value="maintenance" ${v.vehicleStatus === 'maintenance' ? 'selected' : ''}>Đang bảo dưỡng / sửa chữa</option>
+                                        <option value="inactive" ${v.vehicleStatus === 'inactive' ? 'selected' : ''}>Ngừng khai thác</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block font-bold text-[#111827] mb-1">Thông tin hồ sơ / ghi chú bổ sung</label>
+                                    <textarea id="fleet-docnote-${v.id}" rows="2" placeholder="Số khung, số máy, thông tin đăng ký hoặc lưu ý vận hành..."
+                                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">${escapeHtml(v.documentNote || '')}</textarea>
+                                </div>
+                            </div>
+                        </details>
                     </div>
 
                     <button type="button" onclick="saveFleetVehicle('${v.id}')"
@@ -4008,6 +4049,10 @@
         async function deleteSupervisorUser(id) { if (!isAdminUnlocked()) return; const u=state.supervisorUsers.find(x=>x.id===id); if(!u||!confirm(`Xóa tài khoản ${u.name} (${u.username})?`))return; state.supervisorUsers=state.supervisorUsers.filter(x=>x.id!==id); addAuditLog('Xóa tài khoản Khách hàng', `${u.name} (${u.phone})`); renderSupervisorUsers(); renderSystemAdminTab(); await pushStateToCloud(); showToast('Đã xóa tài khoản Khách hàng nội bộ SGC.','success'); }
 
         async function saveFleetVehicle(vehicleId) {
+            if (!isFleetAdminUnlocked()) {
+                showToast('Vui lòng xác thực quyền Admin đội xe trước khi chỉnh sửa.', 'error');
+                return;
+            }
             const v = getVehicleById(vehicleId);
             if (!v) return;
             const newName = document.getElementById(`fleet-name-${vehicleId}`).value.trim();
@@ -4021,20 +4066,27 @@
             v.phone = document.getElementById(`fleet-phone-${vehicleId}`).value.trim();
             v.note = document.getElementById(`fleet-note-${vehicleId}`).value.trim();
 
-            // Chỉ đồng bộ khi Admin chủ động bấm nút lưu.
-            const saved = await pushStateToCloud();
-            if (saved) {
-                fleetFormHasUnsavedChanges = false;
-                renderAll();
-                showToast(`Đã lưu & đồng bộ ${v.name} (${v.plate}) lên Firebase!`, 'success');
-            } else {
-                showToast('Chưa đồng bộ được. Nội dung vừa nhập vẫn được giữ lại; vui lòng thử lưu lại.', 'error');
-            }
+            // Hồ sơ kỹ thuật chi tiết của phương tiện
+            v.vehicleType = document.getElementById(`fleet-type-${vehicleId}`).value.trim();
+            v.model = document.getElementById(`fleet-model-${vehicleId}`).value.trim();
+            v.year = document.getElementById(`fleet-year-${vehicleId}`).value.trim();
+            v.capacity = document.getElementById(`fleet-capacity-${vehicleId}`).value.trim();
+            v.fuel = document.getElementById(`fleet-fuel-${vehicleId}`).value.trim();
+            v.fuelConsumption = document.getElementById(`fleet-consumption-${vehicleId}`).value.trim();
+            v.inspectionExpiry = document.getElementById(`fleet-inspection-${vehicleId}`).value;
+            v.insuranceExpiry = document.getElementById(`fleet-insurance-${vehicleId}`).value;
+            v.vehicleStatus = document.getElementById(`fleet-status-${vehicleId}`).value;
+            v.documentNote = document.getElementById(`fleet-docnote-${vehicleId}`).value.trim();
+
+            addAuditLog('Cập nhật thông tin đội xe', `${v.name} • ${v.plate}`);
+            await pushStateToCloud();
+            renderAll();
+            showToast(`Đã cập nhật & đồng bộ đầy đủ hồ sơ ${v.name} (${v.plate}) lên Firebase!`, 'success');
         }
 
         async function deleteFleetVehicle(vehicleId) {
-            if (fleetFormHasUnsavedChanges) {
-                showToast('Vui lòng lưu thông tin đang chỉnh sửa trước khi xóa xe.', 'warning');
+            if (!isFleetAdminUnlocked()) {
+                showToast('Vui lòng xác thực quyền Admin đội xe trước khi xóa phương tiện.', 'error');
                 return;
             }
             if (state.vehicles.length <= 1) {
