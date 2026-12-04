@@ -319,7 +319,7 @@
                     <button type="button" id="navTabList" onclick="switchMainTab('list')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="truck" class="w-4 h-4"></i>
-                        <span>Danh Sách &amp; Lịch Tài Xế</span>
+                        <span>Lịch xe chạy</span>
                     </button>
 
                     <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
@@ -666,7 +666,7 @@
         </section>
 
         <!-- ===================================================== -->
-        <!-- TAB 2: DANH SÁCH & LỊCH TÀI XẾ                        -->
+        <!-- TAB 2: LỊCH XE CHẠY                        -->
         <!-- ===================================================== -->
         <section id="tabList" class="hidden space-y-5 animate-fade-up">
             <div id="driverQuickView" class="hidden space-y-5">
@@ -778,6 +778,13 @@
                         <select id="filterListVehicle"
                             class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
                             <option value="all">Tất cả 6 xe</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Dự án đăng ký</label>
+                        <select id="filterListProject"
+                            class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
+                            <option value="all">Tất cả dự án</option>
                         </select>
                     </div>
                     <div>
@@ -2747,7 +2754,7 @@
         }
 
         // ---------------------------------------------------------
-        // 7. TAB 2: DANH SÁCH & LỊCH TÀI XẾ + THẺ LỆNH ĐIỀU XE QR
+        // 7. TAB 2: LỊCH XE CHẠY + THẺ LỆNH ĐIỀU XE QR
         // ---------------------------------------------------------
         function selectDriverVehicleFilter(vehicleId) {
             state.driverFilterVehicle = vehicleId;
@@ -2782,6 +2789,7 @@
         function getFilteredBookings() {
             const monthVal = document.getElementById('filterListMonth').value;
             const dateVal = document.getElementById('filterListDate')?.value || '';
+            const projectVal = document.getElementById('filterListProject')?.value || 'all';
             const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
             const searchVal = document.getElementById('filterListSearch').value.trim().toLowerCase();
 
@@ -2796,6 +2804,7 @@
                     }
                     if (monthVal && !b.date.startsWith(monthVal)) return false;
                     if (dateVal && b.date !== dateVal) return false;
+                    if (projectVal !== 'all' && (b.project || '').trim() !== projectVal) return false;
                     if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
                     if (statusVal !== 'all' && b.status !== statusVal) return false;
                     if (searchVal) {
@@ -2987,6 +2996,19 @@
                 banner.classList.remove('hidden');
             } else {
                 banner.classList.add('hidden');
+            }
+
+            // Cập nhật danh sách dự án để Admin/Quản lý lọc theo dự án đăng ký
+            const projectSelect = document.getElementById('filterListProject');
+            if (projectSelect) {
+                const selectedProject = projectSelect.value || 'all';
+                const projects = [...new Set(roleScopedBookings
+                    .map(b => (b.project || '').trim())
+                    .filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, 'vi'));
+                projectSelect.innerHTML = '<option value="all">Tất cả dự án</option>' +
+                    projects.map(project => `<option value="${escapeHtml(project)}">${escapeHtml(project)}</option>`).join('');
+                projectSelect.value = projects.includes(selectedProject) ? selectedProject : 'all';
             }
 
             // Danh sách phiếu
@@ -3414,7 +3436,7 @@
             document.getElementById('navTabProgress').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
-            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
+            if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : 'Lịch xe chạy';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
@@ -3471,8 +3493,8 @@
             }
             const listBadge = document.getElementById('driverListSubBadge');
             const listHeading = document.getElementById('driverListMainHeading');
-            if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : isExt ? 'Tra Cứu Trạng Thái Phê Duyệt Yêu Cầu Thuê / Đặt Xe' : 'Tra Cứu Lịch Chạy Theo Xe';
-            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Chọn Xe Để Tài Xế Theo Dõi Lịch Chạy';
+            if (listBadge) listBadge.textContent = role === 'supervisor' ? 'Quản Lý Toàn Bộ Phiếu Đăng Ký Của Giám Sát' : isExt ? 'Tra Cứu Trạng Thái Phê Duyệt Yêu Cầu Thuê / Đặt Xe' : 'Tra cứu lịch xe chạy theo xe và dự án';
+            if (listHeading) listHeading.textContent = role === 'supervisor' ? 'Danh Sách Yêu Cầu Của Tôi (Đang Xử Lý • Đã Duyệt • Đã Hủy)' : isExt ? 'Danh Sách Phiếu Đăng Ký & Kết Quả Phê Duyệt' : 'Theo dõi và tra cứu lịch xe chạy';
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
             const isMgr = role === 'manager';
@@ -5222,6 +5244,7 @@
                 state.driverFilterVehicle = e.target.value;
                 renderDriverScheduleTab();
             });
+            document.getElementById('filterListProject').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListStatus').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListSearch').addEventListener('input', renderDriverScheduleTab);
             document.getElementById('hoursPeriod').addEventListener('change', renderVehicleHoursTab);
