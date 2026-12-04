@@ -3335,6 +3335,16 @@
                                                 <span>Lệnh Điều Xe</span>
                                             </button>
                                         ` : ''}
+                                        ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) ? `
+                                            <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition cursor-pointer"
+                                                title="Xóa yêu cầu đã được duyệt">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa yêu cầu
+                                            </button>
+                                        ` : ''}
+                                        ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) ? `
+                                            <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">Xóa yêu cầu</button>
+                                        ` : ''}
                                         ${isSystemAdmin() ? `
                                             <button type="button" onclick="deleteBooking('${b.id}')" title="Admin xóa yêu cầu"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition cursor-pointer">
@@ -3378,7 +3388,11 @@
                                     <div class="font-bold text-[#111827]">${escapeHtml(b.requester)}</div>
                                     <div class="text-[11px] text-slate-500">${escapeHtml(b.project)}</div>
                                 </td>
-                                <td class="px-3.5 py-3">${renderStatusPill(b.status)}${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${b.completionRating}/10</div>` : ''}</td>
+                                <td class="px-3.5 py-3">
+                                    ${renderStatusPill(b.status)}
+                                    ${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${b.completionRating}/10</div>` : ''}
+                                    ${b.status === 'rejected' ? `<div class="mt-1.5 max-w-[260px] whitespace-normal rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-2 text-[11px] leading-relaxed text-rose-800"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason || 'Quản lý phòng chưa cung cấp lý do.')}</div>` : ''}
+                                </td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
@@ -3930,6 +3944,27 @@
             state.activeRejectId = null;
         }
 
+        async function deleteOwnApprovedBooking(id) {
+            const user = getActiveUser();
+            const booking = state.bookings.find(item => item.id === id);
+            if (!booking || booking.status !== 'approved' || !isOwnSupervisorBooking(booking, user)) {
+                showToast('Chỉ người tạo yêu cầu mới được xóa yêu cầu đã được duyệt của mình.', 'error');
+                return;
+            }
+            const code = booking.dispatchCode || id;
+            if (!confirm(`Xác nhận xóa yêu cầu ${code} đã được duyệt? Khung giờ của xe sẽ được mở lại để đăng ký. Thao tác này không thể hoàn tác.`)) return;
+
+            addAuditLog('Khách hàng xóa yêu cầu đã duyệt', `${code} • ${booking.requester || ''}`);
+            state.bookings = state.bookings.filter(item => item.id !== id);
+            closeDetailModal();
+            renderAll();
+            const saved = await pushStateToCloud();
+            showToast(
+                saved ? 'Đã xóa yêu cầu đã duyệt và cập nhật lại lịch xe.' : 'Đã xóa ở phiên hiện tại nhưng đồng bộ Firebase chưa thành công.',
+                saved ? 'success' : 'error'
+            );
+        }
+
         async function deleteBooking(id) {
             if (!isSystemAdmin()) {
                 showToast('Chỉ Admin hệ thống mới có quyền xóa yêu cầu.', 'error');
@@ -4028,6 +4063,12 @@
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) && isTripTimeFinished(b) ? `
                     <button type="button" onclick="closeDetailModal(); openTripRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Hoàn thành &amp; đánh giá</button>
+                ` : ''}
+                ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) ? `
+                    <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
+                        class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 text-xs font-bold">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i> Xóa yêu cầu
+                    </button>
                 ` : ''}
                 ${b.status === 'completed' && b.completionRating ? `<span class="px-3 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">Đánh giá: ${b.completionRating}/10</span>` : ''}
                 ${canApproveHere && b.status === 'approved' ? `
