@@ -1098,7 +1098,7 @@
                             Đã xác thực Quản Trị Đội Xe
                         </span>
                         <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#111827] mt-1">
-                            Quản lý xe - Khách hàng (<span id="fleetTotalCountLabel">6</span> Xe) — Phòng TKDV SGC
+                            Quản lý xe - Khách hàng (<span id="fleetTotalCountLabel">7</span> Xe) — Phòng TKDV SGC
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">
                             Chỉnh sửa Tên xe, Biển số, Tài xế, hoặc Thêm / Xóa xe. Dữ liệu đồng bộ tức thì lên Firebase.
@@ -1868,14 +1868,15 @@
         const DEFAULT_ADMIN_PWD = 'sgc2026';
         const SYSTEM_ADMIN_PWD = 'admin';
 
-        // 6 chiếc xe cố định của Phòng TKDV SGC (biển số bổ sung sau tại Tab 4 - ứng với lái xe)
+        // Danh mục 7 xe và thông tin tài xế Phòng TKDV SGC
         const DEFAULT_VEHICLES = [
-            { id: 'xe-tai-1', order: 1, name: 'Xe tải 1', plate: 'Chưa cập nhật biển số', driver: 'Lê Văn Hoàng', phone: '0905 112 334', note: 'Xe tải thùng 2.5 tấn chở vật tư, cây bụi cảnh quan' },
-            { id: 'xe-tai-2', order: 2, name: 'Xe tải 2', plate: 'Chưa cập nhật biển số', driver: 'Phạm Quốc Bảo', phone: '0914 556 789', note: 'Xe tải ben 3.5 tấn chở đất màu, cát, giá thể' },
-            { id: 'xe-cau-tai', order: 3, name: 'Xe cẩu tải', plate: 'Chưa cập nhật biển số', driver: 'Trần Đình Dũng', phone: '0905 889 412', note: 'Xe tải gắn cẩu 5 tấn cẩu cây bóng mát & thiết bị' },
-            { id: 'xe-bon-1', order: 4, name: 'Xe bồn 1', plate: 'Chưa cập nhật biển số', driver: 'Nguyễn Văn Sơn', phone: '0935 221 908', note: 'Xe bồn 8m³ tưới dưỡng cây xanh & rửa đường' },
-            { id: 'xe-bon-2', order: 5, name: 'Xe bồn 2', plate: 'Chưa cập nhật biển số', driver: 'Đặng Minh Tâm', phone: '0905 667 321', note: 'Xe bồn chuyên trách tuyến cảnh quan Bà Nà' },
-            { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: 'Chưa cập nhật biển số', driver: 'Võ Thanh Hải', phone: '0913 774 850', note: 'Xe bồn cấp nước công viên & khu đô thị' }
+            { id: 'xe-tai-1', order: 1, name: 'Xe tải 1', plate: '43C 121.50', driver: 'Nguyễn Ngọc Dương', phone: '0905455044', note: 'Xe bồn tưới nước 16 khối' },
+            { id: 'xe-tai-2', order: 2, name: 'Xe tải 2', plate: '43C 094.64', driver: 'Nguyễn Tấn Pháp', phone: '0906559930', note: 'Xe tải thùng 1,4 tấn' },
+            { id: 'xe-cau-tai', order: 3, name: 'Xe cẩu tải', plate: '43C 125.97', driver: 'Trần Văn Mừng', phone: '0905441775', note: 'Xe bồn tưới nước 16 khối' },
+            { id: 'xe-bon-1', order: 4, name: 'Xe bồn 1', plate: '43C 209.19', driver: 'Huỳnh Bá Tùng', phone: '0976911063', note: 'Xe cẩu tải' },
+            { id: 'xe-bon-2', order: 5, name: 'Xe bồn 04', plate: '43C 168.56', driver: 'Nguyễn Dũng', phone: '0906045415', note: 'Xe bồn tưới nước 16 khối' },
+            { id: 'xe-bon-3', order: 6, name: 'Xe bồn 3', plate: '43B 383.67', driver: 'Trần Văn Đại', phone: '0905539259', note: 'Xe bồn tưới nước 16 khối' },
+            { id: 'xe-tai-02', order: 7, name: 'Xe tải 02', plate: '43B 305.57', driver: 'Nguyễn Dũng', phone: '0906045415', note: 'Xe tải thùng 1,4 tấn' }
         ];
 
         // Dữ liệu tiến độ thi công lũy kế đến hiện tại (55 hạng mục từ báo cáo SGC)
@@ -2082,6 +2083,7 @@
             try {
                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
                     vehicles: state.vehicles,
+                    fleetDriverDataVersion: 1,
                     bookings: state.bookings,
                     managerPassword: state.managerPassword,
                     systemAdminPassword: state.systemAdminPassword,
@@ -2231,6 +2233,29 @@
                     state.vehicles = data.vehicles;
                     changed = true;
                 }
+            }
+            // Cập nhật một lần danh sách tài xế/biển số mới từ bảng người dùng cung cấp.
+            // Giữ nguyên ID xe hiện có để không làm ảnh hưởng các phiếu đăng ký đã tạo.
+            if (Number(data.fleetDriverDataVersion || 0) < 1) {
+                const driverRows = [
+                    ['43C 121.50', 'Nguyễn Ngọc Dương', '0905455044', 'Xe bồn tưới nước 16 khối'],
+                    ['43C 094.64', 'Nguyễn Tấn Pháp', '0906559930', 'Xe tải thùng 1,4 tấn'],
+                    ['43C 125.97', 'Trần Văn Mừng', '0905441775', 'Xe bồn tưới nước 16 khối'],
+                    ['43C 209.19', 'Huỳnh Bá Tùng', '0976911063', 'Xe cẩu tải'],
+                    ['43C 168.56', 'Nguyễn Dũng', '0906045415', 'Xe bồn tưới nước 16 khối'],
+                    ['43B 383.67', 'Trần Văn Đại', '0905539259', 'Xe bồn tưới nước 16 khối'],
+                    ['43B 305.57', 'Nguyễn Dũng', '0906045415', 'Xe tải thùng 1,4 tấn']
+                ];
+                state.vehicles = state.vehicles.map((vehicle, index) => {
+                    const row = driverRows[index];
+                    return row ? { ...vehicle, order: index + 1, plate: row[0], driver: row[1], phone: row[2], note: row[3], ...(index === 4 ? { name: 'Xe bồn 04' } : {}) } : vehicle;
+                });
+                if (state.vehicles.length < driverRows.length) {
+                    const row = driverRows[6];
+                    state.vehicles.push({ id: 'xe-tai-02', order: 7, name: 'Xe tải 02', plate: row[0], driver: row[1], phone: row[2], note: row[3] });
+                }
+                data.fleetDriverDataVersion = 1;
+                changed = true;
             }
 
             if (data.bookings !== undefined) {
