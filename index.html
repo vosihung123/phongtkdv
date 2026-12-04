@@ -2158,6 +2158,40 @@
             Notification.requestPermission().catch(() => {});
         }
 
+        // Nhắc người đăng ký đánh giá ngay sau khi khung giờ chuyến xe kết thúc.
+        // Mỗi chuyến chỉ phát một thông báo cho mỗi tài khoản/trình duyệt để tránh làm phiền.
+        function checkRequesterTripEndReminders() {
+            const user = getActiveUser();
+            if (!user || !['supervisor', 'external_customer'].includes(user.role)) return;
+            const ownedTrips = state.bookings.filter(b => {
+                if (!b || b.status !== 'approved' || !isTripTimeFinished(b)) return false;
+                if (user.role === 'supervisor') return isOwnSupervisorBooking(b, user);
+                const externalId = user.id || user.externalSessionId || '';
+                return Boolean((b.isExternalCustomer || b.createdByRole === 'external_customer') &&
+                    ((b.externalSessionId && b.externalSessionId === externalId) ||
+                     (b.requesterUserId && b.requesterUserId === externalId) ||
+                     (!b.externalSessionId && !b.requesterUserId && b.requester && user.name && b.requester.trim().toLowerCase() === user.name.trim().toLowerCase())));
+            });
+            ownedTrips.forEach(b => {
+                const key = `sgc-trip-rating-reminded-${user.id || user.role}-${b.id}`;
+                try { if (localStorage.getItem(key) === '1') return; } catch (e) {}
+                const vehicle = getVehicleById(b.vehicleId) || {};
+                const message = `Chuyến ${b.dispatchCode || ''} (${vehicle.name || 'phương tiện'}) đã kết thúc. Vui lòng xác nhận hoàn thành và đánh giá chuyến xe.`;
+                showToast(message, 'warning');
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    try {
+                        const n = new Notification('SGC Fleet: Nhắc đánh giá chuyến xe', {
+                            body: message,
+                            tag: `sgc-trip-rating-${b.id}`,
+                            icon: 'https://cdn-icons-png.flaticon.com/512/744/744465.png'
+                        });
+                        n.onclick = () => { window.focus(); switchMainTab('list'); n.close(); };
+                    } catch (e) { /* Trình duyệt không hỗ trợ thông báo hệ thống */ }
+                }
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+            });
+        }
+
         function applyCloudPayload(data) {
             if (!data || typeof data !== 'object') return false;
             let changed = false;
@@ -3495,7 +3529,8 @@
 
         function finishAccess(user) {
             setActiveUser(user);
-            if (user.role === 'supervisor' || user.role === 'manager') requestBrowserNotificationPermission();
+            if (user.role === 'supervisor' || user.role === 'manager' || user.role === 'external_customer') requestBrowserNotificationPermission();
+            checkRequesterTripEndReminders();
             document.getElementById('accessGate').classList.add('hidden');
             document.getElementById('headerAdminStatusText').textContent = 'Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
@@ -5347,6 +5382,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Kiểm tra thời điểm kết thúc chuyến định kỳ khi khách hàng đang mở ứng dụng.
+            checkRequesterTripEndReminders();
+            setInterval(checkRequesterTripEndReminders, 30000);
             populateVehicleDropdowns();
             applyRoleAccess();
             document.getElementById('heroSelectedDateLabel').textContent = formatDisplayDate(todayStr);
