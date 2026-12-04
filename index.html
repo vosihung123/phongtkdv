@@ -2367,7 +2367,7 @@
             } catch (e) { /* SSE không khả dụng */ }
 
             // Dự phòng kiểm tra định kỳ mỗi 3 giây cho Safari / iOS
-            pollTimer = setInterval(fetchCloudSnapshot, 3000);
+            pollTimer = setInterval(fetchCloudSnapshot, 30000);
         }
 
         async function manualCloudRefresh() {
