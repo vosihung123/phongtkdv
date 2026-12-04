@@ -809,6 +809,17 @@
                     </div>
                 </div>
 
+                <!-- Lịch tháng riêng cho Khách hàng: giúp theo dõi đầy đủ các chuyến đã đăng ký -->
+                <div id="customerMonthlyCalendar" class="hidden mt-4 rounded-2xl border border-[#E5E7EB] bg-white p-3 sm:p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div><div class="text-[10px] uppercase tracking-wider font-bold text-[#9E1422]">Theo dõi lịch đăng ký</div><h3 id="customerCalendarTitle" class="font-display text-lg font-extrabold text-[#111827]">Lịch tháng</h3></div>
+                        <div class="flex items-center gap-2"><button type="button" onclick="changeCustomerCalendarMonth(-1)" class="h-9 w-9 rounded-lg border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng trước">‹</button><button type="button" onclick="goCustomerCalendarToday()" class="px-3 h-9 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50">Hôm nay</button><button type="button" onclick="changeCustomerCalendarMonth(1)" class="h-9 w-9 rounded-lg border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng sau">›</button></div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-[10px] font-bold text-slate-600"><span><i class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></i>Chờ duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1"></i>Đã duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-sky-600 mr-1"></i>Hoàn thành</span><span><i class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1"></i>Từ chối / Đã hủy</span></div>
+                    <div id="customerCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+                    <div id="customerCalendarDayDetails" class="border-t border-slate-100 pt-3"></div>
+                </div>
+
                 <!-- Chỉ hiển thị lịch xe chạy dạng bảng cho tài xế và khách hàng -->
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                     <span id="listResultCounter" class="text-xs font-bold text-slate-500">Hiển thị 0 phiếu đăng ký</span>
@@ -2986,6 +2997,57 @@
             lucide.createIcons({root:unratedAlert});
         }
 
+        function changeCustomerCalendarMonth(delta) {
+            const base = state.customerCalendarMonth ? new Date(state.customerCalendarMonth + '-01T12:00:00') : new Date();
+            base.setMonth(base.getMonth() + delta);
+            state.customerCalendarMonth = `${base.getFullYear()}-${String(base.getMonth()+1).padStart(2,'0')}`;
+            renderDriverScheduleTab();
+        }
+        function goCustomerCalendarToday() {
+            const d = new Date();
+            state.customerCalendarMonth = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+            state.customerCalendarSelectedDate = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            renderDriverScheduleTab();
+        }
+        function selectCustomerCalendarDate(date) {
+            state.customerCalendarSelectedDate = date;
+            renderDriverScheduleTab();
+        }
+        function renderCustomerMonthlyCalendar(bookings) {
+            const wrap = document.getElementById('customerMonthlyCalendar');
+            if (!wrap) return;
+            const now = new Date();
+            if (!state.customerCalendarMonth) state.customerCalendarMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+            const [year, month] = state.customerCalendarMonth.split('-').map(Number);
+            const first = new Date(year, month-1, 1);
+            const days = new Date(year, month, 0).getDate();
+            const offset = (first.getDay()+6)%7;
+            const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            const monthBookings = bookings.filter(b => (b.date || '').startsWith(state.customerCalendarMonth));
+            if (!state.customerCalendarSelectedDate || !state.customerCalendarSelectedDate.startsWith(state.customerCalendarMonth)) {
+                state.customerCalendarSelectedDate = monthBookings.some(b=>b.date===today) ? today : (monthBookings[0]?.date || today);
+            }
+            const selected = state.customerCalendarSelectedDate;
+            const monthNames = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+            document.getElementById('customerCalendarTitle').textContent = `${monthNames[month-1]} năm ${year}`;
+            const statusColor = status => status==='pending'?'bg-amber-500':status==='approved'?'bg-emerald-600':status==='completed'?'bg-sky-600':'bg-rose-600';
+            const weekday = ['T2','T3','T4','T5','T6','T7','CN'];
+            let html = weekday.map(d=>`<div class="py-1 text-center text-[10px] font-extrabold text-slate-400">${d}</div>`).join('');
+            for(let i=0;i<offset;i++) html += '<div class="min-h-[62px] sm:min-h-[76px] rounded-lg bg-slate-50/60"></div>';
+            for(let day=1;day<=days;day++) {
+                const date = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                const list = monthBookings.filter(b=>b.date===date && b.status!=='cancelled' && b.status!=='rejected');
+                const all = monthBookings.filter(b=>b.date===date);
+                const active = selected===date;
+                html += `<button type="button" onclick="selectCustomerCalendarDate('${date}')" class="min-w-0 min-h-[62px] sm:min-h-[76px] rounded-lg border p-1.5 text-left transition ${active?'border-[#9E1422] bg-rose-50 ring-1 ring-[#9E1422]/20':'border-slate-100 bg-white hover:border-slate-300'} ${date===today?'shadow-inner':''}"><div class="flex items-center justify-between"><span class="text-xs font-extrabold ${date===today?'text-[#9E1422]':'text-slate-700'}">${day}</span>${all.length?`<span class="text-[9px] font-bold text-slate-500">${all.length}</span>`:''}</div><div class="mt-1 flex flex-wrap gap-0.5">${list.slice(0,5).map(b=>`<i class="h-1.5 w-1.5 rounded-full ${statusColor(b.status)}"></i>`).join('')}</div><div class="mt-1 hidden sm:block text-[9px] leading-tight text-slate-500">${list.length?`${list.length} chuyến`:''}</div></button>`;
+            }
+            document.getElementById('customerCalendarGrid').innerHTML = html;
+            const dayTrips = bookings.filter(b=>b.date===selected).sort((a,b)=>Math.min(...(a.slots||[0]))-Math.min(...(b.slots||[0])));
+            const detail = document.getElementById('customerCalendarDayDetails');
+            const niceDate = selected ? formatDisplayDate(selected) : 'Ngày đã chọn';
+            detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
+        }
+
         function renderDriverScheduleTab() {
             renderDriverQuickView();
             const activeUser = getActiveUser();
@@ -3119,6 +3181,11 @@
             // Danh sách phiếu
             const filtered = getFilteredBookings();
             document.getElementById('listResultCounter').textContent = `Hiển thị ${filtered.length} phiếu đăng ký`;
+            const customerCalendar = document.getElementById('customerMonthlyCalendar');
+            if (customerCalendar) {
+                customerCalendar.classList.toggle('hidden', !isExt);
+                if (isExt) renderCustomerMonthlyCalendar(filtered);
+            }
 
             const cardsContainer = document.getElementById('bookingsCardsContainer');
             const tableContainer = document.getElementById('bookingsTableContainer');
@@ -3129,7 +3196,9 @@
 
             state.driverViewMode = 'table';
             if (cardsContainer) cardsContainer.classList.add('hidden');
-            if (tableContainer) tableContainer.classList.remove('hidden');
+            if (isExt) {
+                if (tableContainer) tableContainer.classList.add('hidden');
+            } else if (tableContainer) tableContainer.classList.remove('hidden');
             if (false) {
                 cardsContainer.classList.remove('hidden');
                 tableContainer.classList.add('hidden');
@@ -3215,7 +3284,8 @@
                 }
             } else {
                 cardsContainer.classList.add('hidden');
-                tableContainer.classList.remove('hidden');
+                if (isExt) tableContainer.classList.add('hidden');
+                else tableContainer.classList.remove('hidden');
 
                 const tbody = document.getElementById('bookingsTableBody');
                 if (filtered.length === 0) {
