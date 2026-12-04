@@ -2959,11 +2959,19 @@
                     const selected = v.id === state.driverFilterVehicle;
                     const trips = state.bookings.filter(b => b.vehicleId === v.id && b.status === 'completed' && Number(b.completionRating) >= 1);
                     const avg = trips.length ? (trips.reduce((n,b)=>n+Number(b.completionRating),0)/trips.length).toFixed(1) : '—';
+                    const nowForBadge = new Date();
+                    const notStartedCount = state.bookings.filter(b => {
+                        if (b.vehicleId !== v.id || b.status !== 'approved') return false;
+                        const firstSlot = TIME_SLOTS.find(x => x.index === Math.min(...(b.slots || [0])));
+                        const startAt = new Date(`${b.date}T${firstSlot?.start || '00:00'}:00`);
+                        return startAt > nowForBadge;
+                    }).length;
                     return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-2.5 shadow-sm transition">
                         <div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
                         <div class="font-display font-extrabold text-sm text-[#111827] mt-0.5 leading-tight">${escapeHtml(v.name)}</div>
                         <div class="text-[10px] text-slate-500 mt-0.5 truncate">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
-                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
+                        ${notStartedCount > 0 ? `<div class="mt-2 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-extrabold text-white shadow-sm"><span class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-rose-700 px-1">${notStartedCount}</span> chuyến chưa chạy</div>` : `<div class="mt-2 text-[10px] font-semibold text-slate-400">Không có chuyến sắp chạy</div>`}
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
                     </button>`;
                 }).join('');
                 lucide.createIcons({root:vehicleGrid});
