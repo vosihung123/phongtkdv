@@ -673,18 +673,16 @@
                     <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra cứu nhanh</span>
                     <h2 class="font-display font-extrabold text-lg text-[#111827] mt-1">Chọn mã hiệu xe của bạn</h2>
                     <p class="text-xs text-slate-500 mt-1">Chọn đúng xe để xem toàn bộ lịch chạy đã được duyệt, sắp xếp từ ngày và giờ gần nhất.</p>
-                    <div class="mt-4 max-w-xl">
-                        <label for="driverQuickVehicleSelect" class="block text-xs font-bold text-slate-600 mb-1">Chọn xe</label>
-                        <select id="driverQuickVehicleSelect" onchange="selectDriverQuickVehicle(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold text-[#111827]"></select>
-                    </div>
+                    <div id="driverQuickVehicleCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mt-4"></div>
                 </div>
                 <div id="driverQuickSchedule" class="hidden space-y-4">
                     <div class="rounded-2xl bg-gradient-to-r from-[#9E1422] to-[#6E0D17] text-white p-4 sm:p-5 shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-[10px] font-bold uppercase tracking-wider text-[#F5C542]">Xe đang xem</div><h3 id="driverQuickVehicleName" class="font-display font-extrabold text-xl">--</h3><div id="driverQuickVehicleMeta" class="text-xs text-white/80 mt-1">--</div></div><span class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs font-bold">Lịch đã duyệt</span></div>
                         <div class="mt-4 p-3 rounded-xl bg-black/20 border border-white/15"><div class="text-[10px] uppercase tracking-wider font-bold text-[#F5C542]">Chuyến chạy tiếp theo</div><div id="driverQuickNextTrip" class="font-display font-extrabold text-base mt-1">Đang cập nhật...</div><div id="driverQuickNextCountdown" class="text-xs text-white/80 mt-1">--</div></div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy từ hôm nay</h3><p class="text-[11px] text-slate-500 mt-0.5">Lịch được cập nhật tự động theo thời gian thực</p></div><span id="driverQuickScheduleCount" class="text-xs text-slate-500">0 chuyến</span></div><div class="overflow-x-auto rounded-xl border border-[#E5E7EB]"><table class="w-full min-w-[850px] text-left border-collapse"><thead class="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Dự án</th><th class="p-3">Điểm đi</th><th class="p-3">Điểm đến</th><th class="p-3">Mục đích</th><th class="p-3">Tình trạng</th></tr></thead><tbody id="driverQuickScheduleList" class="divide-y divide-slate-100 text-xs"></tbody></table></div></div>
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-slate-500">Chuyến đã chạy</h3><p class="text-[11px] text-slate-400 mt-0.5">Các chuyến có thời gian kết thúc trước thời điểm hiện tại</p></div><span id="driverQuickHistoryCount" class="text-xs text-slate-400">0 chuyến</span></div><div class="overflow-x-auto rounded-xl border border-slate-200"><table class="w-full min-w-[850px] text-left border-collapse"><thead class="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Dự án</th><th class="p-3">Điểm đi</th><th class="p-3">Điểm đến</th><th class="p-3">Mục đích</th><th class="p-3">Tình trạng</th></tr></thead><tbody id="driverQuickHistoryList" class="divide-y divide-slate-100 text-xs"></tbody></table></div></div>
+                    <div id="driverQuickUnratedAlert" class="hidden rounded-2xl border-2 border-rose-300 bg-rose-50 p-4 shadow-sm"><div class="flex items-start gap-3"><div class="shrink-0 rounded-xl bg-rose-600 text-white p-2"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-display font-extrabold text-sm text-rose-900">Cảnh báo: Chuyến đã kết thúc nhưng chưa được đánh giá</h3><span id="driverQuickUnratedCount" class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">0 chuyến</span></div><p class="text-xs leading-5 text-rose-800 mt-1">Các chuyến dưới đây đã hết thời gian theo lịch nhưng người đăng ký chưa xác nhận hoàn thành và chấm điểm. Chuyến chỉ được ghi nhận hoàn thành sau khi có đánh giá.</p><div id="driverQuickUnratedList" class="grid grid-cols-1 lg:grid-cols-2 gap-2 mt-3"></div></div></div></div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy từ hôm nay</h3><p class="text-[11px] text-slate-500 mt-0.5">Lịch được cập nhật tự động theo thời gian thực</p></div><span id="driverQuickScheduleCount" class="text-xs text-slate-500">0 chuyến</span></div><div id="driverQuickScheduleList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-slate-500">Chuyến đã chạy</h3><p class="text-[11px] text-slate-400 mt-0.5">Các chuyến có thời gian kết thúc trước thời điểm hiện tại</p></div><span id="driverQuickHistoryCount" class="text-xs text-slate-400">0 chuyến</span></div><div id="driverQuickHistoryList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
                 </div>
             </div>
 
@@ -2862,6 +2860,13 @@
         function selectDriverQuickVehicle(vehicleId) {
             state.driverFilterVehicle = vehicleId;
             renderDriverScheduleTab();
+            // Đưa tài xế thẳng đến lịch của xe vừa chọn, không phải cuộn tìm thủ công.
+            requestAnimationFrame(() => {
+                const panel = document.getElementById('driverQuickSchedule');
+                if (panel && !panel.classList.contains('hidden')) {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
         }
 
         function renderDriverQuickView() {
@@ -2873,38 +2878,78 @@
             const legacyChildren = Array.from(document.getElementById('tabList').children).filter(el => el.id !== 'driverQuickView');
             legacyChildren.forEach(el => el.classList.toggle('hidden', isDriver));
             if (!isDriver) return;
-            const vehicleSelect = document.getElementById('driverQuickVehicleSelect');
-            if (vehicleSelect) {
-                vehicleSelect.innerHTML = state.vehicles.map(v => `<option value="${v.id}">${escapeHtml(v.name)} • ${escapeHtml(v.plate || 'Chưa có biển số')}</option>`).join('');
-                vehicleSelect.value = state.vehicles.some(v => v.id === state.driverFilterVehicle) ? state.driverFilterVehicle : (state.vehicles[0]?.id || '');
-                if (!state.vehicles.some(v => v.id === state.driverFilterVehicle) && state.vehicles[0]) state.driverFilterVehicle = state.vehicles[0].id;
+
+            const vehicleGrid = document.getElementById('driverQuickVehicleCards');
+            if (vehicleGrid) {
+                vehicleGrid.innerHTML = state.vehicles.map(v => {
+                    const selected = v.id === state.driverFilterVehicle;
+                    const trips = state.bookings.filter(b => b.vehicleId === v.id && b.status === 'completed' && Number(b.completionRating) >= 1);
+                    const avg = trips.length ? (trips.reduce((n,b)=>n+Number(b.completionRating),0)/trips.length).toFixed(1) : '—';
+                    return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-2xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-4 shadow-sm transition">
+                        <div class="flex items-start justify-between gap-2"><span class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Mã hiệu xe</span><i data-lucide="truck" class="w-5 h-5 text-[#9E1422]"></i></div>
+                        <div class="font-display font-extrabold text-lg text-[#111827] mt-1">${escapeHtml(v.name)}</div>
+                        <div class="text-xs font-bold text-slate-600 mt-1">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/80"><span class="text-[11px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-xs font-extrabold text-amber-600">★ ${avg}/10</span></div>
+                    </button>`;
+                }).join('');
+                lucide.createIcons({root:vehicleGrid});
             }
-            const schedulePanel = document.getElementById('driverQuickSchedule');
             const vehicle = state.vehicles.find(v => v.id === state.driverFilterVehicle);
+            const schedulePanel = document.getElementById('driverQuickSchedule');
             schedulePanel.classList.toggle('hidden', !vehicle);
             if (!vehicle) return;
             document.getElementById('driverQuickVehicleName').textContent = vehicle.name;
             document.getElementById('driverQuickVehicleMeta').textContent = `${vehicle.plate || 'Chưa có biển số'} • Tài xế: ${vehicle.driver || 'Chưa cập nhật'}`;
-            const allTrips = state.bookings.filter(b => b.vehicleId === vehicle.id && (b.status === 'approved' || b.status === 'completed')).slice().sort((a,b) => a.date.localeCompare(b.date) || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
+            const allTrips = state.bookings.filter(b => b.vehicleId === vehicle.id && (b.status === 'approved' || b.status === 'completed')).slice().sort((a,b)=>a.date.localeCompare(b.date)||Math.min(...(a.slots||[0]))-Math.min(...(b.slots||[0])));
             const now = new Date();
-            const tripStart = b => { const slot = TIME_SLOTS.find(x => x.index === Math.min(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.start || '00:00'}:00`); };
-            const tripEnd = b => { const slot = TIME_SLOTS.find(x => x.index === Math.max(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.end || '23:59'}:00`); };
-            // Lịch chính chỉ giữ các chuyến chưa kết thúc; chuyến đã kết thúc chuyển xuống lịch sử.
-            const upcomingTrips = allTrips.filter(b => b.status === 'approved' && tripEnd(b) > now);
-            const completedTrips = allTrips.filter(b => b.status === 'completed' || tripEnd(b) <= now).sort((a,b) => b.date.localeCompare(a.date) || Math.max(...(b.slots || [0])) - Math.max(...(a.slots || [0])));
+            const tripStart = b => { const slot=TIME_SLOTS.find(x=>x.index===Math.min(...(b.slots||[0]))); return new Date(`${b.date}T${slot?.start||'00:00'}:00`); };
+            const tripEnd = b => { const slot=TIME_SLOTS.find(x=>x.index===Math.max(...(b.slots||[0]))); return new Date(`${b.date}T${slot?.end||'23:59'}:00`); };
+            const upcomingTrips = allTrips.filter(b=>b.status==='approved' && tripEnd(b)>now);
+            // Chuyến đã hết thời gian nhưng vẫn ở trạng thái approved là chưa được người đăng ký đánh giá hoàn thành.
+            const unratedEndedTrips = allTrips.filter(b=>b.status==='approved' && tripEnd(b)<=now)
+                .sort((a,b)=>b.date.localeCompare(a.date)||Math.max(...(b.slots||[0]))-Math.max(...(a.slots||[0])));
+            const completedTrips = allTrips.filter(b=>b.status==='completed').sort((a,b)=>b.date.localeCompare(a.date)||Math.max(...(b.slots||[0]))-Math.max(...(a.slots||[0])));
+            const upcoming = upcomingTrips[0];
             document.getElementById('driverQuickScheduleCount').textContent = `${upcomingTrips.length} chuyến`;
             document.getElementById('driverQuickHistoryCount').textContent = `${completedTrips.length} chuyến`;
-            const upcoming = upcomingTrips[0];
-            document.getElementById('driverQuickNextTrip').textContent = upcoming ? `${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}` : 'Hôm nay không còn chuyến sắp tới';
-            document.getElementById('driverQuickNextCountdown').textContent = upcoming ? (tripStart(upcoming) > now ? `Còn ${Math.max(0, Math.floor((tripStart(upcoming)-now)/60000))} phút nữa khởi hành` : 'Chuyến xe đang chạy • cập nhật theo thời gian thực') : 'Lịch sẽ tự cập nhật khi có chuyến mới được duyệt';
-            const renderTripRow = (b, completed) => {
-                const isRunning = !completed && tripStart(b) <= now && tripEnd(b) > now;
-                const status = completed ? 'Đã chạy' : isRunning ? 'Đang chạy' : 'Sắp tới';
-                const statusClass = completed ? 'text-slate-500' : isRunning ? 'text-emerald-700 font-bold' : 'text-sky-700';
-                return `<tr class="${completed ? 'bg-slate-50 text-slate-500' : 'hover:bg-slate-50'}"><td class="p-3 whitespace-nowrap font-bold">${formatDisplayDate(b.date)}<div class="text-[11px] font-normal text-slate-500">${getSlotRangeText(b.slots)}</div></td><td class="p-3">${escapeHtml(b.project || '—')}</td><td class="p-3">${escapeHtml(b.fromLocation || '—')}</td><td class="p-3">${escapeHtml(b.toLocation || '—')}</td><td class="p-3">${escapeHtml(b.purpose || '—')}</td><td class="p-3 whitespace-nowrap ${statusClass}">${status}</td></tr>`;
+            const unratedAlert = document.getElementById('driverQuickUnratedAlert');
+            const unratedList = document.getElementById('driverQuickUnratedList');
+            unratedAlert.classList.toggle('hidden', unratedEndedTrips.length === 0);
+            document.getElementById('driverQuickUnratedCount').textContent = `${unratedEndedTrips.length} chuyến`;
+            unratedList.innerHTML = unratedEndedTrips.map(b => {
+                const phone = String(b.requesterPhone || '').replace(/[^\d+]/g,'');
+                return `<div class="rounded-xl border border-rose-200 bg-white p-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold text-xs text-rose-900">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</span><span class="text-[10px] font-bold text-rose-700">Chưa đánh giá</span></div><div class="text-xs font-bold text-slate-800 mt-1">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="text-[11px] text-slate-600 mt-1">Người đặt: <b>${escapeHtml(b.requester || 'Chưa cập nhật')}</b> • ${escapeHtml(b.requesterPhone || 'Chưa có SĐT')}</div>${phone ? `<a href="tel:${phone}" class="inline-flex items-center gap-1 mt-2 rounded-lg bg-rose-700 px-2.5 py-1.5 text-[11px] font-bold text-white"><i data-lucide="phone" class="w-3 h-3"></i> Liên hệ người đặt</a>` : ''}</div>`;
+            }).join('');
+            document.getElementById('driverQuickNextTrip').textContent = upcoming ? `${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}` : 'Không có chuyến sắp tới';
+            document.getElementById('driverQuickNextCountdown').textContent = upcoming ? (tripStart(upcoming)>now ? `Còn ${Math.max(0,Math.floor((tripStart(upcoming)-now)/60000))} phút nữa khởi hành` : 'Chuyến xe đang chạy • cập nhật theo thời gian thực') : 'Lịch sẽ tự cập nhật khi có chuyến mới được duyệt';
+
+            const contactCard = b => {
+                const phone = String(b.requesterPhone || '').replace(/[^\d+]/g,'');
+                return `<div class="mt-3 rounded-xl bg-sky-50 border border-sky-100 p-3"><div class="text-[10px] uppercase tracking-wider font-bold text-sky-800">Người đăng ký chuyến xe</div><div class="font-bold text-sm text-[#111827] mt-1">${escapeHtml(b.requester || 'Chưa cập nhật')}</div><div class="text-xs text-slate-600 mt-0.5">${escapeHtml(b.requesterPhone || 'Chưa có số điện thoại')}</div>${phone ? `<a href="tel:${phone}" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Gọi người đăng ký</a>` : ''}</div>`;
             };
-            document.getElementById('driverQuickScheduleList').innerHTML = upcomingTrips.length ? upcomingTrips.map(b => renderTripRow(b, false)).join('') : '<tr><td colspan="6" class="p-6 text-center text-slate-400">Không có chuyến nào còn lại từ thời điểm hiện tại.</td></tr>';
-            document.getElementById('driverQuickHistoryList').innerHTML = completedTrips.length ? completedTrips.map(b => renderTripRow(b, true)).join('') : '<tr><td colspan="6" class="p-6 text-center text-slate-400">Chưa có chuyến nào đã chạy.</td></tr>';
+            const tripCard = (b, completed) => {
+                const running = !completed && tripStart(b)<=now && tripEnd(b)>now;
+                const status = completed ? 'Đã hoàn thành' : running ? 'ĐANG CHẠY' : 'CHƯA ĐẾN GIỜ';
+                const cardTone = completed
+                    ? 'border-slate-200 bg-slate-100/90 text-slate-500 opacity-75'
+                    : running
+                        ? 'border-emerald-300 bg-emerald-50 shadow-md ring-1 ring-emerald-200'
+                        : 'border-amber-300 bg-amber-50/80 shadow-sm';
+                const statusCls = completed ? 'bg-slate-200 text-slate-500' : running ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-amber-950';
+                const detailTone = completed ? 'bg-slate-200/70 text-slate-500' : 'bg-white/90 text-slate-700';
+                return `<article class="rounded-xl border ${cardTone} p-3 sm:p-3.5 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2"><div class="font-display font-extrabold text-sm ${completed?'text-slate-500':'text-[#9E1422]'}">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</div><span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide ${statusCls}">${status}</span></div>
+                    <div class="mt-1.5 text-sm font-extrabold ${completed?'text-slate-500':'text-slate-900'}">${formatDisplayDate(b.date)} <span class="font-semibold">• ${getSlotRangeText(b.slots)}</span></div>
+                    <div class="grid grid-cols-2 gap-2 mt-2 text-xs"><div class="rounded-lg ${detailTone} p-2 min-w-0"><div class="text-[10px] opacity-70">Điểm đi</div><div class="font-semibold mt-0.5 break-words">${escapeHtml(b.fromLocation||'—')}</div></div><div class="rounded-lg ${detailTone} p-2 min-w-0"><div class="text-[10px] opacity-70">Điểm đến</div><div class="font-semibold mt-0.5 break-words">${escapeHtml(b.toLocation||'—')}</div></div></div>
+                    <div class="mt-2 text-[11px] leading-5 ${completed?'text-slate-500':'text-slate-600'}"><b>Dự án:</b> ${escapeHtml(b.project||'—')} <span class="mx-1 opacity-50">|</span> <b>Mục đích:</b> ${escapeHtml(b.purpose||'—')}</div>
+                    <div class="mt-2 rounded-lg ${completed?'bg-slate-200/70 border-slate-200':'bg-white/90 border-slate-200'} border px-3 py-2 flex flex-wrap items-center justify-between gap-2"><div class="min-w-0"><div class="text-[10px] uppercase tracking-wide font-bold opacity-70">Người đặt xe</div><div class="text-xs font-bold mt-0.5">${escapeHtml(b.requester || 'Chưa cập nhật')}</div><div class="text-[11px] opacity-80">${escapeHtml(b.requesterPhone || 'Chưa có số điện thoại')}</div></div>${b.requesterPhone ? `<a href="tel:${String(b.requesterPhone).replace(/[^\d+]/g,'')}" class="shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold ${completed?'bg-slate-300 text-slate-600':'bg-sky-700 text-white'}"><i data-lucide="phone" class="w-3 h-3"></i> Gọi</a>` : ''}</div>
+                    ${completed ? `<div class="mt-2 text-[11px] font-bold text-slate-500">★ Đánh giá khách hàng: ${Number(b.completionRating)||'—'}/10</div>` : ''}
+                </article>`;
+            };
+            document.getElementById('driverQuickScheduleList').innerHTML = upcomingTrips.length ? upcomingTrips.map(b=>tripCard(b,false)).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Không có chuyến nào còn lại từ thời điểm hiện tại.</div>';
+            document.getElementById('driverQuickHistoryList').innerHTML = completedTrips.length ? completedTrips.map(b=>tripCard(b,true)).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Chưa có chuyến nào đã hoàn thành và được đánh giá.</div>';
+            lucide.createIcons({root:schedulePanel});
+            lucide.createIcons({root:unratedAlert});
         }
 
         function renderDriverScheduleTab() {
