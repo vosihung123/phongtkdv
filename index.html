@@ -795,6 +795,7 @@
                             class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
                             <option value="all">Tất cả trạng thái</option>
                             <option value="approved">Đã duyệt</option>
+                            <option value="completed">Đã hoàn thành</option>
                             <option value="pending">Đang xử lý (Chờ duyệt)</option>
                             <option value="rejected">Từ chối</option>
                             <option value="cancelled">Đã hủy</option>
@@ -1004,7 +1005,7 @@
 
         <section id="tabHours" class="hidden space-y-5 animate-fade-up">
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-            <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Giờ xe chạy và thống kê</h2><p class="text-xs text-slate-500 mt-1">Theo dõi thời lượng khai thác theo loại xe, thời gian và dự án. Chỉ tính phiếu đã duyệt; mỗi khung giờ tương đương 30 phút.</p></div>
+            <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Giờ xe chạy và thống kê</h2><p class="text-xs text-slate-500 mt-1">Theo dõi giờ chạy riêng từng phương tiện theo giờ, ngày, tuần, tháng và dự án. Chỉ tính chuyến đã được người đăng ký xác nhận hoàn thành và đánh giá; mỗi khung giờ tương đương 30 phút.</p></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <div><label class="block text-xs font-bold mb-1">Phân tích theo</label><select id="hoursPeriod" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="hour">Theo giờ</option><option value="day" selected>Theo ngày</option><option value="week">Theo tuần</option><option value="month">Theo tháng</option></select></div>
               <div><label class="block text-xs font-bold mb-1">Từ ngày</label><input type="date" id="hoursFromDate" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"></div>
@@ -1017,11 +1018,11 @@
           </div>
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Biến động giờ xe chạy</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh số giờ khai thác theo mốc thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursTrendChart"></canvas></div></div>
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Cơ cấu giờ chạy theo loại xe</h3><p class="text-xs text-slate-500 mt-1 mb-3">Tổng giờ của từng nhóm xe trong phạm vi lọc.</p><div class="relative h-72"><canvas id="hoursTypeChart"></canvas></div></div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Cơ cấu giờ chạy theo từng xe riêng biệt</h3><p class="text-xs text-slate-500 mt-1 mb-3">Tổng giờ của từng phương tiện riêng lẻ; không gộp xe tải, xe bồn hoặc các xe cùng loại.</p><div class="relative h-72"><canvas id="hoursTypeChart"></canvas></div></div>
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs xl:col-span-2"><h3 class="font-display font-extrabold text-base text-[#111827]">Giờ xe chạy theo dự án</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh mức độ sử dụng đội xe giữa các dự án trong khoảng thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursProjectChart"></canvas></div></div>
           </div>
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs">
-            <div class="flex items-center justify-between gap-2 mb-4"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Hiệu suất theo loại xe và từng xe</h3><p class="text-xs text-slate-500 mt-1">Số chuyến, khung giờ và tổng giờ chạy theo dự án.</p></div><button type="button" onclick="exportVehicleHoursCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/25 text-xs font-bold"><i data-lucide="download" class="w-3.5 h-3.5"></i>Xuất thống kê</button></div>
+            <div class="flex items-center justify-between gap-2 mb-4"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Hiệu suất từng phương tiện</h3><p class="text-xs text-slate-500 mt-1">Thống kê riêng từng xe; chỉ ghi nhận chuyến đã được người đăng ký đánh giá và xác nhận hoàn thành.</p></div><button type="button" onclick="exportVehicleHoursCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/25 text-xs font-bold"><i data-lucide="download" class="w-3.5 h-3.5"></i>Xuất thống kê</button></div>
             <div id="hoursVehicleTable" class="overflow-x-auto"></div>
           </div>
         </section>
@@ -1035,7 +1036,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
               <div><label class="block text-xs font-bold mb-1">Từ ngày</label><input type="date" id="systemFromDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
               <div><label class="block text-xs font-bold mb-1">Đến ngày</label><input type="date" id="systemToDate" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
-              <div><label class="block text-xs font-bold mb-1">Trạng thái</label><select id="systemStatusFilter" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả trạng thái</option><option value="pending">Đang xử lý (Chờ duyệt)</option><option value="approved">Đã duyệt</option><option value="rejected">Từ chối</option><option value="cancelled">Đã hủy</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">Trạng thái</label><select id="systemStatusFilter" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả trạng thái</option><option value="pending">Đang xử lý (Chờ duyệt)</option><option value="approved">Đã duyệt – chờ hoàn thành</option><option value="completed">Đã hoàn thành</option><option value="rejected">Từ chối</option><option value="cancelled">Đã hủy</option></select></div>
             </div>
             <div class="flex flex-wrap gap-2 mt-3"><button type="button" onclick="renderSystemAdminTab()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Lọc dữ liệu</button><button type="button" onclick="resetSystemFilters()" class="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-bold">Bỏ lọc</button></div>
             <div class="overflow-x-auto mt-4 border border-[#E5E7EB] rounded-xl"><table class="w-full text-left min-w-[1050px]"><thead class="bg-slate-50 text-[11px] uppercase text-slate-500"><tr><th class="p-3">Ngày / giờ</th><th class="p-3">Người đăng ký</th><th class="p-3">Dự án</th><th class="p-3">Xe / lái xe</th><th class="p-3">Lộ trình / mục đích</th><th class="p-3">Trạng thái</th><th class="p-3">Thao tác</th></tr></thead><tbody id="systemBookingsBody" class="divide-y divide-slate-100 text-xs"></tbody></table></div>
@@ -1517,6 +1518,29 @@
                     <button type="button" onclick="closeSupervisorCancelModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Đóng</button>
                     <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary text-xs font-bold cursor-pointer">Xác Nhận Hủy Phiếu</button>
                 </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: XÁC NHẬN HOÀN THÀNH & ĐÁNH GIÁ CHUYẾN XE          -->
+    <!-- ========================================================= -->
+    <div id="tripRatingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Xác nhận hoàn thành chuyến xe</h3>
+                <button type="button" onclick="closeTripRatingModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form id="tripRatingForm" class="p-5 space-y-4">
+                <p id="tripRatingDescription" class="text-xs text-slate-600">Vui lòng xác nhận chuyến đã hoàn thành và đánh giá chất lượng phục vụ.</p>
+                <input type="hidden" id="tripRatingBookingId">
+                <div><label for="tripRatingScore" class="block text-xs font-bold text-[#111827] mb-1">Đánh giá chuyến xe (1–10 điểm) *</label>
+                    <select id="tripRatingScore" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold">
+                        <option value="">-- Chọn điểm đánh giá --</option>
+                        <option value="10">10 – Xuất sắc</option><option value="9">9 – Rất tốt</option><option value="8">8 – Tốt</option><option value="7">7 – Khá tốt</option><option value="6">6 – Khá</option><option value="5">5 – Trung bình</option><option value="4">4 – Chưa tốt</option><option value="3">3 – Kém</option><option value="2">2 – Rất kém</option><option value="1">1 – Không hài lòng</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2"><button type="button" onclick="closeTripRatingModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Để sau</button><button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Gửi đánh giá &amp; hoàn thành</button></div>
             </form>
         </div>
     </div>
@@ -2362,7 +2386,7 @@
             return state.bookings.find(b =>
                 b.vehicleId === vehicleId &&
                 b.date === dateStr &&
-                (b.status === 'pending' || b.status === 'approved') &&
+                (b.status === 'pending' || b.status === 'approved' || b.status === 'completed') &&
                 Array.isArray(b.slots) &&
                 b.slots.includes(slotIndex)
             );
@@ -2384,8 +2408,11 @@
         }
 
         function renderStatusPill(status) {
+            if (status === 'completed') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 border border-sky-300 text-[11px] font-bold"><i data-lucide="check-check" class="w-3 h-3"></i> Đã hoàn thành</span>`;
+            }
             if (status === 'approved') {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Đã duyệt</span>`;
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Đã duyệt – chờ xác nhận hoàn thành</span>`;
             }
             if (status === 'rejected') {
                 return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-bold"><i data-lucide="x-circle" class="w-3 h-3"></i> Từ chối</span>`;
@@ -2629,7 +2656,7 @@
 
                 const dayBookings = state.bookings.filter(b =>
                     b.date === dateStr &&
-                    (b.status === 'approved' || b.status === 'pending') &&
+                    (b.status === 'approved' || b.status === 'pending' || b.status === 'completed') &&
                     (state.calendarVehicleFilter === 'all' || b.vehicleId === state.calendarVehicleFilter)
                 );
 
@@ -2858,13 +2885,13 @@
             if (!vehicle) return;
             document.getElementById('driverQuickVehicleName').textContent = vehicle.name;
             document.getElementById('driverQuickVehicleMeta').textContent = `${vehicle.plate || 'Chưa có biển số'} • Tài xế: ${vehicle.driver || 'Chưa cập nhật'}`;
-            const allTrips = state.bookings.filter(b => b.vehicleId === vehicle.id && b.status === 'approved').slice().sort((a,b) => a.date.localeCompare(b.date) || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
+            const allTrips = state.bookings.filter(b => b.vehicleId === vehicle.id && (b.status === 'approved' || b.status === 'completed')).slice().sort((a,b) => a.date.localeCompare(b.date) || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
             const now = new Date();
             const tripStart = b => { const slot = TIME_SLOTS.find(x => x.index === Math.min(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.start || '00:00'}:00`); };
             const tripEnd = b => { const slot = TIME_SLOTS.find(x => x.index === Math.max(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.end || '23:59'}:00`); };
             // Lịch chính chỉ giữ các chuyến chưa kết thúc; chuyến đã kết thúc chuyển xuống lịch sử.
-            const upcomingTrips = allTrips.filter(b => tripEnd(b) > now);
-            const completedTrips = allTrips.filter(b => tripEnd(b) <= now).sort((a,b) => b.date.localeCompare(a.date) || Math.max(...(b.slots || [0])) - Math.max(...(a.slots || [0])));
+            const upcomingTrips = allTrips.filter(b => b.status === 'approved' && tripEnd(b) > now);
+            const completedTrips = allTrips.filter(b => b.status === 'completed' || tripEnd(b) <= now).sort((a,b) => b.date.localeCompare(a.date) || Math.max(...(b.slots || [0])) - Math.max(...(a.slots || [0])));
             document.getElementById('driverQuickScheduleCount').textContent = `${upcomingTrips.length} chuyến`;
             document.getElementById('driverQuickHistoryCount').textContent = `${completedTrips.length} chuyến`;
             const upcoming = upcomingTrips[0];
@@ -2889,7 +2916,7 @@
             // Base scope of bookings visible to current role
             const isExt = activeUser?.role === 'external_customer';
             const roleScopedBookings = state.bookings.filter(b => {
-                if (isDrv) return b.status === 'approved';
+                if (isDrv) return b.status === 'approved' || b.status === 'completed';
                 if (isSup) return isOwnSupervisorBooking(b, activeUser);
                 if (isExt) return Boolean(b.isExternalCustomer || b.createdByRole === 'external_customer');
                 return true;
@@ -2904,13 +2931,15 @@
                     const cntAll = roleScopedBookings.length;
                     const cntPending = roleScopedBookings.filter(b => b.status === 'pending').length;
                     const cntApproved = roleScopedBookings.filter(b => b.status === 'approved').length;
+                    const cntCompleted = roleScopedBookings.filter(b => b.status === 'completed').length;
                     const cntCancelled = roleScopedBookings.filter(b => b.status === 'cancelled').length;
                     const cntRejected = roleScopedBookings.filter(b => b.status === 'rejected').length;
 
                     const items = [
                         { key: 'all', label: 'Tất cả yêu cầu', count: cntAll, activeCls: 'bg-[#111827] text-white border-[#111827]', idleCls: 'bg-[#F8F7F5] text-[#111827] border-[#E5E7EB] hover:border-[#111827]/40', badgeCls: 'bg-white/20 text-white', idleBadge: 'bg-white text-slate-700 border border-[#E5E7EB]' },
                         { key: 'pending', label: 'Đang xử lý', count: cntPending, activeCls: 'bg-amber-600 text-white border-amber-600', idleCls: 'bg-amber-50/70 text-amber-900 border-amber-200 hover:border-amber-400', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-amber-100 text-amber-800' },
-                        { key: 'approved', label: 'Đã duyệt', count: cntApproved, activeCls: 'bg-emerald-700 text-white border-emerald-700', idleCls: 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:border-emerald-400', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-emerald-100 text-emerald-800' },
+                        { key: 'approved', label: 'Đã duyệt / Chờ hoàn thành', count: cntApproved, activeCls: 'bg-emerald-700 text-white border-emerald-700', idleCls: 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:border-emerald-400', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-emerald-100 text-emerald-800' },
+                        { key: 'completed', label: 'Đã hoàn thành', count: cntCompleted, activeCls: 'bg-sky-700 text-white border-sky-700', idleCls: 'bg-sky-50 text-sky-900 border-sky-200 hover:border-sky-400', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-sky-100 text-sky-800' },
                         { key: 'cancelled', label: 'Đã hủy', count: cntCancelled, activeCls: 'bg-slate-700 text-white border-slate-700', idleCls: 'bg-slate-100/80 text-slate-700 border-slate-300 hover:border-slate-400', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-white text-slate-700 border border-slate-300' },
                         { key: 'rejected', label: 'Từ chối', count: cntRejected, activeCls: 'bg-[#9E1422] text-white border-[#9E1422]', idleCls: 'bg-[#FDF2F3] text-[#9E1422] border-[#9E1422]/25 hover:border-[#9E1422]', badgeCls: 'bg-white/25 text-white', idleBadge: 'bg-white text-[#9E1422] border border-[#9E1422]/20' }
                     ];
@@ -3044,7 +3073,7 @@
                                             </div>
                                             <div class="text-[11px] font-medium text-slate-500 mt-1">Tài xế: <strong class="text-[#111827]">${escapeHtml(v.driver)}</strong></div>
                                         </div>
-                                        ${renderStatusPill(b.status)}
+                                        <div class="flex flex-col items-end gap-1">${renderStatusPill(b.status)}${b.status === 'completed' ? `<span class="text-[10px] font-bold text-sky-700">Đánh giá ${b.completionRating}/10</span>` : ''}</div>
                                     </div>
 
                                     <!-- Hành trình kiểu thẻ chuyến bay SPA (Điểm đi ⇄ Điểm tới) -->
@@ -3076,6 +3105,9 @@
                                         ${b.cancelReason ? `<div class="text-rose-700 font-semibold mt-0.5 truncate">Lý do hủy: ${escapeHtml(b.cancelReason)}</div>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
+                                        ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
+                                            <button type="button" onclick="openTripRatingModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-display font-bold text-[11px] transition"><i data-lucide="star" class="w-3.5 h-3.5"></i><span>Hoàn thành &amp; đánh giá</span></button>
+                                        ` : ''}
                                         ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
@@ -3132,9 +3164,12 @@
                                     <div class="font-bold text-[#111827]">${escapeHtml(b.requester)}</div>
                                     <div class="text-[11px] text-slate-500">${escapeHtml(b.project)}</div>
                                 </td>
-                                <td class="px-3.5 py-3">${renderStatusPill(b.status)}</td>
+                                <td class="px-3.5 py-3">${renderStatusPill(b.status)}${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${b.completionRating}/10</div>` : ''}</td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
+                                            <button type="button" onclick="openTripRatingModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-display font-bold text-[11px] transition"><i data-lucide="star" class="w-3.5 h-3.5"></i> Hoàn thành &amp; đánh giá</button>
+                                        ` : ''}
                                         ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
@@ -3696,6 +3731,50 @@
             showToast('Đã xóa yêu cầu khỏi hệ thống.', 'info');
         }
 
+        function isTripTimeFinished(booking) {
+            if (!booking || !booking.date || !Array.isArray(booking.slots) || !booking.slots.length) return false;
+            const lastIndex = Math.max(...booking.slots.map(x => typeof x === 'object' && x !== null ? Number(x.index) : Number(x)).filter(Number.isFinite));
+            const lastSlot = TIME_SLOTS[lastIndex];
+            if (!lastSlot) return false;
+            return new Date(`${booking.date}T${lastSlot.end}:00`) <= new Date();
+        }
+
+        function openTripRatingModal(bookingId) {
+            const b = state.bookings.find(x => x.id === bookingId);
+            const user = getActiveUser();
+            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b)) {
+                showToast('Chỉ người đăng ký mới được xác nhận sau khi chuyến xe đã kết thúc theo lịch.', 'error');
+                return;
+            }
+            const v = getVehicleById(b.vehicleId) || {};
+            document.getElementById('tripRatingBookingId').value = bookingId;
+            document.getElementById('tripRatingScore').value = '';
+            document.getElementById('tripRatingDescription').textContent = `${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} • ${b.project || ''}. Chuyến chỉ được tính hoàn thành và đưa vào thống kê sau khi gửi đánh giá.`;
+            document.getElementById('tripRatingModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeTripRatingModal() { document.getElementById('tripRatingModal').classList.add('hidden'); }
+        async function submitTripCompletionRating(event) {
+            event.preventDefault();
+            const id = document.getElementById('tripRatingBookingId').value;
+            const score = Number(document.getElementById('tripRatingScore').value);
+            const b = state.bookings.find(x => x.id === id);
+            const user = getActiveUser();
+            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
+                showToast('Không thể hoàn thành chuyến. Vui lòng kiểm tra quyền và điểm đánh giá.', 'error');
+                return;
+            }
+            b.status = 'completed';
+            b.completionRating = score;
+            b.completedAt = new Date().toISOString();
+            b.completedBy = user.name || b.requester || '';
+            addAuditLog('Người đăng ký xác nhận hoàn thành chuyến xe', `${b.dispatchCode || b.id} • ${b.requester || ''} • Đánh giá ${score}/10`);
+            closeTripRatingModal();
+            renderAll();
+            const saved = await pushStateToCloud();
+            showToast(saved ? `Đã hoàn thành chuyến và ghi nhận đánh giá ${score}/10.` : 'Đã ghi nhận hoàn thành cục bộ; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+        }
+
         function openDetailModal(bookingId) {
             const b = state.bookings.find(item => item.id === bookingId);
             if (!b) return;
@@ -3732,6 +3811,10 @@
                         Từ chối
                     </button>
                 ` : ''}
+                ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) && isTripTimeFinished(b) ? `
+                    <button type="button" onclick="closeDetailModal(); openTripRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Hoàn thành &amp; đánh giá</button>
+                ` : ''}
+                ${b.status === 'completed' && b.completionRating ? `<span class="px-3 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">Đánh giá: ${b.completionRating}/10</span>` : ''}
                 ${canApproveHere && b.status === 'approved' ? `
                     <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
                         class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
@@ -4057,28 +4140,28 @@
             const period = document.getElementById('hoursPeriod').value;
             const selectedVehicle = sel.value, selectedProject = projectSel.value;
             const vehicles = new Map(state.vehicles.map(v=>[v.id,v]));
-            const approved = state.bookings.filter(b => b.status === 'approved' && b.date >= start && b.date <= end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle) && (selectedProject === 'all' || String(b.project || '').trim() === selectedProject));
+            const approved = state.bookings.filter(b => b.status === 'completed' && b.completionRating >= 1 && b.date >= start && b.date <= end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle) && (selectedProject === 'all' || String(b.project || '').trim() === selectedProject));
             const totalSlots = approved.reduce((n,b)=>n+getHoursBookingSlots(b).length,0), totalHours = totalSlots*0.5;
             const activeVehicles = new Set(approved.map(b=>b.vehicleId)).size;
-            document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(start)} – ${formatDisplayDate(end)} • Phiếu đã duyệt${selectedProject !== 'all' ? ' • Dự án: '+selectedProject : ''}`;
+            document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(start)} – ${formatDisplayDate(end)} • Chuyến đã hoàn thành và có đánh giá${selectedProject !== 'all' ? ' • Dự án: '+selectedProject : ''}`;
             document.getElementById('hoursSummaryCards').innerHTML = `
               <div class="rounded-xl bg-[#FDF2F3] border border-[#9E1422]/15 p-4"><div class="text-xs font-bold text-[#9E1422]">Tổng giờ xe chạy</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${totalHours.toLocaleString('vi-VN')} <span class="text-base">giờ</span></div></div>
-              <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số chuyến đã duyệt</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${approved.length} <span class="text-base">chuyến</span></div></div>
+              <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số chuyến đã hoàn thành &amp; đánh giá</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${approved.length} <span class="text-base">chuyến</span></div></div>
               <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số xe có hoạt động</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${activeVehicles} <span class="text-base">xe</span></div></div>`;
 
             const bucketMap = new Map(), typeMap = new Map(), projectMap = new Map(), bucketTypeMap = new Map(), bucketDates = new Map();
             approved.forEach(b=>{
                 const v = vehicles.get(b.vehicleId) || {name:'Xe không xác định'};
-                const type = getVehicleTypeLabel(v);
+                const vehicleLabel = `${v.name || 'Xe không xác định'}${v.plate ? ' • ' + v.plate : ''}`;
                 const slots = getHoursBookingSlots(b);
                 slots.forEach(slot=>{
                     const bucket = getHoursBucket(b.date,period,slot);
                     bucketMap.set(bucket,(bucketMap.get(bucket)||0)+0.5);
-                    typeMap.set(type,(typeMap.get(type)||0)+0.5);
+                    typeMap.set(vehicleLabel,(typeMap.get(vehicleLabel)||0)+0.5);
                     const projectName=String(b.project||'Chưa phân dự án').trim()||'Chưa phân dự án';
                     projectMap.set(projectName,(projectMap.get(projectName)||0)+0.5);
                     if (!bucketTypeMap.has(bucket)) bucketTypeMap.set(bucket,new Map());
-                    const byType=bucketTypeMap.get(bucket); byType.set(type,(byType.get(type)||0)+0.5);
+                    const byType=bucketTypeMap.get(bucket); byType.set(vehicleLabel,(byType.get(vehicleLabel)||0)+0.5);
                     if (!bucketDates.has(bucket) || b.date < bucketDates.get(bucket)) bucketDates.set(bucket,b.date);
                 });
             });
@@ -4099,21 +4182,14 @@
                 hoursProjectChartInstance = new Chart(projectCanvas.getContext('2d'),{type:'bar',data:{labels:projectLabels,datasets:[{label:'Giờ xe chạy',data:projectLabels.map(x=>+(projectMap.get(x)||0).toFixed(2)),backgroundColor:'#D97706',borderRadius:6,maxBarThickness:42}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.x} giờ`}}},scales:{x:{beginAtZero:true,title:{display:true,text:'Giờ'}}}}});
             }
 
-            const byType = new Map();
-            state.vehicles.filter(v=>selectedVehicle==='all'||v.id===selectedVehicle).forEach(v=>{
-                const type=getVehicleTypeLabel(v); if(!byType.has(type)) byType.set(type,[]); byType.get(type).push(v);
+            const listedVehicles = state.vehicles.filter(v=>selectedVehicle==='all'||v.id===selectedVehicle);
+            let table = '<table class="min-w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#E5E7EB]"><th class="py-3 pr-4">Phương tiện riêng biệt</th><th class="py-3 px-3 text-right">Số chuyến hoàn thành</th><th class="py-3 px-3 text-right">Khung 30 phút</th><th class="py-3 pl-3 text-right">Tổng giờ chạy</th></tr></thead><tbody>';
+            listedVehicles.forEach(v=>{
+                const list=approved.filter(b=>b.vehicleId===v.id), count=list.reduce((n,b)=>n+getHoursBookingSlots(b).length,0);
+                const ratingCount=list.filter(b=>Number.isFinite(Number(b.completionRating))).length;
+                const avgRating=ratingCount ? (list.reduce((n,b)=>n+Number(b.completionRating||0),0)/ratingCount).toFixed(1) : '—';
+                table += `<tr class="border-b border-[#E5E7EB] last:border-0"><td class="py-3 pr-4"><div class="font-semibold text-[#111827]">${escapeHtml(v.name)}</div><div class="text-xs text-slate-500">${escapeHtml(v.plate||'Chưa cập nhật biển số')} • ${escapeHtml(getVehicleTypeLabel(v))}</div></td><td class="py-3 px-3 text-right">${list.length}</td><td class="py-3 px-3 text-right">${count}</td><td class="py-3 pl-3 text-right font-bold text-[#9E1422]">${(count*.5).toLocaleString('vi-VN')} giờ<div class="text-[10px] text-slate-500 font-medium">Đánh giá TB: ${avgRating}/10</div></td></tr>`;
             });
-            let table = '<table class="min-w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#E5E7EB]"><th class="py-3 pr-4">Loại xe / Phương tiện</th><th class="py-3 px-3 text-right">Số chuyến</th><th class="py-3 px-3 text-right">Khung 30 phút</th><th class="py-3 pl-3 text-right">Tổng giờ</th></tr></thead><tbody>';
-            for (const [type,listVehicles] of byType) {
-                const ids=new Set(listVehicles.map(v=>v.id));
-                const trips=approved.filter(b=>ids.has(b.vehicleId));
-                const slots=trips.reduce((n,b)=>n+getHoursBookingSlots(b).length,0);
-                table += `<tr class="bg-[#F8F7F5] border-b border-[#E5E7EB]"><td class="py-3 pr-4 font-extrabold text-[#9E1422]">${escapeHtml(type)}</td><td class="py-3 px-3 text-right font-bold">${trips.length}</td><td class="py-3 px-3 text-right">${slots}</td><td class="py-3 pl-3 text-right font-black">${(slots*.5).toLocaleString('vi-VN')} giờ</td></tr>`;
-                listVehicles.forEach(v=>{
-                    const list=trips.filter(b=>b.vehicleId===v.id), count=list.reduce((n,b)=>n+getHoursBookingSlots(b).length,0);
-                    table += `<tr class="border-b border-[#E5E7EB] last:border-0"><td class="py-2.5 pl-4 pr-4"><div class="font-semibold text-[#111827]">${escapeHtml(v.name)}</div><div class="text-xs text-slate-500">${escapeHtml(v.plate||'Chưa cập nhật biển số')}</div></td><td class="py-2.5 px-3 text-right">${list.length}</td><td class="py-2.5 px-3 text-right">${count}</td><td class="py-2.5 pl-3 text-right font-bold text-[#9E1422]">${(count*.5).toLocaleString('vi-VN')} giờ</td></tr>`;
-                });
-            }
             table += '</tbody></table>';
             document.getElementById('hoursVehicleTable').innerHTML = table;
             lucide.createIcons();
@@ -4122,11 +4198,11 @@
         function exportVehicleHoursCSV() {
             const start=document.getElementById('hoursFromDate').value, end=document.getElementById('hoursToDate').value;
             const selected=document.getElementById('hoursVehicle').value, project=document.getElementById('hoursProject').value;
-            const rows=[['Loại xe','Xe','Biển số','Dự án','Số chuyến đã duyệt','Số khung 30 phút','Tổng giờ','Từ ngày','Đến ngày']];
+            const rows=[['Loại xe','Xe','Biển số','Dự án','Số chuyến hoàn thành','Số khung 30 phút','Tổng giờ','Đánh giá','Từ ngày','Đến ngày']];
             state.vehicles.filter(v=>selected==='all'||v.id===selected).forEach(v=>{
-                state.bookings.filter(b=>b.status==='approved'&&b.vehicleId===v.id&&b.date>=start&&b.date<=end&&(project==='all'||String(b.project||'').trim()===project)).forEach(b=>{
+                state.bookings.filter(b=>b.status==='completed'&&b.completionRating>=1&&b.vehicleId===v.id&&b.date>=start&&b.date<=end&&(project==='all'||String(b.project||'').trim()===project)).forEach(b=>{
                     const n=getHoursBookingSlots(b).length;
-                    rows.push([getVehicleTypeLabel(v),v.name,v.plate||'',b.project||'',1,n,n*.5,start,end]);
+                    rows.push([getVehicleTypeLabel(v),v.name,v.plate||'',b.project||'',1,n,n*.5,b.completionRating||'',start,end]);
                 });
             });
             const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -5445,6 +5521,8 @@
             });
 
             // Form Khách hàng hủy yêu cầu đăng ký xe
+            document.getElementById('tripRatingForm').addEventListener('submit', submitTripCompletionRating);
+
             document.getElementById('supervisorCancelForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const id = state.activeSupervisorCancelId;
