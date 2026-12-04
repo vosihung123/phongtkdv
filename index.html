@@ -98,21 +98,7 @@
         .animate-fade-up {
             animation: fadeSlideUp 0.22s ease-out forwards;
         }
-        /* Khuyết răng cưa thẻ lên máy bay (Boarding Pass) */
-        .ticket-notch-left, .ticket-notch-right {
-            position: absolute;
-            width: 22px;
-            height: 22px;
-            background-color: #090d16;
-            border-radius: 9999px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 10;
-        }
-        .ticket-notch-left { left: -11px; }
-        .ticket-notch-right { right: -11px; }
-
-        /* Responsive refinement: desktop density + mobile touch ergonomics */
+/* Responsive refinement: desktop density + mobile touch ergonomics */
         html { scroll-behavior: smooth; }
         button, a, input, select, textarea { touch-action: manipulation; }
         button { -webkit-tap-highlight-color: transparent; }
@@ -133,8 +119,72 @@
             .custom-scrollbar { -webkit-overflow-scrolling: touch; }
             table { min-width: 720px; }
             #bookingsCardsContainer, #approveCardsList { grid-template-columns: minmax(0, 1fr) !important; }
-            .ticket-notch-left, .ticket-notch-right { width: 18px; height: 18px; }
         }
+
+        /* Giao diện điện thoại: giảm mật độ, ưu tiên thao tác chính */
+        @media (max-width: 767px) {
+            header > div:nth-child(2) { height: 3.5rem; }
+            header > div:nth-child(2) > div { gap: .5rem; }
+            header nav { gap: .25rem !important; }
+            header nav button {
+                min-height: 42px !important;
+                padding: .55rem .6rem !important;
+                font-size: 10px !important;
+                gap: .35rem !important;
+            }
+            header nav button i { width: 14px !important; height: 14px !important; }
+            main { padding-top: .65rem !important; gap: .75rem !important; }
+            #tabCalendar, #tabList, #tabApprove, #tabFleet, #tabHours, #tabProgress, #tabSystem {
+                gap: .75rem !important;
+            }
+            #tabCalendar .rounded-2xl,
+            #tabList .rounded-2xl,
+            #tabApprove .rounded-2xl,
+            #tabFleet .rounded-2xl { border-radius: 14px !important; }
+            #tabCalendar > div:first-child { padding: .8rem !important; gap: .65rem !important; }
+            #tabCalendar > div:first-child .grid.grid-cols-3 > div { padding: .45rem .3rem !important; }
+            #tabCalendar > div:first-child .grid.grid-cols-3 > div > div:first-child {
+                font-size: 9px !important; letter-spacing: 0 !important;
+            }
+            #bookingFormCard { padding: .9rem !important; }
+            #bookingForm { gap: .75rem !important; }
+            #bookingForm input, #bookingForm select, #bookingForm textarea {
+                padding: .7rem .75rem !important;
+            }
+            #bookingForm button[type="submit"] { min-height: 48px !important; }
+            #monthlyCalendarGrid { gap: .25rem !important; }
+            #monthlyCalendarGrid button { min-height: 38px !important; padding: .25rem !important; }
+            #tabCalendar .overflow-x-auto { border-radius: 10px !important; }
+            #tabCalendar .overflow-x-auto table { min-width: 690px !important; }
+            #bookingsCardsContainer, #approveCardsList {
+                display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+            }
+            #tabList .flex.flex-wrap, #tabApprove .flex.flex-wrap { gap: .4rem !important; }
+            #accessRolePicker { gap: .65rem !important; }
+            #accessRolePicker > button {
+                min-height: 0 !important; padding: .9rem !important;
+                flex-direction: row !important; align-items: center !important;
+                text-align: left !important;
+            }
+            #accessRolePicker > button > div {
+                flex-direction: row !important; align-items: center !important;
+                text-align: left !important; gap: .75rem !important;
+            }
+            #accessRolePicker > button > div > div:first-child {
+                width: 2.5rem !important; height: 2.5rem !important;
+                margin: 0 !important; flex: 0 0 auto !important;
+            }
+            #accessRolePicker > button > div > div:last-child {
+                font-size: .9rem !important; line-height: 1.3 !important;
+            }
+            #accessRolePicker > button > span { margin: 0 0 0 auto !important; font-size: 10px !important; }
+            #accessGate .min-h-screen { align-items: flex-start !important; padding-top: 1.25rem !important; }
+            #accessGate .text-center.mb-7 { margin-bottom: 1rem !important; }
+            #accessGate .text-center.mb-7 > div:first-child { width: 3rem !important; height: 3rem !important; }
+            #accessGate .text-center.mb-7 svg { width: 2rem !important; height: 2rem !important; }
+            #toastContainer { z-index: 120 !important; }
+        }
+
         @media (min-width: 768px) and (max-width: 1199px) {
             main { padding-left: 1.25rem; padding-right: 1.25rem; }
             header nav { gap: 1.25rem !important; }
@@ -1379,143 +1429,6 @@
     </footer>
 
     <!-- ========================================================= -->
-    <!-- MODAL 1: LỆNH ĐIỀU ĐỘNG XE ĐIỆN TỬ (ĐỐI CHIẾU)            -->
-    <!-- ========================================================= -->
-    <div id="dispatchPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="w-full max-w-md my-auto animate-fade-up">
-            <div class="flex items-center justify-between text-white mb-2.5 px-1">
-                <span class="text-xs font-display font-bold uppercase tracking-wider text-[#F5C542]">Lệnh Điều Động Xe Điện Tử</span>
-                <button type="button" onclick="closeDispatchPassModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Khung Thẻ Lệnh Phong Cách Sun Phú Quốc Airways -->
-            <div id="boardingPassCaptureArea" class="bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#E5E7EB]">
-                <!-- Header Đỏ Đô #9E1422 & Vàng Kim #F5C542 -->
-                <div class="bg-[#9E1422] text-white px-5 py-4 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none">
-                            <circle cx="13" cy="17" r="5.5" fill="#34D399"/>
-                            <circle cx="20" cy="14" r="6.5" fill="#10B981"/>
-                            <circle cx="26.5" cy="17.5" r="5" fill="#6EE7B7"/>
-                            <rect x="7" y="23" width="22" height="10" rx="2" fill="#F5C542"/>
-                            <path d="M29 21H36.2C37.4 21 38.4 21.7 38.9 22.8L41.3 27.6C41.6 28.2 41.8 28.9 41.8 29.6V31.5C41.8 32.3 41.1 33 40.3 33H29V21Z" fill="#FFFFFF"/>
-                            <path d="M31.2 22.8H35.6L37.8 27.2H31.2V22.8Z" fill="#9E1422"/>
-                            <circle cx="14.5" cy="34.5" r="3.6" fill="#111827" stroke="#FFFFFF" stroke-width="1.4"/>
-                            <circle cx="35.5" cy="34.5" r="3.6" fill="#111827" stroke="#FFFFFF" stroke-width="1.4"/>
-                        </svg>
-                        <div>
-                            <div class="text-[10px] font-display font-bold uppercase tracking-widest text-[#F5C542]">SUN GREEN LANDSCAPE • TKDV SGC</div>
-                            <div class="font-display font-extrabold text-base tracking-tight">LỆNH ĐIỀU ĐỘNG XE</div>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <div class="text-[10px] uppercase text-white/75 font-semibold">Mã Lệnh</div>
-                        <div id="passCodeDisplay" class="font-display font-extrabold text-xs bg-black/25 px-2.5 py-1 rounded-md tracking-wider text-[#F5C542]">SGC-0000</div>
-                    </div>
-                </div>
-
-                <!-- Thông tin xe & tuyến đường -->
-                <div class="p-5 space-y-4">
-                    <div class="flex items-center justify-between bg-[#F8F7F5] rounded-xl p-3.5 border border-[#E5E7EB]">
-                        <div>
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Phương tiện điều động</div>
-                            <div id="passVehicleName" class="font-display font-extrabold text-base text-[#111827]">Xe tải 1</div>
-                            <div class="text-xs font-medium text-slate-600 mt-0.5">Tài xế: <strong id="passDriverName" class="text-[#111827]">--</strong></div>
-                        </div>
-                        <div class="text-right">
-                            <span id="passVehiclePlate" class="inline-block px-3 py-1.5 rounded-lg bg-[#111827] text-[#F5C542] font-display font-extrabold text-xs tracking-wider">
-                                Chưa cập nhật
-                            </span>
-                            <div id="passDriverPhone" class="font-display text-[11px] font-bold text-slate-500 mt-1">--</div>
-                        </div>
-                    </div>
-
-                    <!-- Tuyến đường Điểm đi ⇄ Điểm tới -->
-                    <div class="grid grid-cols-11 items-center gap-2 px-1">
-                        <div class="col-span-5">
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Điểm đi</div>
-                            <div id="passFromLocation" class="text-xs sm:text-sm font-extrabold text-[#111827] leading-snug mt-0.5">--</div>
-                        </div>
-                        <div class="col-span-1 flex justify-center">
-                            <div class="w-7 h-7 rounded-full bg-[#FDF2F3] text-[#9E1422] flex items-center justify-center">
-                                <i data-lucide="arrow-right-left" class="w-3.5 h-3.5"></i>
-                            </div>
-                        </div>
-                        <div class="col-span-5 text-right">
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Điểm tới</div>
-                            <div id="passToLocation" class="text-xs sm:text-sm font-extrabold text-[#111827] leading-snug mt-0.5">--</div>
-                        </div>
-                    </div>
-
-                    <!-- Ngày & Giờ chạy -->
-                    <div class="grid grid-cols-2 gap-3 pt-1">
-                        <div class="p-3 rounded-xl bg-[#FDF2F3]/70 border border-[#9E1422]/20">
-                            <div class="text-[10px] font-bold uppercase text-[#9E1422]">Ngày sử dụng</div>
-                            <div id="passDate" class="font-display font-extrabold text-sm text-[#111827] mt-0.5">--/--/----</div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-[#FDF2F3]/70 border border-[#9E1422]/20">
-                            <div class="text-[10px] font-bold uppercase text-[#9E1422]">Khung giờ chạy</div>
-                            <div id="passTimeRange" class="font-display font-extrabold text-sm text-[#111827] mt-0.5">07:00 - 09:00</div>
-                        </div>
-                    </div>
-
-                    <!-- Chi tiết người đặt & dự án -->
-                    <div class="text-xs space-y-1.5 border-t border-slate-100 pt-3">
-                        <div class="flex justify-between gap-2">
-                            <span class="text-slate-500">Người đăng ký:</span>
-                            <span id="passRequester" class="font-bold text-[#111827] text-right">--</span>
-                        </div>
-                        <div class="flex justify-between gap-2">
-                            <span class="text-slate-500">Dự án:</span>
-                            <span id="passProject" class="font-bold text-[#111827] text-right">--</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500">Mục đích sử dụng:</span>
-                            <p id="passPurpose" class="font-medium text-slate-800 mt-1 bg-[#F8F7F5] p-2.5 rounded-xl border border-[#E5E7EB]">--</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Đường cắt răng cưa vé điện tử -->
-                <div class="relative border-t-2 border-dashed border-[#E5E7EB] my-1">
-                    <div class="ticket-notch-left"></div>
-                    <div class="ticket-notch-right"></div>
-                </div>
-
-                <!-- Khu vực Mã QR Xác Thực -->
-                <div class="px-5 py-4 bg-[#F8F7F5] flex items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <span id="passStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold">
-                            ĐÃ DUYỆT ĐIỀU XE
-                        </span>
-                        <p class="text-[11px] text-slate-500 leading-relaxed">
-                            Xuất trình lệnh điều động xe này để Khách hàng và Lái xe đối chiếu trước khi xuất bến.
-                        </p>
-                    </div>
-                    <div class="p-2 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs shrink-0">
-                        <canvas id="passQrCanvas" width="92" height="92" class="block"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nút tải ảnh PNG & đóng -->
-            <div class="grid grid-cols-2 gap-2.5 mt-3">
-                <button type="button" onclick="downloadBoardingPassPNG()"
-                    class="py-3 rounded-xl btn-spa-primary font-display font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="image-down" class="w-4 h-4"></i>
-                    <span>Tải Ảnh PNG (Gửi Zalo)</span>
-                </button>
-                <button type="button" onclick="closeDispatchPassModal()"
-                    class="py-3 rounded-xl bg-white hover:bg-slate-100 text-[#111827] font-display font-bold text-xs sm:text-sm shadow-md cursor-pointer">
-                    Đóng lại
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
     <!-- MODAL 2: CHI TIẾT KHUNG GIỜ & HỦY ĐƠN CHỜ DUYỆT           -->
     <!-- ========================================================= -->
     <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1997,7 +1910,6 @@
             activeDetailId: null,
             activeRejectId: null,
             activeSupervisorCancelId: null,
-            activePassId: null,
             isCloudConnected: false
         };
 
@@ -3328,13 +3240,6 @@
                                                 <span>Hủy yêu cầu</span>
                                             </button>
                                         ` : ''}
-                                        ${canViewDispatchOrder(activeUser?.role) ? `
-                                            <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
-                                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
-                                                <span>Lệnh Điều Xe</span>
-                                            </button>
-                                        ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition cursor-pointer"
@@ -3404,12 +3309,6 @@
                                                 <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy
                                             </button>
                                         ` : ''}
-                                        ${canViewDispatchOrder(activeUser?.role) ? `
-                                            <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${b.status === 'approved' ? 'bg-[#111827] hover:bg-[#9E1422] text-white' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] transition cursor-pointer">
-                                                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Lệnh Điều Xe
-                                            </button>
-                                        ` : ''}
                                         ${isSystemAdmin() ? `
                                             <button type="button" onclick="deleteBooking('${b.id}')" title="Admin xóa yêu cầu"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition cursor-pointer">
@@ -3429,201 +3328,7 @@
         // ---------------------------------------------------------
         // 8. LỆNH ĐIỀU ĐỘNG XE ĐIỆN TỬ (ĐỐI CHIẾU GIÁM SÁT & LÁI XE)
         // ---------------------------------------------------------
-        function canViewDispatchOrder(role) {
-            return role === 'supervisor' || role === 'driver' || role === 'external_customer';
-        }
 
-        function drawDeterministicQR(canvas, seedText) {
-            const ctx = canvas.getContext('2d');
-            const size = canvas.width;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, size, size);
-
-            const modules = 21;
-            const cell = Math.floor((size - 12) / modules);
-            const offset = Math.floor((size - cell * modules) / 2);
-
-            let hash = 2166136261;
-            for (let i = 0; i < seedText.length; i++) {
-                hash ^= seedText.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-
-            const drawFinder = (gx, gy) => {
-                ctx.fillStyle = '#111827';
-                ctx.fillRect(offset + gx * cell, offset + gy * cell, 7 * cell, 7 * cell);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(offset + (gx + 1) * cell, offset + (gy + 1) * cell, 5 * cell, 5 * cell);
-                ctx.fillStyle = '#9E1422';
-                ctx.fillRect(offset + (gx + 2) * cell, offset + (gy + 2) * cell, 3 * cell, 3 * cell);
-            };
-
-            drawFinder(0, 0);
-            drawFinder(modules - 7, 0);
-            drawFinder(0, modules - 7);
-
-            for (let r = 0; r < modules; r++) {
-                for (let c = 0; c < modules; c++) {
-                    const inTopLeft = r < 8 && c < 8;
-                    const inTopRight = r < 8 && c >= modules - 8;
-                    const inBottomLeft = r >= modules - 8 && c < 8;
-                    if (inTopLeft || inTopRight || inBottomLeft) continue;
-
-                    hash = (hash * 1664525 + 1013904223 + r * 31 + c * 17) >>> 0;
-                    if ((hash & 3) === 0 || (hash & 7) === 3) {
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect(offset + c * cell, offset + r * cell, cell - 0.5, cell - 0.5);
-                    }
-                }
-            }
-        }
-
-        function openDispatchPassModal(bookingId) {
-            const role = getActiveUser()?.role;
-            if (!canViewDispatchOrder(role)) {
-                showToast('Lệnh điều động xe chỉ hiển thị cho Khách hàng và Lái xe đối chiếu.', 'info');
-                return;
-            }
-            const b = state.bookings.find(item => item.id === bookingId);
-            if (!b) return;
-            state.activePassId = bookingId;
-
-            const v = getVehicleById(b.vehicleId);
-            const code = b.dispatchCode || ('SGC-' + b.id.slice(-5).toUpperCase());
-
-            document.getElementById('passCodeDisplay').textContent = code;
-            document.getElementById('passVehicleName').textContent = v.name;
-            document.getElementById('passVehiclePlate').textContent = v.plate;
-            document.getElementById('passDriverName').textContent = v.driver;
-            document.getElementById('passDriverPhone').textContent = v.phone || '';
-            document.getElementById('passFromLocation').textContent = b.fromLocation;
-            document.getElementById('passToLocation').textContent = b.toLocation;
-            document.getElementById('passDate').textContent = formatDisplayDate(b.date);
-            document.getElementById('passTimeRange').textContent = getSlotRangeText(b.slots);
-            document.getElementById('passRequester').textContent = b.requester + (b.requesterPhone ? ` (${b.requesterPhone})` : '');
-            document.getElementById('passProject').textContent = b.project;
-            document.getElementById('passPurpose').textContent = b.purpose;
-
-            const stBadge = document.getElementById('passStatusBadge');
-            if (b.status === 'approved') {
-                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold';
-                stBadge.textContent = 'ĐÃ DUYỆT ĐIỀU XE';
-            } else if (b.status === 'pending') {
-                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold';
-                stBadge.textContent = 'PHIẾU CHỜ DUYỆT';
-            } else if (b.status === 'cancelled') {
-                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-extrabold';
-                stBadge.textContent = 'ĐÃ HỦY';
-            } else {
-                stBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-extrabold';
-                stBadge.textContent = 'ĐÃ TỪ CHỐI';
-            }
-
-            const qrCanvas = document.getElementById('passQrCanvas');
-            drawDeterministicQR(qrCanvas, `${code}|${v.plate}|${b.date}|${getSlotRangeText(b.slots)}`);
-
-            document.getElementById('dispatchPassModal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeDispatchPassModal() {
-            document.getElementById('dispatchPassModal').classList.add('hidden');
-        }
-
-        function downloadBoardingPassPNG() {
-            const b = state.bookings.find(item => item.id === state.activePassId);
-            if (!b) return;
-            const v = getVehicleById(b.vehicleId);
-            const code = b.dispatchCode || ('SGC-' + b.id.slice(-5).toUpperCase());
-
-            const canvas = document.createElement('canvas');
-            canvas.width = 720;
-            canvas.height = 960;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 720, 960);
-
-            // Header Đỏ Đô SPA #9E1422
-            ctx.fillStyle = '#9E1422';
-            ctx.fillRect(0, 0, 720, 145);
-
-            ctx.fillStyle = '#F5C542';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText('SUN GREEN LANDSCAPE • PHÒNG TKDV SGC', 36, 52);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 32px sans-serif';
-            ctx.fillText('LỆNH ĐIỀU ĐỘNG XE', 36, 102);
-
-            ctx.fillStyle = '#F5C542';
-            ctx.font = '800 22px sans-serif';
-            ctx.textAlign = 'right';
-            ctx.fillText(code, 684, 100);
-            ctx.textAlign = 'left';
-
-            // Khối xe & biển số
-            ctx.fillStyle = '#F8F7F5';
-            ctx.fillRect(36, 175, 648, 130);
-            ctx.strokeStyle = '#E5E7EB';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(36, 175, 648, 130);
-
-            ctx.fillStyle = '#111827';
-            ctx.font = '800 26px sans-serif';
-            ctx.fillText(`${v.name} — ${v.plate}`, 58, 228);
-
-            ctx.fillStyle = '#4B5563';
-            ctx.font = 'bold 21px sans-serif';
-            ctx.fillText(`Tài xế: ${v.driver} (${v.phone || ''})`, 58, 272);
-
-            // Ngày & giờ
-            ctx.fillStyle = '#FDF2F3';
-            ctx.fillRect(36, 330, 648, 95);
-            ctx.fillStyle = '#9E1422';
-            ctx.font = '800 24px sans-serif';
-            ctx.fillText(`Ngày: ${formatDisplayDate(b.date)}   |   Giờ: ${getSlotRangeText(b.slots)}`, 58, 386);
-
-            // Tuyến đường & thông tin
-            ctx.fillStyle = '#111827';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(`Điểm đi: ${b.fromLocation}`, 36, 480);
-            ctx.fillText(`Điểm tới: ${b.toLocation}`, 36, 525);
-            ctx.fillText(`Người đặt: ${b.requester}`, 36, 580);
-            ctx.fillText(`Dự án: ${b.project}`, 36, 625);
-
-            ctx.fillStyle = '#4B5563';
-            ctx.font = '20px sans-serif';
-            ctx.fillText(`Mục đích: ${b.purpose.slice(0, 56)}`, 36, 675);
-
-            // Đường cắt nét đứt & QR
-            ctx.setLineDash([10, 8]);
-            ctx.beginPath();
-            ctx.moveTo(36, 725);
-            ctx.lineTo(684, 725);
-            ctx.strokeStyle = '#CBD5E1';
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            const qrSrc = document.getElementById('passQrCanvas');
-            ctx.drawImage(qrSrc, 530, 755, 145, 145);
-
-            ctx.fillStyle = b.status === 'approved' ? '#047857' : '#B45309';
-            ctx.font = '800 24px sans-serif';
-            ctx.fillText(b.status === 'approved' ? 'TRẠNG THÁI: ĐÃ DUYỆT ĐIỀU XE' : 'TRẠNG THÁI: CHỜ DUYỆT', 36, 805);
-
-            ctx.fillStyle = '#64748B';
-            ctx.font = '18px sans-serif';
-            ctx.fillText('Khách hàng và Lái xe đối chiếu lệnh điều động trước khi xuất bến.', 36, 850);
-
-            const link = document.createElement('a');
-            link.download = `Lenh_Dieu_Xe_${code}_${v.name}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            showToast('Đã tải ảnh Lệnh Điều Động Xe PNG về máy!', 'success');
-        }
-
-        // ---------------------------------------------------------
         // 9. TAB 3: DUYỆT LỊCH (TRƯỞNG PHÒNG - BẢO VỆ MẬT KHẨU)
         // ---------------------------------------------------------
         function normalizePhone(value) { return String(value || '').replace(/[^0-9]/g, ''); }
@@ -4075,12 +3780,6 @@
                     <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
                         class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
                         Thu hồi
-                    </button>
-                ` : ''}
-                ${canViewDispatchOrder(getActiveUser()?.role) ? `
-                    <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
-                        class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Lệnh Điều Xe
                     </button>
                 ` : ''}
                 ${b.status === 'pending' && isOwnSupervisorBooking(b, getActiveUser()) ? `
