@@ -168,8 +168,7 @@
                 <circle cx="35.5" cy="34.5" r="1.2" fill="#F5C542"/>
             </svg>
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">PHÒNG THIẾT KẾ DỊCH VỤ SGC</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
-        <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài công ty</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
+        <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
           <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Tài xế</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
           <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phòng TKDV</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
@@ -1005,18 +1004,24 @@
 
         <section id="tabHours" class="hidden space-y-5 animate-fade-up">
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Thống kê giờ xe chạy</h2><p class="text-xs text-slate-500 mt-1">Tính theo các phiếu đã được Quản lý phòng TKDV duyệt; mỗi khung giờ đăng ký tương đương 30 phút.</p></div>
-              <div class="flex flex-wrap gap-2">
-                <select id="hoursPeriod" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="week">Tuần này</option><option value="month" selected>Tháng này</option></select>
-                <select id="hoursVehicle" class="px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="all">Tất cả xe</option></select>
-              </div>
+            <div><span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Điều hành &amp; phân tích</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Giờ xe chạy và thống kê</h2><p class="text-xs text-slate-500 mt-1">Theo dõi thời lượng khai thác theo loại xe, thời gian và dự án. Chỉ tính phiếu đã duyệt; mỗi khung giờ tương đương 30 phút.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Phân tích theo</label><select id="hoursPeriod" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="hour">Theo giờ</option><option value="day" selected>Theo ngày</option><option value="week">Theo tuần</option><option value="month">Theo tháng</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">Từ ngày</label><input type="date" id="hoursFromDate" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"></div>
+              <div><label class="block text-xs font-bold mb-1">Đến ngày</label><input type="date" id="hoursToDate" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"></div>
+              <div><label class="block text-xs font-bold mb-1">Dự án</label><select id="hoursProject" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="all">Tất cả dự án</option></select></div>
+              <div><label class="block text-xs font-bold mb-1">Phương tiện</label><select id="hoursVehicle" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-bold"><option value="all">Tất cả xe</option></select></div>
             </div>
-            <div id="hoursRangeLabel" class="text-xs font-bold text-slate-500"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2"><div id="hoursRangeLabel" class="text-xs font-bold text-slate-500"></div><button type="button" onclick="resetVehicleHoursFilters()" class="px-3 py-2 rounded-lg border border-[#E5E7EB] text-xs font-bold text-slate-600 hover:text-[#9E1422]">Đặt lại bộ lọc</button></div>
             <div id="hoursSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
           </div>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Biến động giờ xe chạy</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh số giờ khai thác theo mốc thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursTrendChart"></canvas></div></div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Cơ cấu giờ chạy theo loại xe</h3><p class="text-xs text-slate-500 mt-1 mb-3">Tổng giờ của từng nhóm xe trong phạm vi lọc.</p><div class="relative h-72"><canvas id="hoursTypeChart"></canvas></div></div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs xl:col-span-2"><h3 class="font-display font-extrabold text-base text-[#111827]">Giờ xe chạy theo dự án</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh mức độ sử dụng đội xe giữa các dự án trong khoảng thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursProjectChart"></canvas></div></div>
+          </div>
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs">
-            <div class="flex items-center justify-between gap-2 mb-4"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Chi tiết theo từng xe</h3><p class="text-xs text-slate-500 mt-1">Số chuyến, số khung giờ và tổng giờ chạy quy đổi.</p></div><button type="button" onclick="exportVehicleHoursCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/25 text-xs font-bold"><i data-lucide="download" class="w-3.5 h-3.5"></i>Xuất thống kê</button></div>
+            <div class="flex items-center justify-between gap-2 mb-4"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Hiệu suất theo loại xe và từng xe</h3><p class="text-xs text-slate-500 mt-1">Số chuyến, khung giờ và tổng giờ chạy theo dự án.</p></div><button type="button" onclick="exportVehicleHoursCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FDF2F3] text-[#9E1422] border border-[#9E1422]/25 text-xs font-bold"><i data-lucide="download" class="w-3.5 h-3.5"></i>Xuất thống kê</button></div>
             <div id="hoursVehicleTable" class="overflow-x-auto"></div>
           </div>
         </section>
@@ -3419,7 +3424,6 @@
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phòng TKDV thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho tài xế.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Tài xế' }); }
-        function enterExternalCustomerView() { finishAccess({ id: 'external-' + Date.now(), role: 'external_customer', name: 'Khách hàng ngoài Công ty' }); }
         function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
             const u = getActiveUser(), role = u?.role,
@@ -3985,62 +3989,150 @@
         // 12. RENDER TỔNG & KHỞI TẠO SỰ KIỆN
         // ---------------------------------------------------------
 
+        let hoursTrendChartInstance = null;
+        let hoursTypeChartInstance = null;
+        let hoursProjectChartInstance = null;
+
         function getHoursDateRange(period) {
             const now = new Date();
-            let start, end;
+            let start = new Date(now.getFullYear(), now.getMonth(), 1), end = new Date(now.getFullYear(), now.getMonth()+1, 0);
             if (period === 'week') {
-                const day = (now.getDay() + 6) % 7;
-                start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
-                end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
-            } else {
-                start = new Date(now.getFullYear(), now.getMonth(), 1);
-                end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+                const day = (now.getDay()+6)%7;
+                start = new Date(now.getFullYear(),now.getMonth(),now.getDate()-day);
+                end = new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
             }
             const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-            return {start:fmt(start), end:fmt(end)};
+            return {start:fmt(start),end:fmt(end)};
+        }
+
+        function getVehicleTypeLabel(v) {
+            const explicit = v.vehicleType || v.type || v.category;
+            if (explicit) return String(explicit);
+            const name = `${v.name || ''} ${v.note || ''}`.toLowerCase();
+            if (name.includes('bồn')) return 'Xe bồn';
+            if (name.includes('cẩu')) return 'Xe cẩu tải';
+            if (name.includes('tải')) return 'Xe tải';
+            return 'Khác / Chưa phân loại';
+        }
+
+        function getHoursBookingSlots(b) {
+            return (Array.isArray(b.slots) ? b.slots : []).map(x => typeof x === 'object' && x !== null ? Number(x.index) : Number(x)).filter(x => Number.isInteger(x) && TIME_SLOTS[x]);
+        }
+
+        function getHoursBucket(dateStr, period, slot) {
+            if (period === 'hour') return TIME_SLOTS[slot]?.start || 'Khác';
+            const d = new Date(`${dateStr}T00:00:00`);
+            if (period === 'week') {
+                const monday = new Date(d); monday.setDate(d.getDate()-((d.getDay()+6)%7));
+                return `Tuần ${String(monday.getDate()).padStart(2,'0')}/${String(monday.getMonth()+1).padStart(2,'0')}`;
+            }
+            if (period === 'month') return `${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+            return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+        }
+
+        function resetVehicleHoursFilters() {
+            const range = getHoursDateRange('month');
+            document.getElementById('hoursPeriod').value = 'day';
+            document.getElementById('hoursFromDate').value = range.start;
+            document.getElementById('hoursToDate').value = range.end;
+            document.getElementById('hoursProject').value = 'all';
+            document.getElementById('hoursVehicle').value = 'all';
+            renderVehicleHoursTab();
         }
 
         function renderVehicleHoursTab() {
             const sel = document.getElementById('hoursVehicle');
             if (!sel) return;
-            const prior = sel.value || 'all';
+            const priorVehicle = sel.value || 'all', projectSel = document.getElementById('hoursProject'), priorProject = projectSel.value || 'all';
             sel.innerHTML = '<option value="all">Tất cả xe</option>' + state.vehicles.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}${v.plate ? ' • ' + escapeHtml(v.plate) : ''}</option>`).join('');
-            sel.value = state.vehicles.some(v => v.id === prior) || prior === 'all' ? prior : 'all';
-            const range = getHoursDateRange(document.getElementById('hoursPeriod').value);
-            const selectedVehicle = sel.value;
-            const approved = state.bookings.filter(b => b.status === 'approved' && b.date >= range.start && b.date <= range.end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle));
-            const slots = approved.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
-            const hours = slots * 0.5;
-            const activeVehicles = new Set(approved.map(b => b.vehicleId)).size;
-            document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(range.start)} – ${formatDisplayDate(range.end)} • Chỉ tính phiếu đã duyệt`;
+            sel.value = state.vehicles.some(v => v.id === priorVehicle) || priorVehicle === 'all' ? priorVehicle : 'all';
+            const projects = [...new Set(state.bookings.filter(b => b.project).map(b => String(b.project).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+            projectSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+            projectSel.value = projects.includes(priorProject) || priorProject === 'all' ? priorProject : 'all';
+            const fallback = getHoursDateRange('month');
+            const from = document.getElementById('hoursFromDate'), to = document.getElementById('hoursToDate');
+            if (!from.value) from.value = fallback.start;
+            if (!to.value) to.value = fallback.end;
+            const start = from.value || fallback.start, end = to.value || fallback.end;
+            const period = document.getElementById('hoursPeriod').value;
+            const selectedVehicle = sel.value, selectedProject = projectSel.value;
+            const vehicles = new Map(state.vehicles.map(v=>[v.id,v]));
+            const approved = state.bookings.filter(b => b.status === 'approved' && b.date >= start && b.date <= end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle) && (selectedProject === 'all' || String(b.project || '').trim() === selectedProject));
+            const totalSlots = approved.reduce((n,b)=>n+getHoursBookingSlots(b).length,0), totalHours = totalSlots*0.5;
+            const activeVehicles = new Set(approved.map(b=>b.vehicleId)).size;
+            document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(start)} – ${formatDisplayDate(end)} • Phiếu đã duyệt${selectedProject !== 'all' ? ' • Dự án: '+selectedProject : ''}`;
             document.getElementById('hoursSummaryCards').innerHTML = `
-              <div class="rounded-xl bg-[#FDF2F3] border border-[#9E1422]/15 p-4"><div class="text-xs font-bold text-[#9E1422]">Tổng giờ xe chạy</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${hours.toLocaleString('vi-VN')} <span class="text-base">giờ</span></div></div>
+              <div class="rounded-xl bg-[#FDF2F3] border border-[#9E1422]/15 p-4"><div class="text-xs font-bold text-[#9E1422]">Tổng giờ xe chạy</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${totalHours.toLocaleString('vi-VN')} <span class="text-base">giờ</span></div></div>
               <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số chuyến đã duyệt</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${approved.length} <span class="text-base">chuyến</span></div></div>
               <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-4"><div class="text-xs font-bold text-slate-500">Số xe có hoạt động</div><div class="font-display font-black text-3xl text-[#111827] mt-1">${activeVehicles} <span class="text-base">xe</span></div></div>`;
-            const rows = state.vehicles.filter(v => selectedVehicle === 'all' || v.id === selectedVehicle).map(v => {
-                const list = approved.filter(b => b.vehicleId === v.id);
-                const slotCount = list.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
-                return `<tr class="border-b border-[#E5E7EB] last:border-0"><td class="py-3 pr-4"><div class="font-bold text-[#111827]">${escapeHtml(v.name)}</div><div class="text-xs text-slate-500">${escapeHtml(v.plate || 'Chưa cập nhật biển số')}</div></td><td class="py-3 px-3 text-right tabular-nums">${list.length}</td><td class="py-3 px-3 text-right tabular-nums">${slotCount}</td><td class="py-3 pl-3 text-right font-extrabold text-[#9E1422] tabular-nums">${(slotCount*0.5).toLocaleString('vi-VN')} giờ</td></tr>`;
-            }).join('');
-            document.getElementById('hoursVehicleTable').innerHTML = `<table class="min-w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#E5E7EB]"><th class="py-3 pr-4">Xe</th><th class="py-3 px-3 text-right">Số chuyến</th><th class="py-3 px-3 text-right">Khung 30 phút</th><th class="py-3 pl-3 text-right">Tổng giờ</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+            const bucketMap = new Map(), typeMap = new Map(), projectMap = new Map(), bucketTypeMap = new Map(), bucketDates = new Map();
+            approved.forEach(b=>{
+                const v = vehicles.get(b.vehicleId) || {name:'Xe không xác định'};
+                const type = getVehicleTypeLabel(v);
+                const slots = getHoursBookingSlots(b);
+                slots.forEach(slot=>{
+                    const bucket = getHoursBucket(b.date,period,slot);
+                    bucketMap.set(bucket,(bucketMap.get(bucket)||0)+0.5);
+                    typeMap.set(type,(typeMap.get(type)||0)+0.5);
+                    const projectName=String(b.project||'Chưa phân dự án').trim()||'Chưa phân dự án';
+                    projectMap.set(projectName,(projectMap.get(projectName)||0)+0.5);
+                    if (!bucketTypeMap.has(bucket)) bucketTypeMap.set(bucket,new Map());
+                    const byType=bucketTypeMap.get(bucket); byType.set(type,(byType.get(type)||0)+0.5);
+                    if (!bucketDates.has(bucket) || b.date < bucketDates.get(bucket)) bucketDates.set(bucket,b.date);
+                });
+            });
+            let labels = [...bucketMap.keys()];
+            if (period === 'hour') labels = TIME_SLOTS.map(x=>x.start).filter(x=>bucketMap.has(x));
+            else labels.sort((a,b)=>String(bucketDates.get(a)||a).localeCompare(String(bucketDates.get(b)||b)));
+            const trendCanvas = document.getElementById('hoursTrendChart'), typeCanvas = document.getElementById('hoursTypeChart'), projectCanvas=document.getElementById('hoursProjectChart');
+            if (hoursTrendChartInstance) hoursTrendChartInstance.destroy();
+            if (hoursTypeChartInstance) hoursTypeChartInstance.destroy();
+            if (hoursProjectChartInstance) hoursProjectChartInstance.destroy();
+            if (typeof Chart !== 'undefined' && trendCanvas && typeCanvas && projectCanvas) {
+                const trendTypes=[...typeMap.keys()].sort((a,b)=>a.localeCompare(b,'vi'));
+                const chartPalette=['#9E1422','#D97706','#0F766E','#475569','#7C3AED','#0891B2'];
+                hoursTrendChartInstance = new Chart(trendCanvas.getContext('2d'),{type:'bar',data:{labels,datasets:trendTypes.map((type,i)=>({label:type,data:labels.map(x=>+((bucketTypeMap.get(x)||new Map()).get(type)||0).toFixed(2)),backgroundColor:chartPalette[i%chartPalette.length],borderRadius:4,maxBarThickness:42}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y} giờ`}}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,title:{display:true,text:'Giờ'}}}}});
+                const typeLabels=[...typeMap.keys()].sort((a,b)=>a.localeCompare(b,'vi'));
+                hoursTypeChartInstance = new Chart(typeCanvas.getContext('2d'),{type:'doughnut',data:{labels:typeLabels,datasets:[{data:typeLabels.map(x=>+(typeMap.get(x)||0).toFixed(2)),backgroundColor:['#9E1422','#D97706','#0F766E','#475569','#7C3AED','#0891B2'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.label}: ${c.parsed} giờ`}}}}});
+                const projectLabels=[...projectMap.keys()].sort((a,b)=>a.localeCompare(b,'vi'));
+                hoursProjectChartInstance = new Chart(projectCanvas.getContext('2d'),{type:'bar',data:{labels:projectLabels,datasets:[{label:'Giờ xe chạy',data:projectLabels.map(x=>+(projectMap.get(x)||0).toFixed(2)),backgroundColor:'#D97706',borderRadius:6,maxBarThickness:42}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.x} giờ`}}},scales:{x:{beginAtZero:true,title:{display:true,text:'Giờ'}}}}});
+            }
+
+            const byType = new Map();
+            state.vehicles.filter(v=>selectedVehicle==='all'||v.id===selectedVehicle).forEach(v=>{
+                const type=getVehicleTypeLabel(v); if(!byType.has(type)) byType.set(type,[]); byType.get(type).push(v);
+            });
+            let table = '<table class="min-w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#E5E7EB]"><th class="py-3 pr-4">Loại xe / Phương tiện</th><th class="py-3 px-3 text-right">Số chuyến</th><th class="py-3 px-3 text-right">Khung 30 phút</th><th class="py-3 pl-3 text-right">Tổng giờ</th></tr></thead><tbody>';
+            for (const [type,listVehicles] of byType) {
+                const ids=new Set(listVehicles.map(v=>v.id));
+                const trips=approved.filter(b=>ids.has(b.vehicleId));
+                const slots=trips.reduce((n,b)=>n+getHoursBookingSlots(b).length,0);
+                table += `<tr class="bg-[#F8F7F5] border-b border-[#E5E7EB]"><td class="py-3 pr-4 font-extrabold text-[#9E1422]">${escapeHtml(type)}</td><td class="py-3 px-3 text-right font-bold">${trips.length}</td><td class="py-3 px-3 text-right">${slots}</td><td class="py-3 pl-3 text-right font-black">${(slots*.5).toLocaleString('vi-VN')} giờ</td></tr>`;
+                listVehicles.forEach(v=>{
+                    const list=trips.filter(b=>b.vehicleId===v.id), count=list.reduce((n,b)=>n+getHoursBookingSlots(b).length,0);
+                    table += `<tr class="border-b border-[#E5E7EB] last:border-0"><td class="py-2.5 pl-4 pr-4"><div class="font-semibold text-[#111827]">${escapeHtml(v.name)}</div><div class="text-xs text-slate-500">${escapeHtml(v.plate||'Chưa cập nhật biển số')}</div></td><td class="py-2.5 px-3 text-right">${list.length}</td><td class="py-2.5 px-3 text-right">${count}</td><td class="py-2.5 pl-3 text-right font-bold text-[#9E1422]">${(count*.5).toLocaleString('vi-VN')} giờ</td></tr>`;
+                });
+            }
+            table += '</tbody></table>';
+            document.getElementById('hoursVehicleTable').innerHTML = table;
             lucide.createIcons();
         }
 
         function exportVehicleHoursCSV() {
-            const range = getHoursDateRange(document.getElementById('hoursPeriod').value);
-            const selected = document.getElementById('hoursVehicle').value;
-            const rows = [['Xe','Biển số','Số chuyến đã duyệt','Số khung 30 phút','Tổng giờ','Từ ngày','Đến ngày']];
-            state.vehicles.filter(v => selected === 'all' || v.id === selected).forEach(v => {
-                const list = state.bookings.filter(b => b.status === 'approved' && b.vehicleId === v.id && b.date >= range.start && b.date <= range.end);
-                const slotCount = list.reduce((n,b) => n + (Array.isArray(b.slots) ? b.slots.length : 0), 0);
-                rows.push([v.name, v.plate || '', list.length, slotCount, slotCount*0.5, range.start, range.end]);
+            const start=document.getElementById('hoursFromDate').value, end=document.getElementById('hoursToDate').value;
+            const selected=document.getElementById('hoursVehicle').value, project=document.getElementById('hoursProject').value;
+            const rows=[['Loại xe','Xe','Biển số','Dự án','Số chuyến đã duyệt','Số khung 30 phút','Tổng giờ','Từ ngày','Đến ngày']];
+            state.vehicles.filter(v=>selected==='all'||v.id===selected).forEach(v=>{
+                state.bookings.filter(b=>b.status==='approved'&&b.vehicleId===v.id&&b.date>=start&&b.date<=end&&(project==='all'||String(b.project||'').trim()===project)).forEach(b=>{
+                    const n=getHoursBookingSlots(b).length;
+                    rows.push([getVehicleTypeLabel(v),v.name,v.plate||'',b.project||'',1,n,n*.5,start,end]);
+                });
             });
-            const csv = '\\ufeff' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\\r\\n');
-            const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = `SGC_Thong_ke_gio_xe_${range.start}.csv`; a.click(); URL.revokeObjectURL(url);
+            const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+            const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+            a.href=url;a.download=`SGC_Thong_ke_gio_xe_${start}_${end}.csv`;a.click();URL.revokeObjectURL(url);
         }
-
 
         function addAuditLog(action, detail) {
             state.auditLogs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
@@ -5242,8 +5334,7 @@
             document.getElementById('filterListProject').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListStatus').addEventListener('change', renderDriverScheduleTab);
             document.getElementById('filterListSearch').addEventListener('input', renderDriverScheduleTab);
-            document.getElementById('hoursPeriod').addEventListener('change', renderVehicleHoursTab);
-            document.getElementById('hoursVehicle').addEventListener('change', renderVehicleHoursTab);
+            ['hoursPeriod','hoursFromDate','hoursToDate','hoursVehicle','hoursProject'].forEach(id => document.getElementById(id).addEventListener('change', renderVehicleHoursTab));
             ['systemFromDate','systemToDate','systemStatusFilter'].forEach(id => document.getElementById(id).addEventListener('change', renderSystemAdminTab));
 
             document.getElementById('adminLoginForm').addEventListener('submit', e => { e.preventDefault(); showToast(isAdminUnlocked() ? 'Admin đã đăng nhập.' : 'Vui lòng đăng nhập từ màn hình truy cập.', isAdminUnlocked() ? 'success' : 'error'); });
