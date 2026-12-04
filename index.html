@@ -146,6 +146,62 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
+
+        /* Thẻ nhóm truy cập trên màn hình đăng nhập */
+        #accessRolePicker > button {
+            align-items: center;
+            text-align: center;
+            font-weight: 800;
+            min-height: 190px;
+        }
+        #accessRolePicker > button > div {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        #accessRolePicker > button > div > div:last-child {
+            font-weight: 800;
+            line-height: 1.45;
+        }
+        #accessRolePicker > button > span {
+            align-self: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        #accessRolePicker > button:nth-child(1) {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+        }
+        #accessRolePicker > button:nth-child(1):hover {
+            background: #DBEAFE;
+            border-color: #2563EB;
+        }
+        #accessRolePicker > button:nth-child(2) {
+            background: #ECFDF5;
+            border-color: #6EE7B7;
+        }
+        #accessRolePicker > button:nth-child(2):hover {
+            background: #D1FAE5;
+            border-color: #059669;
+        }
+        #accessRolePicker > button:nth-child(3) {
+            background: #FFFBEB;
+            border-color: #FCD34D;
+        }
+        #accessRolePicker > button:nth-child(3):hover {
+            background: #FEF3C7;
+            border-color: #D97706;
+        }
+        #accessRolePicker > button:nth-child(4) {
+            background: #F5F3FF;
+            border-color: #C4B5FD;
+        }
+        #accessRolePicker > button:nth-child(4):hover {
+            background: #EDE9FE;
+            border-color: #7C3AED;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
