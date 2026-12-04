@@ -3904,6 +3904,9 @@
             document.getElementById('addVehicleModal').classList.add('hidden');
         }
 
+        // Giữ nguyên biểu mẫu đội xe khi Admin đang nhập; dữ liệu realtime không được dựng lại các ô nhập.
+        let fleetFormHasUnsavedChanges = false;
+
         function renderFleetTab() {
             const lockScreen = document.getElementById('fleetLockScreen');
             const panel = document.getElementById('fleetDashboardPanel');
@@ -3922,6 +3925,21 @@
             if (countLbl) countLbl.textContent = state.vehicles.length;
 
             const grid = document.getElementById('fleetCardsGrid');
+            // Khi đang sửa, bỏ qua việc render lại thẻ xe để không làm mất nội dung đang gõ.
+            if (fleetFormHasUnsavedChanges) return;
+            if (grid && !grid.dataset.editGuardBound) {
+                grid.addEventListener('input', (event) => {
+                    if (event.target.matches('input[id^="fleet-"]')) {
+                        fleetFormHasUnsavedChanges = true;
+                        const saveButtons = grid.querySelectorAll('button[onclick^="saveFleetVehicle"]');
+                        saveButtons.forEach(btn => {
+                            btn.textContent = 'Lưu thay đổi (chưa đồng bộ)';
+                            btn.classList.add('ring-2', 'ring-amber-300');
+                        });
+                    }
+                });
+                grid.dataset.editGuardBound = '1';
+            }
             grid.innerHTML = state.vehicles.map((v, idx) => `
                 <div class="bg-white rounded-2xl p-5 border border-[#E5E7EB] shadow-2xs space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
@@ -4003,12 +4021,22 @@
             v.phone = document.getElementById(`fleet-phone-${vehicleId}`).value.trim();
             v.note = document.getElementById(`fleet-note-${vehicleId}`).value.trim();
 
-            renderAll();
-            await pushStateToCloud();
-            showToast(`Đã cập nhật & đồng bộ ${v.name} (${v.plate}) lên Firebase!`, 'success');
+            // Chỉ đồng bộ khi Admin chủ động bấm nút lưu.
+            const saved = await pushStateToCloud();
+            if (saved) {
+                fleetFormHasUnsavedChanges = false;
+                renderAll();
+                showToast(`Đã lưu & đồng bộ ${v.name} (${v.plate}) lên Firebase!`, 'success');
+            } else {
+                showToast('Chưa đồng bộ được. Nội dung vừa nhập vẫn được giữ lại; vui lòng thử lưu lại.', 'error');
+            }
         }
 
         async function deleteFleetVehicle(vehicleId) {
+            if (fleetFormHasUnsavedChanges) {
+                showToast('Vui lòng lưu thông tin đang chỉnh sửa trước khi xóa xe.', 'warning');
+                return;
+            }
             if (state.vehicles.length <= 1) {
                 showToast('Cần giữ lại ít nhất 1 xe trong hệ thống!', 'warning');
                 return;
