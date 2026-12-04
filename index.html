@@ -2507,7 +2507,7 @@
                 tab = role === 'driver' ? 'list' : 'calendar';
             }
             if (role === 'system_admin' && tab === 'approve') tab = 'system';
-            if (tab === 'progress' && role !== 'system_admin') {
+            if (tab === 'progress' && !['manager', 'system_admin'].includes(role)) {
                 tab = role === 'driver' ? 'list' : 'calendar';
             }
             if (!role && tab !== 'calendar') tab = 'calendar';
@@ -3462,7 +3462,7 @@
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin || systemAdmin);
             document.getElementById('navTabFleet').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
-            document.getElementById('navTabProgress').classList.toggle('hidden', !systemAdmin);
+            document.getElementById('navTabProgress').classList.toggle('hidden', !(systemAdmin || role === 'manager'));
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : 'Lịch xe chạy';
@@ -4762,7 +4762,7 @@
                     ? 'Admin quản lý danh mục hạng mục, nhập sản lượng lũy kế theo ngày và đồng bộ báo cáo cho Quản lý phòng TKDV & Khách hàng nội bộ SGC.'
                     : isSup
                         ? 'Khách hàng nội bộ SGC theo dõi khối lượng kế hoạch, lũy kế đã thực hiện, khối lượng còn lại và tỷ lệ % hoàn thành theo thời gian thực.'
-                        : 'Quản lý phòng TKDV theo dõi tỷ lệ % hoàn thành, khối lượng còn lại, cảnh báo tiến độ và nhật ký lũy kế hàng ngày.';
+                        : 'Quản lý phòng TKDV chỉ được xem số liệu lũy kế, tỷ lệ hoàn thành, khối lượng còn lại, cảnh báo tiến độ và báo cáo; không có quyền thêm, sửa, xóa hạng mục hoặc cập nhật tiến độ.';
             }
 
             const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
