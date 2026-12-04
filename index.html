@@ -121,6 +121,22 @@
             #bookingsCardsContainer, #approveCardsList { grid-template-columns: minmax(0, 1fr) !important; }
         }
 
+
+        /* Thu gọn bộ chọn xe của tài xế và lịch tháng của khách hàng */
+        #driverQuickVehicleCards > button { min-width: 0; }
+        #customerMonthlyCalendar #customerCalendarGrid > div { min-height: 42px !important; }
+        #customerCalendarDayDetails article { padding: .55rem !important; border-radius: .65rem !important; }
+        @media (max-width: 767px) {
+            #driverQuickVehicleCards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .45rem !important; }
+            #driverQuickVehicleCards > button { padding: .55rem !important; border-radius: .7rem !important; }
+            #customerMonthlyCalendar { padding: .55rem !important; gap: .45rem !important; }
+            #customerMonthlyCalendar #customerCalendarGrid { gap: 2px !important; }
+            #customerMonthlyCalendar #customerCalendarGrid button { min-height: 40px !important; padding: .2rem !important; }
+            #customerMonthlyCalendar #customerCalendarGrid button > div:first-child span:first-child { font-size: 10px !important; }
+            #customerMonthlyCalendar #customerCalendarGrid button > div:first-child span:last-child { font-size: 8px !important; }
+            #customerCalendarDayDetails article { padding: .5rem !important; }
+        }
+
         /* Giao diện điện thoại: giảm mật độ, ưu tiên thao tác chính */
         @media (max-width: 767px) {
             header > div:nth-child(2) { height: 3.5rem; }
@@ -779,7 +795,7 @@
                     <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra cứu nhanh</span>
                     <h2 class="font-display font-extrabold text-lg text-[#111827] mt-1">Chọn mã hiệu xe của bạn</h2>
                     <p class="text-xs text-slate-500 mt-1">Chọn đúng xe để xem toàn bộ lịch chạy đã được duyệt, sắp xếp từ ngày và giờ gần nhất.</p>
-                    <div id="driverQuickVehicleCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mt-4"></div>
+                    <div id="driverQuickVehicleCards" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mt-3"></div>
                 </div>
                 <div id="driverQuickSchedule" class="hidden space-y-4">
                     <div class="rounded-2xl bg-gradient-to-r from-[#9E1422] to-[#6E0D17] text-white p-4 sm:p-5 shadow-sm">
@@ -916,14 +932,14 @@
                 </div>
 
                 <!-- Lịch tháng cho Khách hàng / Quản lý yêu cầu của tôi: theo dõi đầy đủ các chuyến đã đăng ký -->
-                <div id="customerMonthlyCalendar" class="hidden mt-4 rounded-2xl border border-[#E5E7EB] bg-white p-3 sm:p-4 space-y-3">
+                <div id="customerMonthlyCalendar" class="hidden mt-3 rounded-xl border border-[#E5E7EB] bg-white p-2.5 sm:p-3 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div><div class="text-[10px] uppercase tracking-wider font-bold text-[#9E1422]">Theo dõi lịch đăng ký</div><h3 id="customerCalendarTitle" class="font-display text-lg font-extrabold text-[#111827]">Lịch tháng</h3></div>
-                        <div class="flex items-center gap-2"><button type="button" onclick="changeCustomerCalendarMonth(-1)" class="h-9 w-9 rounded-lg border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng trước">‹</button><button type="button" onclick="goCustomerCalendarToday()" class="px-3 h-9 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50">Hôm nay</button><button type="button" onclick="changeCustomerCalendarMonth(1)" class="h-9 w-9 rounded-lg border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng sau">›</button></div>
+                        <div><div class="text-[10px] uppercase tracking-wider font-bold text-[#9E1422]">Theo dõi lịch đăng ký</div><h3 id="customerCalendarTitle" class="font-display text-base font-extrabold text-[#111827]">Lịch tháng</h3></div>
+                        <div class="flex items-center gap-2"><button type="button" onclick="changeCustomerCalendarMonth(-1)" class="h-8 w-8 rounded-md border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng trước">‹</button><button type="button" onclick="goCustomerCalendarToday()" class="px-2.5 h-8 rounded-md border border-slate-200 text-[11px] font-bold hover:bg-slate-50">Hôm nay</button><button type="button" onclick="changeCustomerCalendarMonth(1)" class="h-8 w-8 rounded-md border border-slate-200 hover:bg-slate-50 font-bold" aria-label="Tháng sau">›</button></div>
                     </div>
-                    <div class="flex flex-wrap gap-3 text-[10px] font-bold text-slate-600"><span><i class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></i>Chờ duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1"></i>Đã duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-sky-600 mr-1"></i>Hoàn thành</span><span><i class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1"></i>Từ chối / Đã hủy</span></div>
-                    <div id="customerCalendarGrid" class="grid grid-cols-7 gap-1"></div>
-                    <div id="customerCalendarDayDetails" class="border-t border-slate-100 pt-3"></div>
+                    <div class="flex flex-wrap gap-x-2.5 gap-y-1 text-[9px] font-bold text-slate-500"><span><i class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></i>Chờ duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1"></i>Đã duyệt</span><span><i class="inline-block w-2 h-2 rounded-full bg-sky-600 mr-1"></i>Hoàn thành</span><span><i class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1"></i>Từ chối / Đã hủy</span></div>
+                    <div id="customerCalendarGrid" class="grid grid-cols-7 gap-0.5 sm:gap-1"></div>
+                    <div id="customerCalendarDayDetails" class="border-t border-slate-100 pt-2"></div>
                 </div>
 
                 <!-- Chỉ hiển thị lịch xe chạy dạng bảng cho tài xế và khách hàng -->
@@ -2898,11 +2914,11 @@
                     const selected = v.id === state.driverFilterVehicle;
                     const trips = state.bookings.filter(b => b.vehicleId === v.id && b.status === 'completed' && Number(b.completionRating) >= 1);
                     const avg = trips.length ? (trips.reduce((n,b)=>n+Number(b.completionRating),0)/trips.length).toFixed(1) : '—';
-                    return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-2xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-4 shadow-sm transition">
-                        <div class="flex items-start justify-between gap-2"><span class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Mã hiệu xe</span><i data-lucide="truck" class="w-5 h-5 text-[#9E1422]"></i></div>
-                        <div class="font-display font-extrabold text-lg text-[#111827] mt-1">${escapeHtml(v.name)}</div>
-                        <div class="text-xs font-bold text-slate-600 mt-1">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
-                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/80"><span class="text-[11px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-xs font-extrabold text-amber-600">★ ${avg}/10</span></div>
+                    return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-2.5 shadow-sm transition">
+                        <div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
+                        <div class="font-display font-extrabold text-sm text-[#111827] mt-0.5 leading-tight">${escapeHtml(v.name)}</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
                     </button>`;
                 }).join('');
                 lucide.createIcons({root:vehicleGrid});
@@ -3001,13 +3017,13 @@
             const statusColor = status => status==='pending'?'bg-amber-500':status==='approved'?'bg-emerald-600':status==='completed'?'bg-sky-600':'bg-rose-600';
             const weekday = ['T2','T3','T4','T5','T6','T7','CN'];
             let html = weekday.map(d=>`<div class="py-1 text-center text-[10px] font-extrabold text-slate-400">${d}</div>`).join('');
-            for(let i=0;i<offset;i++) html += '<div class="min-h-[62px] sm:min-h-[76px] rounded-lg bg-slate-50/60"></div>';
+            for(let i=0;i<offset;i++) html += '<div class="min-h-[42px] sm:min-h-[52px] rounded-lg bg-slate-50/60"></div>';
             for(let day=1;day<=days;day++) {
                 const date = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
                 const list = monthBookings.filter(b=>b.date===date && b.status!=='cancelled' && b.status!=='rejected');
                 const all = monthBookings.filter(b=>b.date===date);
                 const active = selected===date;
-                html += `<button type="button" onclick="selectCustomerCalendarDate('${date}')" class="min-w-0 min-h-[62px] sm:min-h-[76px] rounded-lg border p-1.5 text-left transition ${active?'border-[#9E1422] bg-rose-50 ring-1 ring-[#9E1422]/20':'border-slate-100 bg-white hover:border-slate-300'} ${date===today?'shadow-inner':''}"><div class="flex items-center justify-between"><span class="text-xs font-extrabold ${date===today?'text-[#9E1422]':'text-slate-700'}">${day}</span>${all.length?`<span class="text-[9px] font-bold text-slate-500">${all.length}</span>`:''}</div><div class="mt-1 flex flex-wrap gap-0.5">${list.slice(0,5).map(b=>`<i class="h-1.5 w-1.5 rounded-full ${statusColor(b.status)}"></i>`).join('')}</div><div class="mt-1 hidden sm:block text-[9px] leading-tight text-slate-500">${list.length?`${list.length} chuyến`:''}</div></button>`;
+                html += `<button type="button" onclick="selectCustomerCalendarDate('${date}')" class="min-w-0 min-h-[42px] sm:min-h-[52px] rounded-md border p-1 sm:p-1.5 text-left transition ${active?'border-[#9E1422] bg-rose-50 ring-1 ring-[#9E1422]/20':'border-slate-100 bg-white hover:border-slate-300'} ${date===today?'shadow-inner':''}"><div class="flex items-center justify-between"><span class="text-[11px] sm:text-xs font-extrabold ${date===today?'text-[#9E1422]':'text-slate-700'}">${day}</span>${all.length?`<span class="text-[9px] font-bold text-slate-500">${all.length}</span>`:''}</div><div class="mt-0.5 flex flex-wrap gap-0.5">${list.slice(0,5).map(b=>`<i class="h-1 w-1 rounded-full sm:h-1.5 sm:w-1.5 ${statusColor(b.status)}"></i>`).join('')}</div><div class="mt-1 hidden sm:block text-[9px] leading-tight text-slate-500">${list.length?`${list.length} chuyến`:''}</div></button>`;
             }
             document.getElementById('customerCalendarGrid').innerHTML = html;
             const dayTrips = bookings.filter(b=>b.date===selected).sort((a,b)=>Math.min(...(a.slots||[0]))-Math.min(...(b.slots||[0])));
