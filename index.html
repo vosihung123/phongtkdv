@@ -796,6 +796,10 @@
                     <h2 class="font-display font-extrabold text-lg text-[#111827] mt-1">Chọn mã hiệu xe của bạn</h2>
                     <p class="text-xs text-slate-500 mt-1">Chọn đúng xe để xem toàn bộ lịch chạy đã được duyệt, sắp xếp từ ngày và giờ gần nhất.</p>
                     <div id="driverQuickVehicleCards" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mt-3"></div>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-sm text-[#111827]">Danh sách lịch xe chưa chạy – tất cả xe</h3><p class="text-[11px] text-slate-500 mt-0.5">Hiển thị các chuyến đã được duyệt từ hôm nay, chưa đến giờ khởi hành.</p></div><span id="driverAllUpcomingCount" class="text-xs font-bold text-slate-500">0 chuyến</span></div>
+                        <div id="driverAllUpcomingList" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div>
+                    </div>
                 </div>
                 <div id="driverQuickSchedule" class="hidden space-y-4">
                     <div class="rounded-2xl bg-gradient-to-r from-[#9E1422] to-[#6E0D17] text-white p-4 sm:p-5 shadow-sm">
@@ -3117,6 +3121,23 @@
                 }).join('');
                 lucide.createIcons({root:vehicleGrid});
             }
+            // Lịch chưa khởi hành của tất cả xe, không phụ thuộc xe đang chọn.
+            const todayLocal = getLocalDateStr();
+            const nowGlobal = new Date();
+            const allNotStarted = state.bookings.filter(b => {
+                if (b.status !== 'approved' || !b.date || b.date < todayLocal) return false;
+                const firstIndex = Math.min(...(b.slots || [0]).map(x => typeof x === 'object' && x !== null ? Number(x.index) : Number(x)));
+                const firstSlot = TIME_SLOTS.find(x => x.index === firstIndex);
+                return Boolean(firstSlot && new Date(`${b.date}T${firstSlot.start}:00`) > nowGlobal);
+            }).sort((a,b) => a.date.localeCompare(b.date) || Math.min(...(a.slots||[0])) - Math.min(...(b.slots||[0])));
+            const globalList = document.getElementById('driverAllUpcomingList');
+            const globalCount = document.getElementById('driverAllUpcomingCount');
+            if (globalCount) globalCount.textContent = `${allNotStarted.length} chuyến`;
+            if (globalList) globalList.innerHTML = allNotStarted.length ? allNotStarted.map(b => {
+                const v = getVehicleById(b.vehicleId) || {};
+                return `<article class="rounded-xl border border-amber-200 bg-amber-50/70 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-xs text-[#9E1422]">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</b><span class="rounded-full bg-white px-2 py-1 text-[10px] font-extrabold text-amber-800">Chưa khởi hành</span></div><div class="mt-1 text-xs font-extrabold text-slate-900">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="mt-1 text-xs font-bold text-slate-700">${escapeHtml(v.name || 'Chưa phân xe')} • ${escapeHtml(v.plate || 'Chưa có biển số')}</div><div class="mt-1 text-[11px] text-slate-600">Tài xế: ${escapeHtml(v.driver || 'Chưa cập nhật')} • Người đặt: ${escapeHtml(b.requester || '—')}</div><div class="mt-1 text-[11px] text-slate-600">${escapeHtml(b.fromLocation || '—')} ⇄ ${escapeHtml(b.toLocation || '—')}</div></article>`;
+            }).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400">Không có lịch xe chưa chạy từ hôm nay.</div>';
+
             const vehicle = state.vehicles.find(v => v.id === state.driverFilterVehicle);
             const schedulePanel = document.getElementById('driverQuickSchedule');
             schedulePanel.classList.toggle('hidden', !vehicle);
@@ -3459,6 +3480,9 @@
                                         ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) ? `
                                             <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">Xóa yêu cầu</button>
+                                        ` : ''}
+                                        ${isSystemAdmin() && b.status === 'approved' ? `
+                                            <button type="button" onclick="adminCompleteBooking('${b.id}')" title="Admin xác nhận hoàn thành" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-[11px] transition cursor-pointer"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Hoàn thành</button>
                                         ` : ''}
                                         ${isSystemAdmin() ? `
                                             <button type="button" onclick="deleteBooking('${b.id}')" title="Admin xóa yêu cầu"
@@ -3894,6 +3918,23 @@
             renderAll();
             await pushStateToCloud();
             showToast('Đã xóa yêu cầu khỏi hệ thống.', 'info');
+        }
+
+        async function adminCompleteBooking(id) {
+            if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận hoàn thành chuyến.', 'error'); return; }
+            const booking = state.bookings.find(x => x.id === id);
+            if (!booking || booking.status !== 'approved') { showToast('Chỉ chuyến đã được duyệt mới có thể xác nhận hoàn thành.', 'error'); return; }
+            const vehicle = getVehicleById(booking.vehicleId) || {};
+            const code = booking.dispatchCode || booking.id;
+            if (!confirm(`Admin xác nhận chuyến ${code} – ${vehicle.name || 'phương tiện'} ngày ${formatDisplayDate(booking.date)} đã hoàn thành?`)) return;
+            booking.status = 'completed';
+            booking.completedAt = new Date().toISOString();
+            booking.completedBy = getActiveUser()?.name || 'Admin';
+            booking.completionConfirmedByAdmin = true;
+            addAuditLog('Admin xác nhận hoàn thành chuyến xe', `${code} • ${booking.requester || ''}`);
+            renderAll();
+            const saved = await pushStateToCloud();
+            showToast(saved ? 'Admin đã xác nhận hoàn thành chuyến xe.' : 'Đã cập nhật hoàn thành tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
         }
 
         function isTripTimeFinished(booking) {
