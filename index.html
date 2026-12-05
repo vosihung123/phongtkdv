@@ -1171,6 +1171,16 @@
               <p class="text-xs text-slate-500 mt-0.5">Chúc bạn một ngày làm việc hiệu quả.</p>
             </div>
           </div>
+          <div id="adminPendingCompletionPanel" class="bg-white rounded-2xl border-2 border-amber-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="shrink-0 rounded-xl bg-amber-100 text-amber-700 p-2"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+                <div><h3 class="font-display font-extrabold text-base text-[#111827]">Chuyến chờ xác nhận hoàn thành</h3><p class="text-[11px] text-slate-500 mt-0.5">Các chuyến đã duyệt và đã hết giờ theo lịch nhưng người đăng ký chưa xác nhận. Admin có thể xác nhận hoàn thành và chấm điểm thay.</p></div>
+              </div>
+              <span id="adminPendingCompletionCount" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0 chuyến</span>
+            </div>
+            <div id="adminPendingCompletionList" class="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-2"></div>
+          </div>
           <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5 shadow-sm">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div><span class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Quản trị toàn hệ thống</span><h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Theo dõi tác vụ &amp; tài khoản</h2><p class="text-xs text-slate-500 mt-1">Xem toàn bộ phiếu đăng ký, trạng thái xử lý, lịch sử thao tác và hỗ trợ đặt lại mật khẩu.</p></div>
@@ -1589,6 +1599,12 @@
                         <option value="">-- Chọn điểm đánh giá --</option>
                         <option value="10">10 – Xuất sắc</option><option value="9">9 – Rất tốt</option><option value="8">8 – Tốt</option><option value="7">7 – Khá tốt</option><option value="6">6 – Khá</option><option value="5">5 – Trung bình</option><option value="4">4 – Chưa tốt</option><option value="3">3 – Kém</option><option value="2">2 – Rất kém</option><option value="1">1 – Không hài lòng</option>
                     </select>
+                </div>
+                <div id="tripRatingAdminExtra" class="hidden space-y-3">
+                    <div id="tripRatingEarlyWarning" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-[11px] leading-relaxed text-amber-900"><b>Lưu ý:</b> chuyến này chưa kết thúc theo khung giờ đã đăng ký. Chỉ xác nhận khi chắc chắn chuyến đã chạy xong.</div>
+                    <div><label for="tripRatingAdminNote" class="block text-xs font-bold text-[#111827] mb-1">Ghi chú của Admin (không bắt buộc)</label>
+                        <textarea id="tripRatingAdminNote" rows="2" maxlength="300" placeholder="VD: Người đăng ký đã xác nhận qua điện thoại; xe về lúc 16:30..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></textarea>
+                    </div>
                 </div>
                 <div class="flex justify-end gap-2"><button type="button" onclick="closeTripRatingModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Để sau</button><button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Gửi đánh giá &amp; hoàn thành</button></div>
             </form>
@@ -3244,7 +3260,7 @@
             const dayTrips = bookings.filter(b=>b.date===selected).sort((a,b)=>Math.min(...(a.slots||[0]))-Math.min(...(b.slots||[0])));
             const detail = document.getElementById('customerCalendarDayDetails');
             const niceDate = selected ? formatDisplayDate(selected) : 'Ngày đã chọn';
-            detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}${b.status==='approved' && isOwnSupervisorBooking(b,getActiveUser()) && isTripTimeFinished(b)?`<button type="button" onclick="openTripRatingModal('${b.id}')" class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#9E1422] px-3 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#7f101b]"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Xác nhận hoàn thành &amp; đánh giá</button>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
+            detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}${b.status==='approved' && isSystemAdmin()?`<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Admin xác nhận hoàn thành</button>`:''}${b.status==='approved' && isOwnSupervisorBooking(b,getActiveUser()) && isTripTimeFinished(b)?`<button type="button" onclick="openTripRatingModal('${b.id}')" class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#9E1422] px-3 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#7f101b]"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Xác nhận hoàn thành &amp; đánh giá</button>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
             lucide.createIcons({ root: detail });
         }
 
@@ -3529,11 +3545,17 @@
                                 </td>
                                 <td class="px-3.5 py-3">
                                     ${renderStatusPill(b.status)}
-                                    ${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${b.completionRating}/10</div>` : ''}
+                                    ${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${Number(b.completionRating) || '—'}/10${b.completionConfirmedByAdmin ? ' • Admin xác nhận' : ''}</div>` : ''}
                                     ${b.status === 'rejected' ? `<div class="mt-1.5 max-w-[260px] whitespace-normal rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-2 text-[11px] leading-relaxed text-rose-800"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason || 'Quản lý phê duyệt chưa cung cấp lý do.')}</div>` : ''}
                                 </td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${isSystemAdmin() && b.status === 'approved' ? `
+                                            <button type="button" onclick="openAdminCompletionModal('${b.id}')" title="Admin xác nhận hoàn thành chuyến"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành
+                                            </button>
+                                        ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
                                             <button type="button" onclick="openTripRatingModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-display font-bold text-[11px] transition"><i data-lucide="star" class="w-3.5 h-3.5"></i> Hoàn thành &amp; đánh giá</button>
                                         ` : ''}
@@ -3837,7 +3859,10 @@
                                 </button>
                             ` : ''}
                             ${b.status === 'approved' ? `
-
+                                ${isSystemAdmin() ? `<button type="button" onclick="adminCompleteBooking('${b.id}')"
+                                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> Admin xác nhận hoàn thành
+                                </button>` : ''}
                                 <button type="button" onclick="openRejectModal('${b.id}')"
                                     class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
                                     Thu hồi
@@ -3920,21 +3945,40 @@
             showToast('Đã xóa yêu cầu khỏi hệ thống.', 'info');
         }
 
-        async function adminCompleteBooking(id) {
+        let tripRatingAdminMode = false;
+
+        // Admin hệ thống xác nhận hoàn thành cho mọi chuyến đã duyệt (kể cả chuyến ngoại lệ).
+        // Điểm đánh giá là bắt buộc vì thống kê giờ xe / điểm phục vụ chỉ tính chuyến có đánh giá.
+        function openAdminCompletionModal(bookingId) {
             if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận hoàn thành chuyến.', 'error'); return; }
-            const booking = state.bookings.find(x => x.id === id);
-            if (!booking || booking.status !== 'approved') { showToast('Chỉ chuyến đã được duyệt mới có thể xác nhận hoàn thành.', 'error'); return; }
-            const vehicle = getVehicleById(booking.vehicleId) || {};
-            const code = booking.dispatchCode || booking.id;
-            if (!confirm(`Admin xác nhận chuyến ${code} – ${vehicle.name || 'phương tiện'} ngày ${formatDisplayDate(booking.date)} đã hoàn thành?`)) return;
-            booking.status = 'completed';
-            booking.completedAt = new Date().toISOString();
-            booking.completedBy = getActiveUser()?.name || 'Admin';
-            booking.completionConfirmedByAdmin = true;
-            addAuditLog('Admin xác nhận hoàn thành chuyến xe', `${code} • ${booking.requester || ''}`);
-            renderAll();
-            const saved = await pushStateToCloud();
-            showToast(saved ? 'Admin đã xác nhận hoàn thành chuyến xe.' : 'Đã cập nhật hoàn thành tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+            const b = state.bookings.find(x => x.id === bookingId);
+            if (!b || b.status !== 'approved') {
+                showToast('Chỉ chuyến đã được duyệt mới có thể được Admin xác nhận hoàn thành.', 'error');
+                return;
+            }
+            const v = getVehicleById(b.vehicleId) || {};
+            const isException = b.isExceptionBooking === true;
+            const finished = isTripTimeFinished(b);
+            tripRatingAdminMode = true;
+            document.getElementById('tripRatingBookingId').value = bookingId;
+            document.getElementById('tripRatingScore').value = '';
+            document.getElementById('tripRatingAdminNote').value = '';
+            document.getElementById('tripRatingAdminExtra').classList.remove('hidden');
+            document.getElementById('tripRatingEarlyWarning').classList.toggle('hidden', finished);
+            document.querySelector('#tripRatingModal h3').textContent = isException ? 'Admin xác nhận & đánh giá chuyến ngoại lệ' : 'Admin xác nhận hoàn thành chuyến xe';
+            document.getElementById('tripRatingDescription').textContent = `${isException ? 'YÊU CẦU NGOẠI LỆ • ' : ''}${b.dispatchCode || b.id} • ${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} (${getSlotRangeText(b.slots)}) • Người đăng ký: ${b.requester || '—'} • ${b.project || ''}. Admin xác nhận chuyến đã hoàn thành thay người đăng ký và ghi nhận điểm đánh giá 1–10.`;
+            document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Lưu đánh giá & xác nhận hoàn thành';
+            document.getElementById('tripRatingModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        // Giữ tên cũ để tương thích với các nút/đoạn mã đang gọi.
+        function openAdminExceptionRatingModal(bookingId) { openAdminCompletionModal(bookingId); }
+        function adminCompleteBooking(id) { openAdminCompletionModal(id); }
+
+        function getTripsAwaitingAdminCompletion() {
+            return state.bookings
+                .filter(b => b && b.status === 'approved' && isTripTimeFinished(b))
+                .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
         }
 
         function isTripTimeFinished(booking) {
@@ -3953,6 +3997,10 @@
                 return;
             }
             const v = getVehicleById(b.vehicleId) || {};
+            tripRatingAdminMode = false;
+            document.getElementById('tripRatingAdminExtra').classList.add('hidden');
+            document.querySelector('#tripRatingModal h3').textContent = 'Xác nhận hoàn thành chuyến xe';
+            document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Gửi đánh giá & hoàn thành';
             document.getElementById('tripRatingBookingId').value = bookingId;
             document.getElementById('tripRatingScore').value = '';
             document.getElementById('tripRatingDescription').textContent = `${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} • ${b.project || ''}. Chuyến chỉ được tính hoàn thành và đưa vào thống kê sau khi gửi đánh giá.`;
@@ -3966,6 +4014,32 @@
             const score = Number(document.getElementById('tripRatingScore').value);
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
+            if (tripRatingAdminMode) {
+                if (!isSystemAdmin() || !b || b.status !== 'approved' || !Number.isInteger(score) || score < 1 || score > 10) {
+                    showToast('Không thể xác nhận hoàn thành. Vui lòng kiểm tra quyền Admin, trạng thái chuyến và điểm đánh giá.', 'error');
+                    return;
+                }
+                const note = (document.getElementById('tripRatingAdminNote').value || '').trim().slice(0, 300);
+                const early = !isTripTimeFinished(b);
+                const isException = b.isExceptionBooking === true;
+                b.status = 'completed';
+                b.completionRating = score;
+                b.completedAt = new Date().toISOString();
+                b.completedBy = user?.name || 'Admin';
+                b.completionConfirmedByAdmin = true;
+                b.completionRatedByAdmin = true;
+                b.completionRatingBy = user?.name || 'Admin';
+                if (note) b.completionAdminNote = note; else delete b.completionAdminNote;
+                if (early) b.completionConfirmedEarly = true;
+                addAuditLog(isException ? 'Admin xác nhận hoàn thành & đánh giá yêu cầu ngoại lệ' : 'Admin xác nhận hoàn thành chuyến xe',
+                    `${b.dispatchCode || b.id} • ${b.requester || ''} • Đánh giá ${score}/10${early ? ' • xác nhận trước giờ kết thúc' : ''}${note ? ' • Ghi chú: ' + note : ''}`);
+                tripRatingAdminMode = false;
+                closeTripRatingModal();
+                renderAll();
+                const saved = await pushStateToCloud();
+                showToast(saved ? `Admin đã xác nhận hoàn thành chuyến ${b.dispatchCode || ''} và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+                return;
+            }
             if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
                 showToast('Không thể hoàn thành chuyến. Vui lòng kiểm tra quyền và điểm đánh giá.', 'error');
                 return;
@@ -4001,6 +4075,8 @@
                     <div><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
                     ${b.rejectReason ? `<div class="text-rose-700"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason)}</div>` : ''}
                     ${b.cancelReason ? `<div class="text-amber-700"><strong>Lý do hủy:</strong> ${escapeHtml(b.cancelReason)}</div>` : ''}
+                    ${b.status === 'completed' ? `<div class="pt-1.5 mt-1.5 border-t border-[#E5E7EB] text-sky-800"><strong>Hoàn thành:</strong> ${b.completedAt ? escapeHtml(new Date(b.completedAt).toLocaleString('vi-VN')) : '—'} • bởi ${escapeHtml(b.completedBy || '—')}${b.completionConfirmedByAdmin ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px] font-bold">Admin xác nhận</span>' : ''}${b.completionConfirmedEarly ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Trước giờ kết thúc</span>' : ''}</div>` : ''}
+                    ${b.completionAdminNote ? `<div class="text-slate-700"><strong>Ghi chú Admin:</strong> ${escapeHtml(b.completionAdminNote)}</div>` : ''}
                 </div>
             `;
 
@@ -4019,6 +4095,9 @@
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) && isTripTimeFinished(b) ? `
                     <button type="button" onclick="closeDetailModal(); openTripRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Hoàn thành &amp; đánh giá</button>
+                ` : ''}
+                ${isSystemAdmin() && b.status === 'approved' ? `
+                    <button type="button" onclick="closeDetailModal(); openAdminCompletionModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 inline"></i> Admin xác nhận hoàn thành</button>
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) ? `
                     <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
@@ -4508,6 +4587,30 @@
             const status = document.getElementById('systemStatusFilter')?.value || 'all';
             return [...state.bookings].filter(b => (!from || b.date >= from) && (!to || b.date <= to) && (status === 'all' || b.status === status)).sort((a,b) => (b.date || '').localeCompare(a.date || '') || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
         }
+        function renderAdminPendingCompletionPanel() {
+            const list = document.getElementById('adminPendingCompletionList');
+            const countEl = document.getElementById('adminPendingCompletionCount');
+            if (!list || !countEl) return;
+            const trips = getTripsAwaitingAdminCompletion();
+            countEl.textContent = `${trips.length} chuyến`;
+            countEl.className = trips.length ? 'px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold' : 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+            list.innerHTML = trips.length ? trips.map(b => {
+                const v = getVehicleById(b.vehicleId) || {};
+                return `<article class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0 text-xs">
+                        <div class="font-display font-extrabold text-[#9E1422]">${escapeHtml(b.dispatchCode || b.id)}${b.isExceptionBooking === true ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px]">Ngoại lệ</span>' : ''}</div>
+                        <div class="font-bold text-[#111827] mt-0.5">${escapeHtml(formatDisplayDate(b.date))} • ${escapeHtml(getSlotRangeText(b.slots))}</div>
+                        <div class="text-slate-600 mt-0.5 truncate">${escapeHtml(v.name || '')} (${escapeHtml(v.plate || '')}) • ${escapeHtml(b.requester || '—')} • ${escapeHtml(b.project || '')}</div>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">Chi tiết</button>
+                        <button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành</button>
+                    </div>
+                </article>`;
+            }).join('') : '<div class="lg:col-span-2 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/50 p-4 text-center text-xs font-bold text-emerald-700">Không có chuyến nào đang chờ xác nhận hoàn thành.</div>';
+            lucide.createIcons();
+        }
+
         function renderSystemAdminTab() {
             if (!isSystemAdmin()) return;
             const body = document.getElementById('systemBookingsBody');
@@ -4517,8 +4620,9 @@
                 const v = getVehicleById(b.vehicleId), range = getSlotRangeText(b.slots);
                 const route = `${b.fromLocation || ''} → ${b.toLocation || ''}`;
                 const purpose = b.purpose || '';
-                return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}</td><td class="p-3"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button></td></tr>`;
+                return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">★ ${Number(b.completionRating) || '—'}/10${b.completionConfirmedByAdmin ? ' • Admin xác nhận' : ''}</div>` : ''}</td><td class="p-3"><div class="flex flex-wrap gap-1.5"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button>${b.status === 'approved' ? `<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Hoàn thành</button>` : ''}</div></td></tr>`;
             }).join('') : '<tr><td colspan="7" class="p-6 text-center text-slate-400">Không có phiếu phù hợp bộ lọc.</td></tr>';
+            renderAdminPendingCompletionPanel();
             const userBody = document.getElementById('systemUserManagementBody');
             if (userBody) {
                 const uQuery = (document.getElementById('sysUserSearchInput')?.value || '').trim().toLowerCase();
