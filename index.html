@@ -591,7 +591,7 @@
             </div>
 
             <!-- BẢNG MA TRẬN KHUNG GIỜ 30 PHÚT (07:00 - 17:00) CHO 6 XE -->
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+            <div id="timeMatrixCard" class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2">
@@ -2854,13 +2854,24 @@
             renderDailyTimeGrid();
             renderCalendarQuickApprove();
             updateHeroStats();
-            // Sau khi chọn ngày ở Bước 1, đưa khách hàng thẳng đến Bước 2 chọn giờ.
-            if (isCustomerBookingView()) {
-                requestAnimationFrame(() => {
-                    const matrix = document.getElementById('dailyGridBody')?.closest('.bg-white');
-                    if (matrix) matrix.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
+            // Sau khi chọn ngày ở Bước 1, tự cuộn xuống Bước 2 (chọn xe & khung giờ)
+            // cho mọi tài khoản được đăng ký xe (Khách hàng, Admin...), trừ Tài xế và Quản lý chỉ xem/duyệt.
+            scrollToTimeMatrix();
+        }
+
+        function scrollToTimeMatrix() {
+            const role = getActiveUser()?.role;
+            if (!role || role === 'driver' || role === 'manager') return;
+            if (document.getElementById('tabCalendar')?.classList.contains('hidden')) return;
+            // Chờ bảng giờ render xong rồi mới cuộn; trừ chiều cao thanh tiêu đề dính (sticky header).
+            setTimeout(() => {
+                const matrix = document.getElementById('timeMatrixCard');
+                if (!matrix) return;
+                const header = document.querySelector('header.sticky');
+                const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+                const top = matrix.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }, 80);
         }
 
 
