@@ -2578,6 +2578,8 @@
             }, 3400);
         }
 
+        function isVehicleReady(v) { return !v || !v.vehicleStatus || v.vehicleStatus === 'active'; }
+        function getVehicleUnavailableText(v) { return 'Không sẵn sàng điều động' + (v && v.unavailableReason ? ' — ' + v.unavailableReason : ''); }
         function getVehicleById(id) {
             return state.vehicles.find(v => v.id === id) || state.vehicles[0];
         }
@@ -2818,6 +2820,12 @@
                 return;
             }
 
+            const pickedVehicle = state.vehicles.find(x => x.id === vehicleId);
+            if (pickedVehicle && !isVehicleReady(pickedVehicle)) {
+                showToast(`${pickedVehicle.name} đang ${getVehicleUnavailableText(pickedVehicle).toLowerCase()}. Vui lòng chọn xe khác.`, 'error');
+                return;
+            }
+
             if (state.selection.vehicleId !== vehicleId) {
                 state.selection = { vehicleId, slots: [slotIndex] };
             } else {
@@ -3011,6 +3019,17 @@
                         `;
                     }
 
+                    // Xe không sẵn sàng điều động: không nhận đăng ký mới (các phiếu cũ vẫn hiển thị ở trên).
+                    if (!isVehicleReady(v)) {
+                        return `
+                            <td class="p-1 border-r border-[#E5E7EB] text-center">
+                                <div title="${escapeHtml(getVehicleUnavailableText(v))}" class="w-full h-11 rounded-lg bg-rose-50 border border-rose-200 text-rose-300 flex items-center justify-center">
+                                    <i data-lucide="ban" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </td>
+                        `;
+                    }
+
                     // Khung giờ đã bắt đầu/đã qua không còn là lựa chọn đăng ký.
                     // Vẫn giữ các ô đã có booking ở phía trên để xem lịch sử/điều phối.
                     if (isCustomerBookingView() && isSlotAlreadyStarted(state.selectedDate, slot)) {
@@ -3055,6 +3074,7 @@
                                 <span class="font-display text-[9px] md:text-[10px] font-bold px-1 py-0.5 rounded bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 truncate max-w-full md:max-w-[115px]">${escapeHtml(v.plate)}</span>
                                 <span class="text-[9px] md:text-[10px] text-slate-500 truncate max-w-full md:max-w-[85px]">${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</span>
                             </div>
+                            ${isVehicleReady(v) ? '' : `<div class="mt-1 text-[9px] md:text-[10px] font-bold text-rose-600" title="${escapeHtml(getVehicleUnavailableText(v))}">Không sẵn sàng</div>`}
                         </td>
                         ${cellsHtml}
                     </tr>
@@ -3187,6 +3207,7 @@
                         <div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
                         <div class="font-display font-extrabold text-sm text-[#111827] mt-0.5 leading-tight">${escapeHtml(v.name)}</div>
                         <div class="text-[10px] text-slate-500 mt-0.5 truncate">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
+                        ${isVehicleReady(v) ? '' : '<div class="mt-1 text-[10px] font-bold text-rose-600">Không sẵn sàng điều động</div>'}
                         ${notStartedCount > 0 ? `<div class="mt-2 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-extrabold text-white shadow-sm"><span class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-rose-700 px-1">${notStartedCount}</span> chuyến chưa chạy</div>` : `<div class="mt-2 text-[10px] font-semibold text-slate-400">Không có chuyến sắp chạy</div>`}
                         <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
                     </button>`;
@@ -4231,6 +4252,49 @@
             document.getElementById('addVehicleModal').classList.add('hidden');
         }
 
+        function fleetStatusPanelHtml(v) {
+            const ready = isVehicleReady(v);
+            const btn = (isReadyBtn) => {
+                const active = ready === isReadyBtn;
+                const on = isReadyBtn ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600';
+                const off = isReadyBtn ? 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-400';
+                return `<button type="button" onclick="setFleetVehicleReady('${v.id}', ${isReadyBtn})" aria-pressed="${active}" class="py-2 rounded-lg text-xs font-display font-bold border transition cursor-pointer ${active ? on : off}">${isReadyBtn ? 'Sẵn sàng' : 'Không sẵn sàng'}</button>`;
+            };
+            return `
+                <div class="rounded-xl border ${ready ? 'border-emerald-200 bg-emerald-50/60' : 'border-rose-200 bg-rose-50/60'} p-3 space-y-2">
+                    <div class="text-[11px] font-display font-extrabold uppercase tracking-wide text-slate-600">Trạng thái điều động</div>
+                    <div class="grid grid-cols-2 gap-2">${btn(true)}${btn(false)}</div>
+                    <input type="text" id="fleet-reason-${v.id}" value="${escapeHtml(v.unavailableReason || '')}" placeholder="Lý do không sẵn sàng (VD: bảo dưỡng, hỏng hóc...)"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs">
+                    ${ready ? '<p class="text-[10px] text-slate-500">Xe đang nhận đăng ký bình thường.</p>' : '<p class="text-[10px] text-rose-700">Xe đang bị chặn đăng ký mới. Các phiếu đã có vẫn giữ nguyên.</p>'}
+                </div>`;
+        }
+
+        async function setFleetVehicleReady(vehicleId, ready) {
+            if (!isFleetAdminUnlocked()) {
+                showToast('Chỉ tài khoản Admin mới được đổi trạng thái xe.', 'error');
+                return;
+            }
+            const v = state.vehicles.find(x => x.id === vehicleId);
+            if (!v) return;
+            const reasonEl = document.getElementById(`fleet-reason-${vehicleId}`);
+            const reason = ready ? '' : (reasonEl ? reasonEl.value.trim() : '');
+            if (!ready) {
+                const today = getLocalDateStr();
+                const upcoming = state.bookings.filter(b => b.vehicleId === vehicleId && b.date >= today && (b.status === 'pending' || b.status === 'approved')).length;
+                if (upcoming > 0 && !confirm(`${v.name} còn ${upcoming} phiếu chưa thực hiện. Đặt "Không sẵn sàng" sẽ chặn đăng ký mới nhưng không hủy các phiếu này. Tiếp tục?`)) return;
+            }
+            v.vehicleStatus = ready ? 'active' : (v.vehicleStatus === 'maintenance' ? 'maintenance' : 'inactive');
+            v.unavailableReason = reason;
+            v.statusUpdatedAt = new Date().toISOString();
+            if (!ready && state.selection.vehicleId === vehicleId) { state.selection = { vehicleId: '', slots: [] }; syncSelectionToFormUI(); }
+            addAuditLog(ready ? 'Xe sẵn sàng điều động' : 'Xe không sẵn sàng điều động', `${v.name} • ${v.plate}${reason ? ' • ' + reason : ''}`);
+            await pushStateToCloud();
+            renderAll();
+            renderFleetTab();
+            showToast(ready ? `${v.name} đã sẵn sàng điều động.` : `${v.name} đã chuyển sang không sẵn sàng điều động.`, ready ? 'success' : 'info');
+        }
+
         function renderFleetTab() {
             const lockScreen = document.getElementById('fleetLockScreen');
             const panel = document.getElementById('fleetDashboardPanel');
@@ -4258,7 +4322,7 @@
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-display font-extrabold text-base text-[#111827] truncate">${escapeHtml(v.name)}</h3>
-                                <span class="text-[11px] font-semibold text-emerald-700">Sẵn sàng điều động</span>
+                                ${isVehicleReady(v) ? '<span class="text-[11px] font-semibold text-emerald-700">Sẵn sàng điều động</span>' : '<span class="text-[11px] font-semibold text-rose-700">Không sẵn sàng điều động</span>'}
                             </div>
                         </div>
                         <button type="button" onclick="deleteFleetVehicle('${v.id}')" title="Xóa xe này khỏi danh mục"
@@ -4266,6 +4330,8 @@
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
+
+                    ${fleetStatusPanelHtml(v)}
 
                     <div class="space-y-2.5 text-xs">
                         <div>
@@ -4403,6 +4469,9 @@
             v.inspectionExpiry = document.getElementById(`fleet-inspection-${vehicleId}`).value;
             v.insuranceExpiry = document.getElementById(`fleet-insurance-${vehicleId}`).value;
             v.vehicleStatus = document.getElementById(`fleet-status-${vehicleId}`).value;
+            const reasonInput = document.getElementById(`fleet-reason-${vehicleId}`);
+            v.unavailableReason = isVehicleReady(v) ? '' : (reasonInput ? reasonInput.value.trim() : (v.unavailableReason || ''));
+            v.statusUpdatedAt = new Date().toISOString();
             v.documentNote = document.getElementById(`fleet-docnote-${vehicleId}`).value.trim();
 
             addAuditLog('Cập nhật thông tin đội xe', `${v.name} • ${v.plate}`);
@@ -5895,6 +5964,14 @@
                 const slots = [...state.selection.slots].sort((a, b) => a - b);
                 if (!vehicleId || slots.length === 0) {
                     showToast('Vui lòng chọn Ngày trên lịch và bấm chọn Xe + Khung giờ ở bảng chống trùng!', 'error');
+                    scrollToMatrix(); return;
+                }
+                const chosenVehicle = state.vehicles.find(x => x.id === vehicleId);
+                if (chosenVehicle && !isVehicleReady(chosenVehicle)) {
+                    state.selection = { vehicleId: '', slots: [] };
+                    syncSelectionToFormUI();
+                    renderDailyTimeGrid();
+                    showToast(`${chosenVehicle.name} hiện không sẵn sàng điều động. Vui lòng chọn xe khác.`, 'error');
                     scrollToMatrix(); return;
                 }
                 if (isCustomerBookingView() && (isBookingDateInPast(dateStr) || slots.some(i => isSlotAlreadyStarted(dateStr, TIME_SLOTS[i])))) {
