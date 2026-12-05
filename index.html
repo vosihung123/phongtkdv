@@ -458,6 +458,10 @@
                         <i data-lucide="hard-hat" class="w-4 h-4"></i>
                         <span>Tiến Độ Thi Công</span>
                     </button>
+                    <button type="button" id="navTabAdminRequests" onclick="switchMainTab('adminRequests')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Yêu Cầu Của Admin</span>
+                        <span id="adminRequestsPendingBadge" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white font-display text-[11px] font-extrabold">0</span>
+                    </button>
                     <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings" class="w-4 h-4"></i><span>Admin</span>
                     </button>
@@ -1276,6 +1280,33 @@
               <p class="text-xs text-slate-500 mt-1">Lịch sử thao tác được ghi nhận trên hệ thống.</p>
               <div id="systemAuditLogList" class="space-y-2 mt-3 max-h-[520px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB: QUẢN LÝ YÊU CẦU DO ADMIN TẠO                      -->
+        <!-- ===================================================== -->
+        <section id="tabAdminRequests" class="hidden space-y-5 animate-fade-up">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Quản lý yêu cầu của Admin</span>
+                <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Yêu cầu đặt xe do Admin tạo</h2>
+                <p class="text-xs text-slate-500 mt-1">Theo dõi trạng thái phê duyệt, hủy yêu cầu, xác nhận hoàn thành chuyến cho các phiếu đăng ký do tài khoản Admin tạo.</p>
+              </div>
+              <button type="button" onclick="switchMainTab('calendar'); document.getElementById('bookingFormCard')?.scrollIntoView({behavior:'smooth', block:'start'});" class="px-4 py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i> Tạo yêu cầu mới</button>
+            </div>
+            <div id="adminRequestsStatusStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="adminRequestsMonth" class="block text-xs font-bold mb-1">Tháng</label><input type="month" id="adminRequestsMonth" onchange="renderAdminRequestsTab()" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+              <div><label for="adminRequestsVehicle" class="block text-xs font-bold mb-1">Xe</label><select id="adminRequestsVehicle" onchange="renderAdminRequestsTab()" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả xe</option></select></div>
+              <div><label for="adminRequestsSearch" class="block text-xs font-bold mb-1">Tìm kiếm</label><input type="text" id="adminRequestsSearch" oninput="renderAdminRequestsTab()" placeholder="Mã phiếu, người sử dụng, dự án, địa điểm..." class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="adminRequestsResultCount" class="text-xs font-bold text-slate-500">0 yêu cầu</span>
+              <button type="button" onclick="resetAdminRequestsFilters()" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">Bỏ lọc</button>
+            </div>
+            <div id="adminRequestsList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
           </div>
         </section>
 
@@ -2631,7 +2662,7 @@
         function switchMainTab(tab) {
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
-            if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
+            if (role !== 'system_admin' && (tab === 'system' || tab === 'adminRequests')) tab = 'calendar';
             if (tab === 'fleet' && role !== 'system_admin') tab = role === 'driver' ? 'list' : 'calendar';
             if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'system'].includes(tab)) {
                 tab = role === 'driver' ? 'list' : 'calendar';
@@ -2648,7 +2679,8 @@
                 fleet: { sec: 'tabFleet', btn: 'navTabFleet' },
                 hours: { sec: 'tabHours', btn: 'navTabHours' },
                 progress: { sec: 'tabProgress', btn: 'navTabProgress' },
-                system: { sec: 'tabSystem', btn: 'navTabSystem' }
+                system: { sec: 'tabSystem', btn: 'navTabSystem' },
+                adminRequests: { sec: 'tabAdminRequests', btn: 'navTabAdminRequests' }
             };
             Object.keys(map).forEach(k => {
                 const isActive = k === tab;
@@ -2669,6 +2701,7 @@
             if (tab === 'hours') renderVehicleHoursTab();
             if (tab === 'progress') renderProgressTab();
             if (tab === 'system') renderSystemAdminTab();
+            if (tab === 'adminRequests') renderAdminRequestsTab();
             lucide.createIcons();
         }
 
@@ -3659,6 +3692,7 @@
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
             document.getElementById('navTabProgress').classList.toggle('hidden', !(systemAdmin || role === 'manager'));
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
+            document.getElementById('navTabAdminRequests').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : 'Lịch xe chạy';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
@@ -4132,7 +4166,8 @@
         function openSupervisorCancelModal(id) {
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
-            if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+            const adminOwn = canAdminCancelOwnRequest(b);
+            if (!b || (!adminOwn && (b.status !== 'pending' || !isOwnSupervisorBooking(b, user)))) {
                 showToast('Chỉ Khách hàng tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
                 return;
             }
@@ -4587,6 +4622,107 @@
             const status = document.getElementById('systemStatusFilter')?.value || 'all';
             return [...state.bookings].filter(b => (!from || b.date >= from) && (!to || b.date <= to) && (status === 'all' || b.status === status)).sort((a,b) => (b.date || '').localeCompare(a.date || '') || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
         }
+        // ---------- Quản lý yêu cầu do Admin tạo ----------
+        state.adminRequestsStatus = state.adminRequestsStatus || 'all';
+        function isAdminCreatedBooking(b) {
+            return Boolean(b && (b.createdByRole === 'system_admin' || b.isExceptionBooking === true));
+        }
+        function canAdminCancelOwnRequest(b) {
+            return Boolean(isSystemAdmin() && isAdminCreatedBooking(b) && (b.status === 'pending' || b.status === 'approved'));
+        }
+        function getAdminCreatedBookings() {
+            return state.bookings.filter(isAdminCreatedBooking);
+        }
+        function updateAdminRequestsBadge() {
+            const badge = document.getElementById('adminRequestsPendingBadge');
+            if (!badge) return;
+            const n = isSystemAdmin() ? getAdminCreatedBookings().filter(b => b.status === 'pending' || (b.status === 'approved' && isTripTimeFinished(b))).length : 0;
+            badge.textContent = n;
+            badge.classList.toggle('hidden', n === 0);
+        }
+        function setAdminRequestsStatus(key) { state.adminRequestsStatus = key; renderAdminRequestsTab(); }
+        function resetAdminRequestsFilters() {
+            state.adminRequestsStatus = 'all';
+            ['adminRequestsMonth', 'adminRequestsSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            const vSel = document.getElementById('adminRequestsVehicle'); if (vSel) vSel.value = 'all';
+            renderAdminRequestsTab();
+        }
+        function renderAdminRequestsTab() {
+            if (!isSystemAdmin()) return;
+            const listEl = document.getElementById('adminRequestsList');
+            if (!listEl) return;
+            const vSel = document.getElementById('adminRequestsVehicle');
+            if (vSel) {
+                const cur = vSel.value || 'all';
+                vSel.innerHTML = '<option value="all">Tất cả xe</option>' + state.vehicles.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name || '')} (${escapeHtml(v.plate || '')})</option>`).join('');
+                vSel.value = [...vSel.options].some(o => o.value === cur) ? cur : 'all';
+            }
+            const month = document.getElementById('adminRequestsMonth')?.value || '';
+            const vehicle = vSel?.value || 'all';
+            const q = (document.getElementById('adminRequestsSearch')?.value || '').trim().toLowerCase();
+            const scoped = getAdminCreatedBookings().filter(b => {
+                if (month && !(b.date || '').startsWith(month)) return false;
+                if (vehicle !== 'all' && b.vehicleId !== vehicle) return false;
+                if (q) {
+                    const v = getVehicleById(b.vehicleId) || {};
+                    const hay = `${b.dispatchCode || ''} ${b.requester || ''} ${b.requesterPhone || ''} ${b.project || ''} ${b.fromLocation || ''} ${b.toLocation || ''} ${b.purpose || ''} ${v.name || ''} ${v.plate || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+            const cnt = k => k === 'all' ? scoped.length : scoped.filter(b => b.status === k).length;
+            const cur = state.adminRequestsStatus || 'all';
+            const items = [
+                { key: 'all', label: 'Tất cả yêu cầu', on: 'bg-[#111827] text-white border-[#111827]', off: 'bg-[#F8F7F5] text-[#111827] border-[#E5E7EB] hover:border-[#111827]/40' },
+                { key: 'pending', label: 'Đang xử lý', on: 'bg-amber-600 text-white border-amber-600', off: 'bg-amber-50/70 text-amber-900 border-amber-200 hover:border-amber-400' },
+                { key: 'approved', label: 'Đã duyệt / Chờ hoàn thành', on: 'bg-emerald-700 text-white border-emerald-700', off: 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:border-emerald-400' },
+                { key: 'completed', label: 'Đã hoàn thành', on: 'bg-sky-700 text-white border-sky-700', off: 'bg-sky-50 text-sky-900 border-sky-200 hover:border-sky-400' },
+                { key: 'cancelled', label: 'Đã hủy', on: 'bg-slate-700 text-white border-slate-700', off: 'bg-slate-100/80 text-slate-700 border-slate-300 hover:border-slate-400' },
+                { key: 'rejected', label: 'Từ chối', on: 'bg-[#9E1422] text-white border-[#9E1422]', off: 'bg-[#FDF2F3] text-[#9E1422] border-[#9E1422]/25 hover:border-[#9E1422]' }
+            ];
+            document.getElementById('adminRequestsStatusStrip').innerHTML = items.map(it => `
+                <button type="button" onclick="setAdminRequestsStatus('${it.key}')" class="px-3 py-2.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2 ${cur === it.key ? it.on + ' shadow-xs' : it.off}">
+                    <span class="text-xs font-bold leading-tight">${it.label}</span>
+                    <span class="px-2 py-0.5 rounded-md font-display font-extrabold text-xs ${cur === it.key ? 'bg-white/25 text-white' : 'bg-white text-slate-700 border border-slate-200'}">${cnt(it.key)}</span>
+                </button>`).join('');
+            const list = scoped
+                .filter(b => cur === 'all' || b.status === cur)
+                .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Math.min(...(b.slots || [0])) - Math.min(...(a.slots || [0])));
+            document.getElementById('adminRequestsResultCount').textContent = `${list.length} yêu cầu`;
+            listEl.innerHTML = list.length ? list.map(b => {
+                const v = getVehicleById(b.vehicleId) || {};
+                const ended = b.status === 'approved' && isTripTimeFinished(b);
+                return `<article class="rounded-2xl border ${ended ? 'border-amber-300 bg-amber-50/40' : 'border-[#E5E7EB] bg-white'} p-4 shadow-2xs flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-sm text-[#9E1422]">${escapeHtml(b.dispatchCode || b.id)}${b.isExceptionBooking === true ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px] align-middle">Ngoại lệ</span>' : ''}</div>
+                            <div class="mt-1 text-sm font-extrabold text-[#111827]">${escapeHtml(formatDisplayDate(b.date))} <span class="text-[#9E1422]">• ${escapeHtml(getSlotRangeText(b.slots))}</span></div>
+                        </div>
+                        <div class="shrink-0 text-right">${renderStatusPill(b.status)}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-3 text-[11px] leading-5 text-slate-700 space-y-0.5">
+                        <div><b>Xe:</b> ${escapeHtml(v.name || '—')} (${escapeHtml(v.plate || '')}) • TX: ${escapeHtml(v.driver || '—')}</div>
+                        <div><b>Người sử dụng:</b> ${escapeHtml(b.requester || '—')}${b.requesterPhone ? ' • ' + escapeHtml(b.requesterPhone) : ''}</div>
+                        <div><b>Dự án:</b> ${escapeHtml(b.project || '—')}</div>
+                        <div><b>Hành trình:</b> ${escapeHtml(b.fromLocation || '')} ⇄ ${escapeHtml(b.toLocation || '')}</div>
+                        ${b.purpose ? `<div class="line-clamp-2"><b>Mục đích:</b> ${escapeHtml(b.purpose)}</div>` : ''}
+                    </div>
+                    ${ended ? '<div class="text-[11px] font-bold text-amber-800">⚠ Chuyến đã kết thúc theo lịch – chờ xác nhận hoàn thành.</div>' : ''}
+                    ${b.status === 'completed' ? `<div class="text-[11px] font-bold text-sky-700">★ Đánh giá ${Number(b.completionRating) || '—'}/10${b.completionAdminNote ? ' • ' + escapeHtml(b.completionAdminNote) : ''}</div>` : ''}
+                    ${b.status === 'rejected' ? `<div class="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-2 text-[11px] text-rose-800"><b>Lý do từ chối:</b> ${escapeHtml(b.rejectReason || 'Không có lý do.')}</div>` : ''}
+                    ${b.status === 'cancelled' && b.cancelReason ? `<div class="rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-2 text-[11px] text-slate-700"><b>Lý do hủy:</b> ${escapeHtml(b.cancelReason)}</div>` : ''}
+                    <div class="flex flex-wrap justify-end gap-1.5 pt-2 border-t border-[#E5E7EB]">
+                        <button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">Chi tiết</button>
+                        ${b.status === 'approved' ? `<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành</button>` : ''}
+                        ${canAdminCancelOwnRequest(b) ? `<button type="button" onclick="openSupervisorCancelModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-[11px] font-bold transition"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy yêu cầu</button>` : ''}
+                        <button type="button" onclick="deleteBooking('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 text-[11px] font-bold transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa</button>
+                    </div>
+                </article>`;
+            }).join('') : `<div class="lg:col-span-2 rounded-xl border border-dashed border-slate-300 bg-[#F8F7F5] p-6 text-center text-sm text-slate-500">${getAdminCreatedBookings().length ? 'Không có yêu cầu phù hợp bộ lọc.' : 'Admin chưa tạo yêu cầu đặt xe nào. Bấm “Tạo yêu cầu mới” để đăng ký.'}</div>`;
+            updateAdminRequestsBadge();
+            lucide.createIcons();
+        }
+
         function renderAdminPendingCompletionPanel() {
             const list = document.getElementById('adminPendingCompletionList');
             const countEl = document.getElementById('adminPendingCompletionCount');
@@ -4913,6 +5049,8 @@
             if (!document.getElementById('tabHours').classList.contains('hidden')) renderVehicleHoursTab();
             if (!document.getElementById('tabProgress').classList.contains('hidden')) renderProgressTab();
             if (!document.getElementById('tabSystem').classList.contains('hidden')) renderSystemAdminTab();
+            if (!document.getElementById('tabAdminRequests').classList.contains('hidden')) renderAdminRequestsTab();
+            updateAdminRequestsBadge();
             lucide.createIcons();
         }
 
@@ -5939,7 +6077,8 @@
                 const id = state.activeSupervisorCancelId;
                 const b = state.bookings.find(x => x.id === id);
                 const user = getActiveUser();
-                if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+                const adminOwnCancel = canAdminCancelOwnRequest(b);
+                if (!b || (!adminOwnCancel && (b.status !== 'pending' || !isOwnSupervisorBooking(b, user)))) {
                     showToast('Không thể hủy phiếu này (có thể phiếu đã được duyệt hoặc không thuộc quyền của bạn).', 'error');
                     closeSupervisorCancelModal();
                     return;
@@ -5951,9 +6090,9 @@
                 }
                 b.status = 'cancelled';
                 b.cancelledAt = new Date().toISOString();
-                b.cancelledBy = user.name || 'Khách hàng';
+                b.cancelledBy = user.name || (adminOwnCancel ? 'Admin' : 'Khách hàng');
                 b.cancelReason = reason;
-                addAuditLog('Khách hàng hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
+                addAuditLog(adminOwnCancel ? 'Admin hủy yêu cầu do Admin tạo' : 'Khách hàng hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
                 closeSupervisorCancelModal();
                 closeDetailModal();
                 renderAll();
