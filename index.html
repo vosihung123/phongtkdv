@@ -1326,6 +1326,33 @@
         <!-- TAB 5: CẬP NHẬT & BÁO CÁO TIẾN ĐỘ THI CÔNG            -->
         <!-- ===================================================== -->
         <section id="tabProgress" class="hidden space-y-5 animate-fade-up">
+          <!-- Bộ chọn dự án dành riêng cho Admin -->
+          <div id="progressProjectChooser" class="hidden space-y-4 animate-fade-up">
+            <div class="text-center py-3">
+              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-[#9E1422]">Phân hệ quản trị thi công</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827] mt-2">Chọn dự án để xem báo cáo</h2>
+              <p class="text-sm text-slate-500 mt-2">Vui lòng chọn một dự án. Báo cáo và dữ liệu cập nhật sẽ được lọc riêng theo dự án đã chọn.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              <button type="button" onclick="selectConstructionProject('Đà Nẵng')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="building-2" class="w-7 h-7"></i></div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Đà Nẵng</div>
+                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Đà Nẵng.</p>
+                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+              <button type="button" onclick="selectConstructionProject('Phú Quốc')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="palmtree" class="w-7 h-7"></i></div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Phú Quốc</div>
+                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Phú Quốc.</p>
+                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+            </div>
+          </div>
+          <div id="progressReportContent" class="hidden space-y-5">
+            <div id="progressProjectToolbar" class="flex items-center justify-between gap-3">
+              <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dự án đang xem</span><div id="progressSelectedProjectLabel" class="font-display font-extrabold text-lg text-[#9E1422]">—</div></div>
+              <button type="button" id="btnChangeProgressProject" onclick="backToConstructionProjects()" class="shrink-0 px-3 py-2 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#9E1422] text-xs font-bold text-[#9E1422]">← Chọn dự án khác</button>
+            </div>
           <!-- Header & Tổng quan chỉ số -->
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1487,6 +1514,7 @@
               </div>
               <div id="progressDailyHistoryList" class="space-y-2 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
+          </div>
           </div>
         </section>
     </main>
@@ -5175,6 +5203,12 @@
             document.getElementById('progEditId').value = '';
             document.getElementById('progInitialDoneWrap').classList.remove('hidden');
             document.getElementById('progInitDoneInput').value = '0';
+            const projectInput = document.getElementById('progProjectInput');
+            if (projectInput && selectedConstructionProject) {
+                projectInput.value = selectedConstructionProject;
+                projectInput.readOnly = true;
+                projectInput.classList.add('opacity-70');
+            }
             document.getElementById('progressItemModal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -5188,6 +5222,8 @@
             document.getElementById('progNameInput').value = item.name || '';
             document.getElementById('progAssigneeInput').value = item.assignee || '';
             document.getElementById('progProjectInput').value = item.project || '';
+            document.getElementById('progProjectInput').readOnly = false;
+            document.getElementById('progProjectInput').classList.remove('opacity-70');
             document.getElementById('progDeadlineInput').value = item.deadline || '';
             document.getElementById('progPlanQtyInput').value = item.planQty ?? '';
             document.getElementById('progUnitInput').value = item.unit || '';
@@ -5334,6 +5370,35 @@
             showToast('Đã xóa hạng mục tiến độ thi công.', 'info');
         }
 
+        let selectedConstructionProject = '';
+
+        function selectConstructionProject(project) {
+            if (!isSystemAdmin() || !['Đà Nẵng', 'Phú Quốc'].includes(project)) return;
+            selectedConstructionProject = project;
+            const search = document.getElementById('progressSearchInput');
+            if (search) search.value = '';
+            const status = document.getElementById('progressStatusFilter');
+            if (status) status.value = 'all';
+            const projectLabel = document.getElementById('progressSelectedProjectLabel');
+            if (projectLabel) projectLabel.textContent = project;
+            const chooser = document.getElementById('progressProjectChooser');
+            const report = document.getElementById('progressReportContent');
+            if (chooser) chooser.classList.add('hidden');
+            if (report) report.classList.remove('hidden');
+            renderProgressTab();
+            lucide.createIcons();
+        }
+
+        function backToConstructionProjects() {
+            if (!isSystemAdmin()) return;
+            selectedConstructionProject = '';
+            const chooser = document.getElementById('progressProjectChooser');
+            const report = document.getElementById('progressReportContent');
+            if (report) report.classList.add('hidden');
+            if (chooser) chooser.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
         function renderProgressTab() {
             const activeUser = getActiveUser();
             const role = activeUser?.role;
@@ -5341,6 +5406,25 @@
 
             const canEdit = isSystemAdmin();
             const isSup = role === 'supervisor';
+            const projectChooser = document.getElementById('progressProjectChooser');
+            const reportContent = document.getElementById('progressReportContent');
+            if (canEdit && !selectedConstructionProject) {
+                if (projectChooser) projectChooser.classList.remove('hidden');
+                if (reportContent) reportContent.classList.add('hidden');
+                return;
+            }
+            if (canEdit) {
+                if (projectChooser) projectChooser.classList.add('hidden');
+                if (reportContent) reportContent.classList.remove('hidden');
+                const selectedLabel = document.getElementById('progressSelectedProjectLabel');
+                if (selectedLabel) selectedLabel.textContent = selectedConstructionProject;
+            } else if (reportContent) {
+                reportContent.classList.remove('hidden');
+            }
+            const projectToolbar = document.getElementById('progressProjectToolbar');
+            if (projectToolbar) projectToolbar.classList.toggle('hidden', !canEdit);
+            const changeProjectBtn = document.getElementById('btnChangeProgressProject');
+            if (changeProjectBtn) changeProjectBtn.classList.toggle('hidden', !canEdit);
             const addBtn = document.getElementById('btnAddProgressItem');
             if (addBtn) addBtn.classList.toggle('hidden', !canEdit);
 
@@ -5376,17 +5460,34 @@
             if (projSel) {
                 const curProj = projSel.value || 'all';
                 const projects = Array.from(new Set(items.map(i => (i.project || '').trim()).filter(Boolean)));
-                projSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-                projSel.value = projects.includes(curProj) ? curProj : 'all';
+                if (canEdit) {
+                    projSel.innerHTML = `<option value="${escapeHtml(selectedConstructionProject)}">${escapeHtml(selectedConstructionProject)}</option>`;
+                    projSel.value = selectedConstructionProject;
+                    const filterWrap = projSel.parentElement;
+                    if (filterWrap) filterWrap.classList.add('hidden');
+                } else {
+                    projSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+                    projSel.value = projects.includes(curProj) ? curProj : 'all';
+                    const filterWrap = projSel.parentElement;
+                    if (filterWrap) filterWrap.classList.remove('hidden');
+                }
             }
 
-            const projFilter = projSel?.value || 'all';
+            const projFilter = canEdit ? selectedConstructionProject : (projSel?.value || 'all');
             const statusFilter = document.getElementById('progressStatusFilter')?.value || 'all';
             const searchQ = (document.getElementById('progressSearchInput')?.value || '').trim().toLowerCase();
 
             const filtered = items.filter(it => {
                 const m = calcProgressMetrics(it);
-                if (projFilter !== 'all' && (it.project || '').trim() !== projFilter) return false;
+                if (projFilter !== 'all') {
+                    const normalizeProject = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                    const itemProject = normalizeProject(it.project);
+                    const selectedProjectKey = normalizeProject(projFilter);
+                    if (canEdit) {
+                        const aliases = projFilter === 'Đà Nẵng' ? ['da nang', 'danang'] : ['phu quoc', 'phuquoc'];
+                        if (!aliases.some(alias => itemProject.includes(alias))) return false;
+                    } else if ((it.project || '').trim() !== projFilter) return false;
+                }
                 if (statusFilter === 'completed' && m.rawPct < 100) return false;
                 if (statusFilter === 'in_progress' && m.rawPct >= 100) return false;
                 if (statusFilter === 'overdue' && !m.isOverdue) return false;
@@ -5852,7 +5953,14 @@
                 showToast('Không tải được thư viện Excel. Vui lòng kiểm tra kết nối mạng.', 'error');
                 return;
             }
-            const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+            let items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+            if (isSystemAdmin() && selectedConstructionProject) {
+                const aliases = selectedConstructionProject === 'Đà Nẵng' ? ['da nang', 'danang'] : ['phu quoc', 'phuquoc'];
+                items = items.filter(it => {
+                    const project = String(it.project || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                    return aliases.some(alias => project.includes(alias));
+                });
+            }
             if (!items.length) {
                 showToast('Chưa có dữ liệu tiến độ thi công để xuất báo cáo.', 'warning');
                 return;
