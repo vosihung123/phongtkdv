@@ -268,100 +268,367 @@
             background: #EDE9FE;
             border-color: #7C3AED;
         }
-        /* LOGIN REFRESH v2: tone sáng, tươi — xanh ngọc / xanh trời / vàng chanh */
+        /* LOGIN NOEL: tone Giáng sinh — xanh thông / đỏ / vàng kim / tuyết trắng */
         #accessGate {
             background:
-              radial-gradient(circle at 10% 14%, rgba(253,224,71,.55), transparent 30%),
-              radial-gradient(circle at 90% 12%, rgba(56,189,248,.42), transparent 30%),
-              radial-gradient(circle at 84% 90%, rgba(52,211,153,.45), transparent 34%),
-              radial-gradient(circle at 8% 88%, rgba(125,211,252,.40), transparent 30%),
-              linear-gradient(135deg, #f0fdf4 0%, #ecfeff 45%, #fefce8 100%) !important;
+              radial-gradient(circle at 12% 12%, rgba(200,16,46,.38), transparent 32%),
+              radial-gradient(circle at 90% 10%, rgba(245,197,66,.22), transparent 30%),
+              radial-gradient(circle at 88% 92%, rgba(200,16,46,.30), transparent 34%),
+              radial-gradient(circle at 6% 90%, rgba(245,197,66,.16), transparent 30%),
+              linear-gradient(160deg, #0b3d2e 0%, #0f5132 48%, #072b20 100%) !important;
         }
-        #accessGate::before, #accessGate::after {
-            content:""; position:fixed; border-radius:9999px; pointer-events:none;
+        /* Lớp tuyết rơi */
+        #accessGate::before {
+            content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+            background-image:
+              radial-gradient(3px 3px at 20px 30px, #fff 60%, transparent 61%),
+              radial-gradient(2px 2px at 90px 110px, rgba(255,255,255,.9) 60%, transparent 61%),
+              radial-gradient(4px 4px at 160px 60px, rgba(255,255,255,.95) 60%, transparent 61%),
+              radial-gradient(2px 2px at 230px 150px, #fff 60%, transparent 61%),
+              radial-gradient(3px 3px at 300px 20px, rgba(255,255,255,.85) 60%, transparent 61%),
+              radial-gradient(2px 2px at 55px 190px, rgba(255,255,255,.9) 60%, transparent 61%),
+              radial-gradient(3px 3px at 260px 220px, #fff 60%, transparent 61%);
+            background-size: 340px 260px;
+            animation: noelSnowA 14s linear infinite;
         }
-        #accessGate::before { width:340px;height:340px;top:-120px;right:8%;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.22); }
-        #accessGate::after { width:260px;height:260px;bottom:-100px;left:5%;background:rgba(14,165,233,.10);border:1px solid rgba(14,165,233,.22); }
+        /* Dây đèn nhấp nháy phía trên */
+        #accessGate::after {
+            content:""; position:fixed; left:0; right:0; top:0; height:34px; pointer-events:none; z-index:2;
+            background:
+              radial-gradient(circle at 12px 18px, #ff3b4f 0 5px, transparent 6px) 0 0 / 120px 34px repeat-x,
+              radial-gradient(circle at 42px 22px, #f5c542 0 5px, transparent 6px) 0 0 / 120px 34px repeat-x,
+              radial-gradient(circle at 72px 18px, #34d399 0 5px, transparent 6px) 0 0 / 120px 34px repeat-x,
+              radial-gradient(circle at 102px 22px, #fff7d6 0 5px, transparent 6px) 0 0 / 120px 34px repeat-x,
+              radial-gradient(ellipse 60px 14px at 30px 2px, transparent 12px, rgba(245,197,66,.0) 13px) 0 0 / 60px 34px repeat-x;
+            filter: drop-shadow(0 0 5px rgba(255,220,120,.85));
+            animation: noelTwinkle 2.4s ease-in-out infinite;
+            border-top: 2px solid rgba(20,20,20,.55);
+        }
+        @keyframes noelSnowA { from { background-position: 0 0; } to { background-position: 60px 260px; } }
+        @keyframes noelTwinkle { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+        #accessGate > div { position:relative; z-index:1; }
         #accessGate > div > div { position:relative; z-index:1; }
         #accessGate > div > div > .text-center:first-child {
             padding:26px 24px 22px; margin-bottom:22px; border-radius:28px;
-            background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.70));
-            border:1px solid rgba(255,255,255,.95); box-shadow:0 18px 45px rgba(16,185,129,.16), 0 4px 14px rgba(14,165,233,.10);
-            backdrop-filter:blur(12px);
+            background:linear-gradient(135deg,rgba(255,252,245,.97),rgba(255,247,235,.88));
+            border:2px solid rgba(245,197,66,.85);
+            box-shadow:0 18px 45px rgba(0,0,0,.35), 0 0 0 5px rgba(200,16,46,.35);
+            backdrop-filter:blur(10px);
         }
         #accessGate > div > div > .text-center:first-child > div:first-child {
             width:82px;height:82px;border-radius:24px;
-            background:linear-gradient(145deg,#ffffff,#d1fae5 60%,#a7f3d0) !important;
-            border:2px solid #6ee7b7;
-            box-shadow:0 12px 28px rgba(16,185,129,.28), inset 0 1px 0 rgba(255,255,255,.9);
+            background:linear-gradient(145deg,#c8102e,#9e1422) !important;
+            border:3px solid #f5c542;
+            box-shadow:0 12px 28px rgba(158,20,34,.40), inset 0 1px 0 rgba(255,255,255,.35);
         }
-        #accessGate > div > div > .text-center:first-child > div:first-child svg { filter:drop-shadow(0 3px 3px rgba(5,80,60,.18)); }
-        #accessGate > div > div > .text-center:first-child > div:nth-child(2) { color:#059669 !important; text-shadow:none; }
-        #accessGate h1 { color:#0f3d33 !important; text-shadow:none; letter-spacing:.015em; }
+        #accessGate > div > div > .text-center:first-child > div:first-child svg { filter:drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+        #accessGate > div > div > .text-center:first-child > div:nth-child(2) { color:#0f5132 !important; text-shadow:none; }
+        #accessGate h1 { color:#9e1422 !important; text-shadow:none; letter-spacing:.015em; }
         #accessGate > div > div > .text-center:first-child p { color:#475569 !important; }
         #accessRolePicker { gap:16px !important; }
         #accessRolePicker > button {
-            min-height:178px; padding:22px !important; border:1px solid rgba(255,255,255,.9) !important;
-            border-radius:22px !important; box-shadow:0 12px 28px rgba(14,116,144,.14), inset 0 1px 0 rgba(255,255,255,.8) !important;
+            min-height:178px; padding:22px !important; border:2px solid rgba(245,197,66,.75) !important;
+            border-radius:22px !important; box-shadow:0 12px 28px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.8) !important;
             transition:transform .22s ease,box-shadow .22s ease,filter .22s ease !important;
-            backdrop-filter:blur(8px); position:relative; overflow:hidden;
+            position:relative; overflow:hidden;
         }
         #accessRolePicker > button::after { content:"";position:absolute;width:120px;height:120px;right:-42px;top:-48px;border-radius:50%;background:rgba(255,255,255,.55); }
-        #accessRolePicker > button:hover { transform:translateY(-7px) scale(1.015) !important;box-shadow:0 20px 38px rgba(14,116,144,.24) !important;filter:saturate(1.12); }
-        #accessRolePicker > button:nth-child(1) { background:linear-gradient(145deg,#f0f9ff,#bae6fd 55%,#e0f2fe) !important;border-color:#7dd3fc !important; }
-        #accessRolePicker > button:nth-child(2) { background:linear-gradient(145deg,#f0fdf4,#bbf7d0 55%,#dcfce7) !important;border-color:#86efac !important; }
-        #accessRolePicker > button:nth-child(3) { background:linear-gradient(145deg,#fefce8,#fde68a 55%,#fef9c3) !important;border-color:#fde047 !important; }
-        #accessRolePicker > button:nth-child(4) { background:linear-gradient(145deg,#fff1f2,#fecaca 55%,#fee2e2) !important;border-color:#f87171 !important; }
-        #accessRolePicker > button > div > div:first-child { width:58px !important;height:58px !important;border-radius:18px !important;box-shadow:0 7px 16px rgba(15,23,42,.10); }
-        #accessRolePicker > button > div > div:nth-child(2) { color:#0f2a3d !important; }
-        #accessRolePicker > button > span { color:#047857 !important;font-weight:800; }
+        #accessRolePicker > button:hover { transform:translateY(-7px) scale(1.015) !important;box-shadow:0 20px 38px rgba(0,0,0,.42), 0 0 0 3px rgba(245,197,66,.55) !important;filter:saturate(1.1); }
+        #accessRolePicker > button:nth-child(1) { background:linear-gradient(145deg,#fff5f5,#fecdd3 55%,#ffe4e6) !important; }
+        #accessRolePicker > button:nth-child(2) { background:linear-gradient(145deg,#f0fdf4,#a7f3c0 55%,#d1fae5) !important; }
+        #accessRolePicker > button:nth-child(3) { background:linear-gradient(145deg,#fffbeb,#fde68a 55%,#fef3c7) !important; }
+        #accessRolePicker > button:nth-child(4) { background:linear-gradient(145deg,#ffffff,#e2e8f0 55%,#f1f5f9) !important; }
+        #accessRolePicker > button:nth-child(1) > div > div:first-child { background:#c8102e !important;color:#fff !important; }
+        #accessRolePicker > button:nth-child(2) > div > div:first-child { background:#0f5132 !important;color:#fff !important; }
+        #accessRolePicker > button:nth-child(3) > div > div:first-child { background:#d4a017 !important;color:#fff !important; }
+        #accessRolePicker > button:nth-child(4) > div > div:first-child { background:#9e1422 !important;color:#fff !important; }
+        #accessRolePicker > button > div > div:first-child { width:58px !important;height:58px !important;border-radius:18px !important;box-shadow:0 7px 16px rgba(15,23,42,.18); }
+        #accessRolePicker > button > div > div:nth-child(2) { color:#3b0a12 !important; }
+        #accessRolePicker > button > span { color:#9e1422 !important;font-weight:800; }
         #supervisorLoginPanel, #managerAccessPanel, #systemAdminAccessPanel {
-            background:linear-gradient(145deg,#ffffff 0%,#f0fdfa 100%) !important;
-            border:1px solid rgba(255,255,255,.95) !important;border-radius:26px !important;
-            box-shadow:0 22px 55px rgba(14,116,144,.20), 0 4px 14px rgba(16,185,129,.12) !important;padding:28px !important;
+            background:linear-gradient(145deg,#fffdf8 0%,#fff1f2 100%) !important;
+            border:2px solid rgba(245,197,66,.85) !important;border-radius:26px !important;
+            box-shadow:0 22px 55px rgba(0,0,0,.40), 0 0 0 5px rgba(200,16,46,.30) !important;padding:28px !important;
         }
         #supervisorLoginPanel > div:nth-child(2), #managerAccessPanel > div:nth-child(2), #systemAdminAccessPanel > div:nth-child(2) {
-            color:#047857 !important;font-size:23px;
+            color:#9e1422 !important;font-size:23px;
         }
         #supervisorLoginPanel input, #managerAccessPanel input, #systemAdminAccessPanel input,
         #supervisorRegisterPanel input {
-            background:#fff !important;border:1px solid #cbd5e1 !important;border-radius:13px !important;
+            background:#fff !important;border:1px solid #d6c9b0 !important;border-radius:13px !important;
             box-shadow:inset 0 1px 2px rgba(15,23,42,.04);padding:14px !important;
         }
         #supervisorLoginPanel input:focus, #managerAccessPanel input:focus, #systemAdminAccessPanel input:focus,
         #supervisorRegisterPanel input:focus {
-            outline:0;border-color:#10b981 !important;box-shadow:0 0 0 4px rgba(52,211,153,.25) !important;
+            outline:0;border-color:#0f5132 !important;box-shadow:0 0 0 4px rgba(15,81,50,.22) !important;
         }
-        /* Nút chính trong màn hình đăng nhập: gradient xanh ngọc → xanh trời */
+        /* Nút chính: đỏ Noel */
         #accessGate .btn-spa-primary {
-            background:linear-gradient(135deg,#10b981 0%,#0ea5e9 100%) !important;color:#fff !important;
-            box-shadow:0 8px 18px -6px rgba(14,165,233,.45);
+            background:linear-gradient(135deg,#c8102e 0%,#9e1422 100%) !important;color:#fff !important;
+            border:1px solid #f5c542;
+            box-shadow:0 8px 18px -6px rgba(158,20,34,.55);
         }
         #accessGate .btn-spa-primary:hover {
-            background:linear-gradient(135deg,#059669 0%,#0284c7 100%) !important;
-            box-shadow:0 12px 24px -6px rgba(14,165,233,.5);
+            background:linear-gradient(135deg,#0f5132 0%,#0b3d2e 100%) !important;
+            box-shadow:0 12px 24px -6px rgba(15,81,50,.55);
         }
-        #accessGate button.text-slate-500:hover { color:#059669; }
-        #accessWelcomeBanner { color:#0f3d33; }
+        #accessGate button.text-slate-500:hover { color:#9e1422; }
+        /* Lời chào + chân trang nằm trên nền xanh đậm */
+        #accessWelcomeBanner { color:#fff; }
         #accessWelcomeBanner p {
-            background:linear-gradient(90deg,#059669 0%,#0ea5e9 50%,#f59e0b 100%) !important;
+            background:linear-gradient(90deg,#fff7d6 0%,#f5c542 40%,#ffffff 70%,#f5c542 100%) !important;
             -webkit-background-clip:text !important;background-clip:text !important;
-            filter:none !important;text-shadow:none !important;
+            filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) !important;text-shadow:none !important;
         }
-        #accessWelcomeBanner span[aria-hidden="true"] { color:#f59e0b !important; }
-        #accessGate > div > div > p.text-center:last-child { color:#64748b !important; }
+        #accessWelcomeBanner span[aria-hidden="true"] { color:#ff5a6e !important; }
+        #accessWelcomeBanner svg path { stroke:#f5c542 !important; stroke-opacity:.9 !important; }
+        #accessGate > div > div > p.text-center:last-child { color:rgba(255,255,255,.75) !important; }
         @media(max-width:767px) {
-            #accessGate > div { padding:18px 14px !important; }
+            #accessGate > div { padding:30px 14px 18px !important; }
             #accessGate > div > div > .text-center:first-child { padding:20px 14px 18px; border-radius:22px; }
             #accessRolePicker > button { min-height:100px; padding:14px !important; }
             #supervisorLoginPanel, #managerAccessPanel, #systemAdminAccessPanel { padding:20px !important; }
         }
-    </style>
+        @media (prefers-reduced-motion: reduce) {
+            #accessGate::before, #accessGate::after { animation:none !important; }
+        }
+    
+        /* NOEL SCENE: hình nền làng Giáng Sinh (SVG) */
+        #noelScene { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+        #noelScene .nTw { animation: noelTwinkle 2.6s ease-in-out infinite; }
+        #accessGate { background:#0a1a4a !important; }
+        #accessGate::after { display:none !important; }
+        #accessGate::before { z-index:1 !important; }
+        #accessWelcomeBanner {
+            background:rgba(8,22,64,.62); border-radius:24px; padding:16px 14px;
+            max-width:680px; margin-left:auto; margin-right:auto; backdrop-filter:blur(6px);
+            border:1px solid rgba(245,197,66,.45);
+        }
+        #accessGate > div > div > p.text-center:last-child { text-shadow:0 1px 3px rgba(0,0,0,.6); }
+        @media (prefers-reduced-motion: reduce) { #noelScene .nTw { animation:none !important; } }
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
 
 
     <div id="accessGate" class="fixed inset-0 z-[100] bg-[#F8F7F5] overflow-y-auto">
+<svg id="noelScene" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f35"/><stop offset=".55" stop-color="#0f2a6b"/><stop offset="1" stop-color="#2a5aa8"/></linearGradient>
+<radialGradient id="nMoonGlow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset=".4" stop-color="#cfe0ff" stop-opacity=".18"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nWarm"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<linearGradient id="nSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cdf0"/></linearGradient>
+<filter id="nGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="nPine"><rect x="-5" y="-6" width="10" height="16" fill="#4a2c17"/><polygon points="0,-120 -34,-70 34,-70" fill="#14573a"/><polygon points="0,-90 -44,-30 44,-30" fill="#115033"/><polygon points="0,-55 -54,6 54,6" fill="#0e472d"/>
+<path d="M0,-120 L-17,-95 L-8,-98 L0,-90 L8,-98 L17,-95Z M0,-90 L-22,-60 L-10,-64 L0,-56 L10,-64 L22,-60Z M0,-55 L-28,-22 L-13,-28 L0,-18 L13,-28 L28,-22Z" fill="#f4f8ff"/></g>
+</defs>
+<rect width="1600" height="900" fill="url(#nSky)"/>
+<circle class="nTw" cx="673" cy="87" r="1.8" fill="#fff" opacity="1"/>
+<circle class="" cx="108" cy="47" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1203" cy="39" r="1" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="186" cy="232" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="" cx="502" cy="56" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1168" cy="73" r="1" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="1294" cy="308" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="1209" cy="213" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="105" cy="295" r="1" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="868" cy="83" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="641" cy="296" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1201" cy="302" r="1" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="209" cy="290" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="132" cy="326" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1403" cy="282" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="963" cy="309" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="" cx="623" cy="137" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="509" cy="51" r="1.4" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="1023" cy="458" r="1.4" fill="#fff" opacity="1"/>
+<circle class="" cx="929" cy="157" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1058" cy="224" r="1" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="321" cy="260" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1378" cy="49" r="1.4" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1433" cy="189" r="1.8" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="944" cy="45" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="980" cy="366" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1507" cy="369" r="1.4" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="1193" cy="358" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1477" cy="207" r="1.4" fill="#fff" opacity="0.6"/>
+<circle class="" cx="955" cy="191" r="1" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="249" cy="262" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1583" cy="157" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="517" cy="213" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="175" cy="95" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1135" cy="152" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1136" cy="152" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="1408" cy="462" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="" cx="319" cy="52" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="485" cy="347" r="1" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="1003" cy="435" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="587" cy="12" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1104" cy="199" r="1.4" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="1424" cy="449" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1403" cy="418" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="" cx="827" cy="211" r="1" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="1309" cy="215" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="147" cy="116" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="" cx="235" cy="184" r="1" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="10" cy="300" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="217" cy="196" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="435" cy="324" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="1309" cy="139" r="1.4" fill="#fff" opacity="1"/>
+<circle class="" cx="755" cy="252" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1009" cy="248" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="648" cy="53" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1545" cy="185" r="1.4" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1427" cy="92" r="1" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="1091" cy="195" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="1122" cy="478" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="620" cy="339" r="1" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="544" cy="275" r="1.4" fill="#fff" opacity="0.6"/>
+<circle class="" cx="738" cy="405" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="1119" cy="408" r="1.4" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="466" cy="323" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="830" cy="388" r="1" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1070" cy="262" r="1.4" fill="#fff" opacity="1"/>
+<circle class="nTw" cx="69" cy="24" r="1.4" fill="#fff" opacity="0.8"/>
+<circle class="" cx="540" cy="109" r="1.4" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1490" cy="188" r="1.4" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="461" cy="62" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="412" cy="182" r="1" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1288" cy="470" r="1" fill="#fff" opacity="0.8"/>
+<circle class="nTw" cx="1347" cy="186" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="255" cy="475" r="1.8" fill="#fff" opacity="1"/>
+<circle class="" cx="1546" cy="112" r="1.8" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="898" cy="414" r="1.4" fill="#fff" opacity="0.6"/>
+<circle class="" cx="1488" cy="212" r="1.8" fill="#fff" opacity="0.8"/>
+<circle class="" cx="1532" cy="53" r="1" fill="#fff" opacity="0.6"/>
+<circle class="nTw" cx="270" cy="24" r="1" fill="#fff" opacity="1"/>
+<circle class="" cx="963" cy="422" r="1" fill="#fff" opacity="1"/>
+<circle cx="1120" cy="170" r="270" fill="url(#nMoonGlow)"/><circle cx="1120" cy="170" r="88" fill="#fffbe6"/><circle cx="1095" cy="150" r="14" fill="#efe6bd" opacity=".7"/><circle cx="1150" cy="195" r="20" fill="#efe6bd" opacity=".6"/><circle cx="1140" cy="135" r="9" fill="#efe6bd" opacity=".6"/>
+<polygon points="0,620 180,470 470,420 800,500 1200,480 1520,500 1600,620 1600,760 0,760" fill="#2a4d8f"/>
+<polygon points="180,470 148,516 166,508 180,524 194,508 212,516" fill="#e8f0ff"/>
+<polygon points="470,420 438,466 456,458 470,474 484,458 502,466" fill="#e8f0ff"/>
+<polygon points="800,500 768,546 786,538 800,554 814,538 832,546" fill="#e8f0ff"/>
+<polygon points="1200,480 1168,526 1186,518 1200,534 1214,518 1232,526" fill="#e8f0ff"/>
+<polygon points="1520,500 1488,546 1506,538 1520,554 1534,538 1552,546" fill="#e8f0ff"/>
+<polygon points="0,660 60,580 330,540 650,590 980,560 1330,580 1600,660 1600,760 0,760" fill="#3a63a8"/>
+<polygon points="60,580 28,626 46,618 60,634 74,618 92,626" fill="#ffffff"/>
+<polygon points="330,540 298,586 316,578 330,594 344,578 362,586" fill="#ffffff"/>
+<polygon points="650,590 618,636 636,628 650,644 664,628 682,636" fill="#ffffff"/>
+<polygon points="980,560 948,606 966,598 980,614 994,598 1012,606" fill="#ffffff"/>
+<polygon points="1330,580 1298,626 1316,618 1330,634 1344,618 1362,626" fill="#ffffff"/>
+<use href="#nPine" transform="translate(-20,727) scale(0.71)" opacity=".75"/>
+<use href="#nPine" transform="translate(32,723) scale(0.59)" opacity=".75"/>
+<use href="#nPine" transform="translate(84,716) scale(0.56)" opacity=".75"/>
+<use href="#nPine" transform="translate(136,715) scale(0.68)" opacity=".75"/>
+<use href="#nPine" transform="translate(188,716) scale(0.66)" opacity=".75"/>
+<use href="#nPine" transform="translate(240,718) scale(0.76)" opacity=".75"/>
+<use href="#nPine" transform="translate(292,718) scale(0.56)" opacity=".75"/>
+<use href="#nPine" transform="translate(344,718) scale(0.62)" opacity=".75"/>
+<use href="#nPine" transform="translate(396,719) scale(0.74)" opacity=".75"/>
+<use href="#nPine" transform="translate(448,722) scale(0.61)" opacity=".75"/>
+<use href="#nPine" transform="translate(500,725) scale(0.76)" opacity=".75"/>
+<use href="#nPine" transform="translate(552,713) scale(0.78)" opacity=".75"/>
+<use href="#nPine" transform="translate(604,723) scale(0.77)" opacity=".75"/>
+<use href="#nPine" transform="translate(656,728) scale(0.66)" opacity=".75"/>
+<use href="#nPine" transform="translate(708,728) scale(0.58)" opacity=".75"/>
+<use href="#nPine" transform="translate(760,716) scale(0.68)" opacity=".75"/>
+<use href="#nPine" transform="translate(812,712) scale(0.77)" opacity=".75"/>
+<use href="#nPine" transform="translate(864,717) scale(0.70)" opacity=".75"/>
+<use href="#nPine" transform="translate(916,716) scale(0.59)" opacity=".75"/>
+<use href="#nPine" transform="translate(968,727) scale(0.70)" opacity=".75"/>
+<use href="#nPine" transform="translate(1020,715) scale(0.69)" opacity=".75"/>
+<use href="#nPine" transform="translate(1072,722) scale(0.72)" opacity=".75"/>
+<use href="#nPine" transform="translate(1124,728) scale(0.69)" opacity=".75"/>
+<use href="#nPine" transform="translate(1176,715) scale(0.77)" opacity=".75"/>
+<use href="#nPine" transform="translate(1228,713) scale(0.61)" opacity=".75"/>
+<use href="#nPine" transform="translate(1280,720) scale(0.56)" opacity=".75"/>
+<use href="#nPine" transform="translate(1332,715) scale(0.68)" opacity=".75"/>
+<use href="#nPine" transform="translate(1384,712) scale(0.74)" opacity=".75"/>
+<use href="#nPine" transform="translate(1436,714) scale(0.66)" opacity=".75"/>
+<use href="#nPine" transform="translate(1488,728) scale(0.70)" opacity=".75"/>
+<use href="#nPine" transform="translate(1540,718) scale(0.72)" opacity=".75"/>
+<use href="#nPine" transform="translate(1592,726) scale(0.68)" opacity=".75"/>
+<ellipse cx="1360" cy="800" rx="420" ry="150" fill="url(#nWarm)"/><ellipse cx="230" cy="760" rx="300" ry="170" fill="url(#nWarm)" opacity=".5"/>
+<path d="M0,790 Q220,745 480,785 T980,780 T1600,770 V900 H0Z" fill="url(#nSnow)"/><path d="M0,840 Q300,815 700,842 T1600,830 V900 H0Z" fill="#dfe9fb"/>
+<rect x="640" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="646" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="702" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="708" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="764" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="770" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="826" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="832" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="888" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="894" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="950" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="956" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="1012" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="1018" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="1074" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="1080" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="1136" y="745" width="12" height="52" rx="3" fill="#7a4a26"/><ellipse cx="1142" cy="745" rx="10" ry="5" fill="#fff"/>
+<rect x="634" y="758" width="512" height="8" fill="#8a5630"/><rect x="634" y="778" width="512" height="8" fill="#8a5630"/><rect x="634" y="755" width="512" height="3" fill="#fff"/><rect x="634" y="775" width="512" height="3" fill="#fff"/>
+<use href="#nPine" transform="translate(20,800) scale(3.0)"/>
+<use href="#nPine" transform="translate(120,815) scale(2.3)"/>
+<use href="#nPine" transform="translate(560,800) scale(1.7)"/>
+<use href="#nPine" transform="translate(1105,800) scale(2.0)"/>
+<use href="#nPine" transform="translate(1585,805) scale(2.6)"/>
+<g transform="translate(-30,0)"><rect x="213" y="780" width="34" height="50" fill="#5a3418"/>
+<polygon points="230,290 150,440 310,440" fill="#17653f"/>
+<path d="M150,440 q20,16 20,0  q20,16 20,0  q20,16 20,0  q20,16 20,0  q20,16 20,0  q20,16 20,0  q20,16 20,0  q20,16 20,0 L310,430 L150,430Z" fill="#f4f8ff"/>
+<polygon points="230,370 120,550 340,550" fill="#17653f"/>
+<path d="M120,550 q28,16 28,0  q28,16 28,0  q28,16 28,0  q28,16 28,0  q28,16 28,0  q28,16 28,0  q28,16 28,0  q28,16 28,0 L340,540 L120,540Z" fill="#f4f8ff"/>
+<polygon points="230,460 90,670 370,670" fill="#17653f"/>
+<path d="M90,670 q35,16 35,0  q35,16 35,0  q35,16 35,0  q35,16 35,0  q35,16 35,0  q35,16 35,0  q35,16 35,0  q35,16 35,0 L370,660 L90,660Z" fill="#f4f8ff"/>
+<polygon points="230,560 55,790 405,790" fill="#17653f"/>
+<path d="M55,790 q44,16 44,0  q44,16 44,0  q44,16 44,0  q44,16 44,0  q44,16 44,0  q44,16 44,0  q44,16 44,0  q44,16 44,0 L405,780 L55,780Z" fill="#f4f8ff"/>
+<polygon points="230,244 237,262 257,263 241,276 247,295 230,284 214,295 219,276 203,263 223,262" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle class="nTw" cx="235" cy="308" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="230" cy="330" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="216" cy="354" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="232" cy="376" r="9" fill="#e6b422" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="265" cy="400" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="278" cy="422" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="238" cy="390" r="5" fill="#ff3b4f" filter="url(#nGlow)"/>
+<circle cx="248" cy="417" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="208" cy="445" r="5" fill="#fff3b0" filter="url(#nGlow)"/>
+<circle cx="225" cy="473" r="9" fill="#e6b422" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="219" cy="500" r="5" fill="#ff3b4f" filter="url(#nGlow)"/>
+<circle cx="213" cy="528" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="226" cy="482" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="240" cy="514" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="223" cy="546" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="194" cy="579" r="9" fill="#e6b422" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="198" cy="611" r="5" fill="#ffd24a" filter="url(#nGlow)"/>
+<circle cx="156" cy="643" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="238" cy="584" r="5" fill="#fff3b0" filter="url(#nGlow)"/>
+<circle cx="262" cy="619" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="246" cy="654" r="5" fill="#ff3b4f" filter="url(#nGlow)"/>
+<circle cx="209" cy="689" r="9" fill="#e6b422" stroke="#fff" stroke-opacity=".5"/>
+<circle class="nTw" cx="180" cy="725" r="5" fill="#fff3b0" filter="url(#nGlow)"/>
+<circle cx="142" cy="760" r="9" fill="#d81e3a" stroke="#fff" stroke-opacity=".5"/>
+</g>
+<g transform="translate(0,-4)"><ellipse cx="480" cy="838" rx="70" ry="9" fill="#9bb4dd" opacity=".6"/>
+<circle cx="480" cy="792" r="48" fill="#fff"/><circle cx="480" cy="727" r="37" fill="#fff"/><circle cx="480" cy="674" r="27" fill="#fff"/>
+<path d="M440,715 L395,690 M520,715 L566,688" stroke="#5a3418" stroke-width="5" stroke-linecap="round"/>
+<circle cx="480" cy="740" r="4" fill="#222"/><circle cx="480" cy="760" r="4" fill="#222"/><circle cx="471" cy="669" r="3" fill="#222"/><circle cx="489" cy="669" r="3" fill="#222"/>
+<polygon points="480,676 506,681 480,685" fill="#ff8a1f"/>
+<path d="M446,656 Q480,605 514,656Z" fill="#d81e3a"/><rect x="442" y="650" width="76" height="12" rx="6" fill="#fff"/><circle cx="494" cy="612" r="8" fill="#fff"/>
+<rect x="452" y="697" width="56" height="14" rx="6" fill="#d81e3a"/><rect x="494" y="703" width="14" height="38" rx="5" fill="#b3162f"/></g>
+<g><rect x="372" y="796" width="48" height="38" fill="#d81e3a"/><rect x="392" y="796" width="8" height="38" fill="#ffd24a"/><rect x="372" y="812" width="48" height="7" fill="#ffd24a"/><rect x="370" y="790" width="52" height="9" fill="#e32a46"/>
+<rect x="552" y="806" width="44" height="30" fill="#1f8a4c"/><rect x="570" y="806" width="8" height="30" fill="#d81e3a"/><rect x="552" y="818" width="44" height="6" fill="#d81e3a"/>
+<rect x="418" y="816" width="30" height="22" fill="#e6b422"/><rect x="430" y="816" width="6" height="22" fill="#d81e3a"/></g>
+<g><rect x="640" y="715" width="6" height="85" fill="#3a2414"/><rect x="630" y="690" width="26" height="30" rx="5" fill="#ffd36b" filter="url(#nGlow)"/><path d="M628,690 h30 l-15,-12z" fill="#7a1f1f"/>
+<rect x="212" y="800" width="0" height="0"/><rect x="598" y="780" width="22" height="30" rx="5" fill="#ffd36b" filter="url(#nGlow)" class="nTw"/><path d="M596,780 h26 l-13,-10z" fill="#7a1f1f"/></g>
+<g><rect x="1200" y="600" width="300" height="220" fill="#6b3f22"/>
+<rect x="1200" y="620" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="644" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="668" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="692" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="716" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="740" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="764" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="788" width="300" height="2" fill="#4f2d16"/>
+<rect x="1200" y="812" width="300" height="2" fill="#4f2d16"/>
+<rect x="1432" y="500" width="38" height="80" fill="#7a3b2a"/><ellipse cx="1451" cy="500" rx="26" ry="8" fill="#fff"/><polygon points="1165,615 1350,480 1535,615" fill="#8b2230"/>
+<path d="M1158,620 L1350,472 L1542,620 Q1520,642 1495,620 Q1470,642 1445,620 Q1420,642 1395,620 Q1370,642 1345,620 Q1320,642 1295,620 Q1270,642 1245,620 Q1220,642 1195,620 Q1175,642 1158,620Z" fill="#f4f8ff"/>
+<path d="M1165,626 L1350,486 L1535,626" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 30" filter="url(#nGlow)" class="nTw"/><path d="M1165,626 L1350,486 L1535,626" fill="none" stroke="#ff3b4f" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 30" stroke-dashoffset="-15" filter="url(#nGlow)"/>
+<rect x="1240" y="665" width="72" height="72" fill="#ffd36b" filter="url(#nGlow)"/><path d="M1276,665 v72 M1240,701 h72" stroke="#6b3f22" stroke-width="5"/><rect x="1234" y="737" width="84" height="8" fill="#fff"/><rect x="1234" y="659" width="84" height="6" fill="#4f2d16"/>
+<rect x="1394" y="665" width="72" height="72" fill="#ffd36b" filter="url(#nGlow)"/><path d="M1430,665 v72 M1394,701 h72" stroke="#6b3f22" stroke-width="5"/><rect x="1388" y="737" width="84" height="8" fill="#fff"/><rect x="1388" y="659" width="84" height="6" fill="#4f2d16"/>
+<rect x="1322" y="690" width="58" height="130" rx="4" fill="#4a2a14"/><circle cx="1369" cy="758" r="3.5" fill="#ffd24a"/><circle cx="1351" cy="726" r="18" fill="none" stroke="#1f7a3a" stroke-width="9"/><circle cx="1338" cy="716" r="3" fill="#d81e3a"/><circle cx="1364" cy="738" r="3" fill="#d81e3a"/><circle cx="1360" cy="712" r="3" fill="#d81e3a"/><path d="M1351,744 l-9,12 l9,-4 l9,4z" fill="#d81e3a"/></g>
+</svg>
       <div class="min-h-screen flex items-center justify-center px-4 py-8"><div class="w-full max-w-4xl">
         <div class="text-center mb-7"><div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#9E1422] shadow-lg mb-3">
             <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
