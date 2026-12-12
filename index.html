@@ -268,6 +268,76 @@
             background: #EDE9FE;
             border-color: #7C3AED;
         }
+        /* LOGIN REFRESH: SUN GREEN vibrant gradient, vivid role cards */
+        #accessGate {
+            background:
+              radial-gradient(circle at 12% 18%, rgba(250,204,21,.30), transparent 27%),
+              radial-gradient(circle at 88% 16%, rgba(56,189,248,.28), transparent 26%),
+              radial-gradient(circle at 82% 88%, rgba(192,132,252,.30), transparent 30%),
+              linear-gradient(135deg, #4c0519 0%, #881337 34%, #6d28d9 72%, #0e7490 100%) !important;
+        }
+        #accessGate::before, #accessGate::after {
+            content:""; position:fixed; border-radius:9999px; pointer-events:none; filter:blur(1px);
+            border:1px solid rgba(255,255,255,.18);
+        }
+        #accessGate::before { width:340px;height:340px;top:-120px;right:8%;background:rgba(255,255,255,.045); }
+        #accessGate::after { width:260px;height:260px;bottom:-100px;left:5%;background:rgba(255,255,255,.055); }
+        #accessGate > div > div { position:relative; z-index:1; }
+        #accessGate > div > div > .text-center:first-child {
+            padding:26px 24px 22px; margin-bottom:22px; border-radius:28px;
+            background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+            border:1px solid rgba(255,255,255,.25); box-shadow:0 18px 55px rgba(20,5,25,.22);
+            backdrop-filter:blur(12px);
+        }
+        #accessGate > div > div > .text-center:first-child > div:first-child {
+            width:82px;height:82px;border-radius:24px;
+            background:linear-gradient(145deg,#facc15,#f59e0b 48%,#ea580c) !important;
+            box-shadow:0 12px 30px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.5);
+        }
+        #accessGate > div > div > .text-center:first-child > div:first-child svg { filter:drop-shadow(0 3px 3px rgba(0,0,0,.2)); }
+        #accessGate > div > div > .text-center:first-child > div:nth-child(2) { color:#fde68a !important; text-shadow:0 2px 12px rgba(0,0,0,.25); }
+        #accessGate h1 { color:#fff !important; text-shadow:0 3px 18px rgba(0,0,0,.28); letter-spacing:.015em; }
+        #accessGate > div > div > .text-center:first-child p { color:rgba(255,255,255,.82) !important; }
+        #accessRolePicker { gap:16px !important; }
+        #accessRolePicker > button {
+            min-height:178px; padding:22px !important; border:1px solid rgba(255,255,255,.62) !important;
+            border-radius:22px !important; box-shadow:0 14px 30px rgba(22,5,35,.2), inset 0 1px 0 rgba(255,255,255,.65) !important;
+            transition:transform .22s ease,box-shadow .22s ease,filter .22s ease !important;
+            backdrop-filter:blur(8px); position:relative; overflow:hidden;
+        }
+        #accessRolePicker > button::after { content:"";position:absolute;width:120px;height:120px;right:-42px;top:-48px;border-radius:50%;background:rgba(255,255,255,.24); }
+        #accessRolePicker > button:hover { transform:translateY(-7px) scale(1.015) !important;box-shadow:0 22px 42px rgba(15,5,30,.3) !important;filter:saturate(1.12); }
+        #accessRolePicker > button:nth-child(1) { background:linear-gradient(145deg,#eff6ff,#bfdbfe 55%,#dbeafe) !important;border-color:#93c5fd !important; }
+        #accessRolePicker > button:nth-child(2) { background:linear-gradient(145deg,#ecfdf5,#a7f3d0 55%,#d1fae5) !important;border-color:#6ee7b7 !important; }
+        #accessRolePicker > button:nth-child(3) { background:linear-gradient(145deg,#fffbeb,#fde68a 55%,#fef3c7) !important;border-color:#fcd34d !important; }
+        #accessRolePicker > button:nth-child(4) { background:linear-gradient(145deg,#f5f3ff,#ddd6fe 55%,#ede9fe) !important;border-color:#c4b5fd !important; }
+        #accessRolePicker > button > div > div:first-child { width:58px !important;height:58px !important;border-radius:18px !important;box-shadow:0 7px 16px rgba(15,23,42,.10); }
+        #accessRolePicker > button > div > div:nth-child(2) { color:#172033 !important; }
+        #accessRolePicker > button > span { color:#7f1d1d !important;font-weight:800; }
+        #supervisorLoginPanel, #managerAccessPanel, #systemAdminAccessPanel {
+            background:linear-gradient(145deg,#fff 0%,#fff7ed 100%) !important;
+            border:1px solid rgba(255,255,255,.85) !important;border-radius:26px !important;
+            box-shadow:0 24px 65px rgba(20,5,25,.32) !important;padding:28px !important;
+        }
+        #supervisorLoginPanel > div:nth-child(2), #managerAccessPanel > div:nth-child(2), #systemAdminAccessPanel > div:nth-child(2) {
+            color:#881337 !important;font-size:23px;
+        }
+        #supervisorLoginPanel input, #managerAccessPanel input, #systemAdminAccessPanel input {
+            background:#fff !important;border:1px solid #cbd5e1 !important;border-radius:13px !important;
+            box-shadow:inset 0 1px 2px rgba(15,23,42,.04);padding:14px !important;
+        }
+        #supervisorLoginPanel input:focus, #managerAccessPanel input:focus, #systemAdminAccessPanel input:focus {
+            outline:0;border-color:#a21caf !important;box-shadow:0 0 0 4px rgba(192,132,252,.2) !important;
+        }
+        #accessWelcomeBanner { color:#fff; }
+        #accessWelcomeBanner p { text-shadow:0 4px 18px rgba(0,0,0,.3) !important; }
+        #accessGate > div > div > p.text-center:last-child { color:rgba(255,255,255,.68) !important; }
+        @media(max-width:767px) {
+            #accessGate > div { padding:18px 14px !important; }
+            #accessGate > div > div > .text-center:first-child { padding:20px 14px 18px; border-radius:22px; }
+            #accessRolePicker > button { min-height:100px; padding:14px !important; }
+            #supervisorLoginPanel, #managerAccessPanel, #systemAdminAccessPanel { padding:20px !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
@@ -5372,8 +5442,27 @@
 
         let selectedConstructionProject = '';
 
+        // Dữ liệu cũ lưu tên từng công trình (Hòa Quý, Symphony, APC...),
+        // không gắn nhãn thành phố. Mặc định xem dữ liệu cũ là Đà Nẵng;
+        // chỉ tách sang Phú Quốc khi tên dự án/hạng mục nhận diện rõ Phú Quốc.
+        function isPhuQuocProgressItem(item) {
+            const text = `${item?.project || ''} ${item?.name || ''}`
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            return text.includes('phu quoc') || text.includes('phuquoc');
+        }
+
         function selectConstructionProject(project) {
             if (!isSystemAdmin() || !['Đà Nẵng', 'Phú Quốc'].includes(project)) return;
+            // Yêu cầu mật khẩu riêng trước khi mở báo cáo tiến độ Phú Quốc.
+            // Mật khẩu mặc định: plg
+            if (project === 'Phú Quốc') {
+                const enteredPassword = window.prompt('Dự án Phú Quốc được bảo vệ bằng mật khẩu.\nVui lòng nhập mật khẩu để xem tiến độ thi công:');
+                if (enteredPassword === null) return;
+                if (enteredPassword.trim() !== 'plg') {
+                    window.alert('Mật khẩu không đúng. Bạn chưa được phép xem tiến độ thi công Phú Quốc.');
+                    return;
+                }
+            }
             selectedConstructionProject = project;
             const search = document.getElementById('progressSearchInput');
             if (search) search.value = '';
@@ -5480,12 +5569,9 @@
             const filtered = items.filter(it => {
                 const m = calcProgressMetrics(it);
                 if (projFilter !== 'all') {
-                    const normalizeProject = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-                    const itemProject = normalizeProject(it.project);
-                    const selectedProjectKey = normalizeProject(projFilter);
                     if (canEdit) {
-                        const aliases = projFilter === 'Đà Nẵng' ? ['da nang', 'danang'] : ['phu quoc', 'phuquoc'];
-                        if (!aliases.some(alias => itemProject.includes(alias))) return false;
+                        const isPhuQuoc = isPhuQuocProgressItem(it);
+                        if (projFilter === 'Phú Quốc' ? !isPhuQuoc : isPhuQuoc) return false;
                     } else if ((it.project || '').trim() !== projFilter) return false;
                 }
                 if (statusFilter === 'completed' && m.rawPct < 100) return false;
@@ -5955,11 +6041,9 @@
             }
             let items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
             if (isSystemAdmin() && selectedConstructionProject) {
-                const aliases = selectedConstructionProject === 'Đà Nẵng' ? ['da nang', 'danang'] : ['phu quoc', 'phuquoc'];
-                items = items.filter(it => {
-                    const project = String(it.project || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-                    return aliases.some(alias => project.includes(alias));
-                });
+                items = items.filter(it => selectedConstructionProject === 'Phú Quốc'
+                    ? isPhuQuocProgressItem(it)
+                    : !isPhuQuocProgressItem(it));
             }
             if (!items.length) {
                 showToast('Chưa có dữ liệu tiến độ thi công để xuất báo cáo.', 'warning');
