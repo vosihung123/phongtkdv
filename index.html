@@ -465,11 +465,7 @@
                         <i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>
                         <span>Giờ Xe Chạy &amp; Thống Kê</span>
                     </button>
-                    <button type="button" id="navTabProgress" onclick="switchMainTab('progress')"
-                        class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
-                        <i data-lucide="hard-hat" class="w-4 h-4"></i>
-                        <span>Báo Cáo</span>
-                    </button>
+                    <button type="button" id="navTabProgress" class="hidden"></button>
                     <button type="button" id="navTabAdminRequests" onclick="switchMainTab('adminRequests')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Yêu Cầu Của Admin</span>
                         <span id="adminRequestsPendingBadge" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white font-display text-[11px] font-extrabold">0</span>
@@ -1346,219 +1342,7 @@
         <!-- ===================================================== -->
         <!-- TAB 5: CẬP NHẬT & BÁO CÁO TIẾN ĐỘ THI CÔNG            -->
         <!-- ===================================================== -->
-        <section id="tabProgress" class="hidden space-y-5 animate-fade-up">
-          <div class="space-y-3">
-            <div>
-              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-[#9E1422]">Trung tâm báo cáo</span>
-              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">Danh mục báo cáo</h2>
-              <p class="text-xs text-slate-500 mt-1">Truy cập lịch xe chạy, thống kê giờ xe và báo cáo tiến độ thi công.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <button type="button" onclick="switchMainTab('list')" class="group text-left bg-white border border-slate-200 hover:border-sky-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="calendar-days" class="w-6 h-6"></i></div>
-                <div class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy</div>
-                <p class="text-xs text-slate-500 mt-1">Tra cứu lịch điều phối, trạng thái và thông tin các chuyến xe.</p>
-                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-sky-700">Xem lịch xe <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-              </button>
-              <button type="button" onclick="switchMainTab('hours')" class="group text-left bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="chart-no-axes-combined" class="w-6 h-6"></i></div>
-                <div class="font-display font-extrabold text-base text-[#111827]">Thống kê giờ xe chạy</div>
-                <p class="text-xs text-slate-500 mt-1">Phân tích giờ hoạt động theo xe, thời gian và dự án.</p>
-                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-emerald-700">Xem thống kê <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-              </button>
-            </div>
-          </div>
-          <!-- Bộ chọn dự án dành riêng cho Admin -->
-          <div id="progressProjectChooser" class="hidden space-y-4 animate-fade-up">
-            <div class="text-center py-3">
-              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-[#9E1422]">Phân hệ quản trị thi công</span>
-              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827] mt-2">Chọn dự án để xem báo cáo</h2>
-              <p class="text-sm text-slate-500 mt-2">Vui lòng chọn một dự án. Báo cáo và dữ liệu cập nhật sẽ được lọc riêng theo dự án đã chọn.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-              <button type="button" onclick="selectConstructionProject('Đà Nẵng')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
-                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="building-2" class="w-7 h-7"></i></div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Đà Nẵng</div>
-                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Đà Nẵng.</p>
-                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-              </button>
-              <button type="button" onclick="selectConstructionProject('Phú Quốc')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="palmtree" class="w-7 h-7"></i></div>
-                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Phú Quốc</div>
-                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Phú Quốc.</p>
-                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-              </button>
-            </div>
-          </div>
-          <div id="progressReportContent" class="hidden space-y-5">
-            <div id="progressProjectToolbar" class="flex items-center justify-between gap-3">
-              <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dự án đang xem</span><div id="progressSelectedProjectLabel" class="font-display font-extrabold text-lg text-[#9E1422]">—</div></div>
-              <button type="button" id="btnChangeProgressProject" onclick="backToConstructionProjects()" class="shrink-0 px-3 py-2 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#9E1422] text-xs font-bold text-[#9E1422]">← Chọn dự án khác</button>
-            </div>
-          <!-- Header & Tổng quan chỉ số -->
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div>
-                <span id="progressRoleBadge" class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Quản Lý Tiến Độ Dự Án • Phòng TKDV SGC</span>
-                <h2 id="progressMainHeading" class="font-display font-extrabold text-xl text-[#111827] mt-1">Theo Dõi &amp; Cập Nhật Tiến Độ Thi Công</h2>
-                <p id="progressSubDesc" class="text-xs text-slate-500 mt-1">Tổng hợp khối lượng kế hoạch, lũy kế thực hiện theo ngày và tỷ lệ % hoàn thành từng hạng mục.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnAddProgressItem" onclick="openAddProgressItemModal()"
-                  class="hidden px-4 py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Thêm Hạng Mục Mới
-                </button>
-                <button type="button" onclick="exportProgressXLSX()"
-                  class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Xuất Báo Cáo Excel
-                </button>
-              </div>
-            </div>
-
-            <!-- Thẻ thống kê tổng quan -->
-            <div id="progressSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-            <!-- Bộ lọc -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Lọc theo dự án</label>
-                <select id="progressProjectFilter" onchange="renderProgressTab()"
-                  class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
-                  <option value="all">Tất cả dự án</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Trạng thái hoàn thành</label>
-                <select id="progressStatusFilter" onchange="renderProgressTab()"
-                  class="w-full px-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] focus:outline-none focus:border-[#9E1422]">
-                  <option value="all">Tất cả hạng mục</option>
-                  <option value="in_progress">Đang thực hiện (&lt; 100%)</option>
-                  <option value="completed">Đã hoàn thành (100%)</option>
-                  <option value="overdue">Quá hạn Deadline</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tìm hạng mục / người phụ trách</label>
-                <div class="relative">
-                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                  <input type="text" id="progressSearchInput" oninput="renderProgressTab()" placeholder="Nhập tên hạng mục, người phụ trách..."
-                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-xs sm:text-sm font-medium text-[#111827] focus:outline-none focus:border-[#9E1422]">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Biểu Đồ Trực Quan Tiến Độ Thi Công (Biểu đồ cột & Biểu đồ tròn & Biểu đồ đường lũy kế) -->
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div>
-                <span class="text-[10.5px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Biểu Đồ Trực Quan Hóa Tiến Độ</span>
-                <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111827]">Biểu Đồ Cột Tỷ Lệ Hoàn Thành &amp; Sản Lượng Lũy Kế</h3>
-              </div>
-              <div class="inline-flex p-1 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] self-start sm:self-auto">
-                <button type="button" id="btnChartByItem" onclick="setProgressChartMode('item')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#9E1422] shadow-2xs cursor-pointer">
-                  Theo Hạng Mục
-                </button>
-                <button type="button" id="btnChartByProject" onclick="setProgressChartMode('project')"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#111827] cursor-pointer">
-                  Theo Dự Án
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <!-- Biểu đồ cột chính (8 cột) -->
-              <div class="lg:col-span-8 p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span id="barChartTitle" class="text-xs font-display font-extrabold text-[#111827]">Biểu đồ cột tỷ lệ % hoàn thành từng hạng mục</span>
-                  <span class="text-[11px] font-semibold text-slate-500">Đơn vị: %</span>
-                </div>
-                <div class="relative w-full h-[270px] sm:h-[300px]">
-                  <canvas id="progressBarChartCanvas"></canvas>
-                </div>
-              </div>
-
-              <!-- Biểu đồ tròn cơ cấu trạng thái (4 cột) -->
-              <div class="lg:col-span-4 p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-display font-extrabold text-[#111827]">Cơ cấu trạng thái hạng mục</span>
-                  <span id="doughnutTotalLabel" class="text-[11px] font-bold text-[#9E1422]">0 hạng mục</span>
-                </div>
-                <div class="relative w-full h-[210px] flex items-center justify-center">
-                  <canvas id="progressStatusDoughnutCanvas"></canvas>
-                </div>
-                <div id="doughnutLegendBox" class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200/80 text-center text-[11px]"></div>
-              </div>
-            </div>
-
-            <!-- Biểu đồ cột lũy kế sản lượng theo ngày -->
-            <div class="p-4 rounded-xl bg-[#F8F7F5]/70 border border-[#E5E7EB] space-y-2.5">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <span class="text-xs font-display font-extrabold text-[#111827]">Biểu Đồ Cột Khối Lượng Thực Hiện Theo Ngày</span>
-                  <p class="text-[11px] text-slate-500">Hiển thị sản lượng phát sinh hàng ngày và đường lũy kế cộng dồn theo bộ lọc hiện tại.</p>
-                </div>
-                <span id="dailyChartRangeBadge" class="text-[11px] font-display font-bold px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-slate-700 self-start sm:self-auto">
-                  Chưa có dữ liệu ngày
-                </span>
-              </div>
-              <div class="relative w-full h-[220px] sm:h-[240px]">
-                <canvas id="progressDailyTrendCanvas"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bảng Chi Tiết Tiến Độ Thi Công -->
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-display font-extrabold text-base text-[#111827]">Bảng Theo Dõi Khối Lượng &amp; Tiến Độ Lũy Kế</h3>
-              <span id="progressCountLabel" class="text-xs font-bold text-slate-500">0 hạng mục</span>
-            </div>
-            <div class="overflow-x-auto custom-scrollbar rounded-xl border border-[#E5E7EB]">
-              <table class="w-full text-left border-collapse min-w-[1080px]">
-                <thead>
-                  <tr class="bg-[#111827] text-white text-[11px] font-display uppercase tracking-wider">
-                    <th class="px-3 py-3 text-center w-12">STT</th>
-                    <th class="px-3.5 py-3">Tên hạng mục</th>
-                    <th class="px-3.5 py-3">Người phụ trách</th>
-                    <th class="px-3.5 py-3">Dự án</th>
-                    <th class="px-3 py-3 whitespace-nowrap">Deadline</th>
-                    <th class="px-3 py-3 text-right whitespace-nowrap">Khối lượng kế hoạch</th>
-                    <th class="px-3 py-3 text-right whitespace-nowrap">Đã thực hiện</th>
-                    <th class="px-3 py-3 text-right whitespace-nowrap">Còn lại</th>
-                    <th class="px-3.5 py-3 min-w-[145px]">Tỷ lệ % hoàn thành</th>
-                    <th class="px-3.5 py-3 text-right">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody id="progressTableBody" class="divide-y divide-[#E5E7EB] text-xs"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Báo cáo chi tiết theo dự án & Nhật ký cập nhật lũy kế theo ngày (Hiển thị rõ cho Trưởng phòng & Admin) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
-              <div>
-                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tổng Hợp Theo Dự Án</span>
-                <h3 class="font-display font-extrabold text-base text-[#111827]">Tỷ Lệ Hoàn Thành Theo Từng Dự Án</h3>
-              </div>
-              <div id="progressByProjectSummary" class="space-y-3"></div>
-            </div>
-
-            <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Báo Cáo Lũy Kế Theo Ngày</span>
-                  <h3 class="font-display font-extrabold text-base text-[#111827]">Nhật Ký Cập Nhật Khối Lượng Theo Ngày</h3>
-                </div>
-                <span id="progressDailyLogCount" class="text-xs font-bold text-slate-500">0 bản ghi</span>
-              </div>
-              <div id="progressDailyHistoryList" class="space-y-2 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
-            </div>
-          </div>
-          </div>
-        </section>
+        <section id="tabProgress" class="hidden"></section>
     </main>
 
     <!-- ========================================================= -->
@@ -2060,7 +1844,7 @@
         ];
 
         // Dữ liệu tiến độ thi công lũy kế đến hiện tại (55 hạng mục từ báo cáo SGC)
-        const DEFAULT_CONSTRUCTION_PROGRESS = [{"id":"prog-sgc-001","name":"Di dời cây cau vua đường 29/3","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-13","planQty":136.0,"unit":"Cây","completedQty":136.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-002","name":"Tư vấn thiết kế, trồng cảnh quan Võ Chí Công","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-25","planQty":100.0,"unit":"Cây","completedQty":100.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-003","name":"Dọn vệ sinh  Võ Chí Công phục vụ BĐS","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-15","planQty":100.0,"unit":"%","completedQty":100.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-004","name":"Trồng Lát Hoa vỉa hè khu A","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-13","planQty":31.0,"unit":"Cây","completedQty":31.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-005","name":"Trồng Lát hoa ven sông Hòa Quý","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-25","planQty":230.0,"unit":"Cây","completedQty":230.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-006","name":"Trồng cây Giáng Hương khu A","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-15","planQty":19.0,"unit":"Cây","completedQty":19.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-007","name":"Di dời và trồng lại Giáng Hương khu F","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-15","planQty":40.0,"unit":"Cây","completedQty":40.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-008","name":"Thi công Cây lớn con lươn đường Võ Chí Công","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-03-26","planQty":63.0,"unit":"Cây","completedQty":63.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-009","name":"Thi công cây lớn Công viên đối diện tòa PANOMA 1","assignee":"QUÂN","project":"Cosmo","deadline":"2026-05-30","planQty":50.0,"unit":"Cây","completedQty":50.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-010","name":"Thi công cây bụi Công viên đối diện tòa PANOMA 1","assignee":"QUÂN","project":"Cosmo","deadline":"2026-06-30","planQty":9484.0,"unit":"Cây","completedQty":9484.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-011","name":"Thi công tường gừa Cosmo","assignee":"QUÂN","project":"Cosmo","deadline":"2026-05-30","planQty":406.0,"unit":"Mét","completedQty":406.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-012","name":"Thi công cây lớn 09 Lê Duẩn","assignee":"QUÂN","project":"Sun Ponte","deadline":"2026-06-30","planQty":26.0,"unit":"Cây","completedQty":0.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-013","name":"Thi công cây bụi, thảm cỏ Lê Duẩn","assignee":"QUÂN","project":"Sun Ponte","deadline":"2026-06-30","planQty":1293.57,"unit":"m2","completedQty":0.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-014","name":"Thi công cây lớn HH9","assignee":"ĐIỆP","project":"Sun Ponte","deadline":"2026-06-30","planQty":204.0,"unit":"Cây","completedQty":204.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-015","name":"Thi công cây bụi, thảm cỏ HH9","assignee":"Quân","project":"Sun Ponte","deadline":"2026-06-30","planQty":9221.0,"unit":"m2","completedQty":9221.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-016","name":"Thi công cây lớn HH3","assignee":"QUÂN","project":"Sun Ponte","deadline":"2026-06-30","planQty":17.0,"unit":"Cây","completedQty":17.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-017","name":"Thi công cây bụi, thảm cỏ HH3","assignee":"QUÂN","project":"Sun Ponte","deadline":"2026-06-30","planQty":1293.57,"unit":"m2","completedQty":383.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-018","name":"Thi công cây lớn Cv Olalani","assignee":"QUÂN","project":"Symphony","deadline":"2026-06-30","planQty":135.0,"unit":"Cây","completedQty":135.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-019","name":"Thi công cây bụi, thảm cỏ Cv Olalani","assignee":"QUÂN","project":"Symphony","deadline":"2026-06-30","planQty":2033.0,"unit":"Cây","completedQty":2033.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-020","name":"Thi công cây lớn B1.1 B1.2 B1.3","assignee":"Len","project":"Symphony","deadline":"2026-06-30","planQty":129.0,"unit":"Cây","completedQty":123.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-021","name":"Thi công cây bụi thảm cỏ  B1.1 B1.2 B1.3","assignee":"LEN","project":"Symphony","deadline":"2026-06-30","planQty":15614.0,"unit":"Cây","completedQty":15964.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-022","name":"Dời cây công viên châu Á","assignee":"Hoàng Anh","project":"APC","deadline":"2026-06-30","planQty":1575.0,"unit":"Cây","completedQty":1575.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-023","name":"Dời cây công viên châu Á Bổ sung 200 cây bãi xe và 2 vườn ươm","assignee":"Hoàng Anh","project":"APC","deadline":"2026-06-30","planQty":604.0,"unit":"Cây","completedQty":604.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-024","name":"Cưa cây chống ở đường Hoàng Văn Thái làm cây chống","assignee":"Thanh","project":"HVT","deadline":"2026-05-30","planQty":3470.0,"unit":"Cây","completedQty":3470.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-025","name":"Di dời cây sanh khu miếu T27","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-05-30","planQty":8.0,"unit":"Cây","completedQty":8.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-026","name":"Thi công cây lớn công viên nhỏ Olalani","assignee":"Len","project":"Symphony","deadline":"2026-06-30","planQty":37.0,"unit":"Cây","completedQty":37.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-027","name":"Thi công cây bụi công viên nhỏ Olalani","assignee":"Len","project":"Symphony","deadline":"2026-06-30","planQty":1576.0,"unit":"Cây","completedQty":1576.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-028","name":"Thi công cỏ gừng APC","assignee":"Hoàng Anh","project":"APC","deadline":"2026-05-30","planQty":350.0,"unit":"Cây","completedQty":350.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-029","name":"Thi cúc tần bờ kè Hòa Quý","assignee":"Nghĩa","project":"HÒa Quý","deadline":"2026-06-30","planQty":1945.0,"unit":"Cây","completedQty":1945.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-030","name":"Thi công trồng cây bụi nút giao HVT","assignee":"Thanh","project":"HVT","deadline":"2026-05-21","planQty":290.0,"unit":"m2","completedQty":290.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-031","name":"Trồng cây Me Tây tại dự án HH9 tạo bóng mát theo chỉ đạo","assignee":"Điệp","project":"HH9","deadline":"2026-05-26","planQty":19.0,"unit":"m3","completedQty":19.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-032","name":"Cắt cây chống đường HVT (đợt 2)","assignee":"Thanh + Điệp","project":"HVT","deadline":"2026-12-31","planQty":12485.0,"unit":"cây","completedQty":12485.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-033","name":"Thi công trồng cúc biển  Block A5-4-2","assignee":"Nông","project":"Hòa Xuân","deadline":"2026-06-10","planQty":7190.0,"unit":"m2","completedQty":7190.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-034","name":"Trồng Lát Hoa khu F","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-06-10","planQty":36.0,"unit":"Cây","completedQty":36.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-035","name":"Trồng Me Tây Da Nang Downtown tuyến D1","assignee":"Hoàng Anh","project":"APC","deadline":"2026-06-20","planQty":50.0,"unit":"Cây","completedQty":50.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-036","name":"Trồng Me Tây Da Nang Downtown tuyến D1 (Lô sau)","assignee":"Hoàng Anh","project":"APC","deadline":"2026-06-21","planQty":14.0,"unit":"Cây","completedQty":14.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-037","name":"Trồng cúc tần và Quỳnh Anh bờ kè HH9 theo chỉ đạo Lãnh đạo","assignee":"Quân","project":"HH9","deadline":"2026-06-21","planQty":2200.0,"unit":"Bầu","completedQty":2200.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-038","name":"Setup cây cầu cảng phụ vụ SGC bán hàng","assignee":"Quân","project":"Dự án SGC","deadline":"2026-06-22","planQty":1200.0,"unit":"Bầu","completedQty":1200.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-039","name":"Trồng cây lớn khu ven sông đường Tôn Thất Dương Kỵ","assignee":"Nghĩa","project":"Hòa Xuân","deadline":"2026-06-23","planQty":100.0,"unit":"Cây","completedQty":100.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-040","name":"Đốn hạ, di dời cây khu bãi bắn và Lê Duẩn","assignee":"Hoàng Anh","project":"Bãi bắn","deadline":"2026-08-06","planQty":99.0,"unit":"Cây","completedQty":99.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-041","name":"Trồng cây lớn 2 bên cầu Đồng Nò 2","assignee":"Nghĩa","project":"Đồng nò","deadline":"2026-08-07","planQty":10.0,"unit":"Cây","completedQty":10.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-042","name":"Trồng cây bồn hoa nhà mẫu DIFF","assignee":"Hoàng Anh","project":"APC","deadline":"2026-08-06","planQty":402.0,"unit":"Cây","completedQty":402.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-043","name":"Trồng cây chung cư Ánh Dương","assignee":"Hoàng Anh","project":"Hòa Quý","deadline":"2026-09-02","planQty":14.0,"unit":"Cây","completedQty":14.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-044","name":"Trồng cây lớn căn nhà mẫu 308 Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":110.0,"unit":"Cây","completedQty":110.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-045","name":"Trồng cây bụi căn nhà mẫu 308 Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":975.0,"unit":"Cây","completedQty":999.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-046","name":"Trồng cây lớn 3căn nhà mẫu Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":438.0,"unit":"Cây","completedQty":409.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-047","name":"Trồng cây bụi 3 căn nhà mẫu Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":2661.0,"unit":"Cây","completedQty":2593.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-048","name":"Trồng cây lớn 16 căn nhà mẫu Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":384.0,"unit":"Cây","completedQty":384.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-049","name":"Trồng cây bụi 16 căn nhà mẫu Olalani","assignee":"Len","project":"Symphony","deadline":"2026-09-30","planQty":9771.0,"unit":"Cây","completedQty":9194.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-050","name":"Thi công Cây lớn 2 tòa nhà chung cư Ánh Dương","assignee":"Hoàng Anh","project":"Hòa Quý","deadline":"2026-11-30","planQty":373.0,"unit":"Cây","completedQty":373.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-051","name":"Thi công Cây bụi 2 tòa nhà chung cư Ánh Dương","assignee":"Hoàng Anh","project":"Hòa Quý","deadline":"2026-11-30","planQty":5735.0,"unit":"Cây","completedQty":4372.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-052","name":"Trồng cây bụi bờ kè Ban QLDA ĐN Đồng Nò","assignee":"Nghĩa","project":"Hòa Quý","deadline":"2026-11-30","planQty":24.0,"unit":"m2","completedQty":24.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-053","name":"Trồng Cúc biển Taluy Bà Nà","assignee":"Điệp","project":"Bà Nà","deadline":"2026-11-30","planQty":6688.0,"unit":"m2","completedQty":1350.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-054","name":"HH9 Bổ sung cây bụi theo chỉ đạo của TGĐ","assignee":"Quân","project":"Ponte","deadline":"2026-11-30","planQty":1408.0,"unit":"bầu","completedQty":1408.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]},{"id":"prog-sgc-055","name":"346 cây đường An Duowgn Vương","assignee":"Hoàng Anh","project":"DIFF","deadline":"2026-11-30","planQty":346.0,"unit":"Cây","completedQty":317.0,"lastUpdatedDate":"2026-12-01","createdAt":"2026-03-05T08:00:00.000Z","dailyLogs":[]}];
+        const DEFAULT_CONSTRUCTION_PROGRESS = [];
 
         // Khung giờ tiêu chuẩn 07:00 - 11:00 và 13:00 - 17:00 (bỏ khung nghỉ trưa 11:00 - 13:00: index 8, 9, 10, 11)
         const TIME_SLOTS = Array.from({ length: 20 }, (_, i) => {
@@ -2343,8 +2127,7 @@
                     systemAdminPassword: state.systemAdminPassword,
                     systemAdminPassword: state.systemAdminPassword,
                     auditLogs: state.auditLogs,
-                    supervisorUsers: state.supervisorUsers,
-                    constructionProgress: state.constructionProgress
+                    supervisorUsers: state.supervisorUsers
                 }));
             } catch (e) { /* Bỏ qua nếu đầy bộ nhớ */ }
         }
@@ -2360,7 +2143,7 @@
                     if (parsed.systemAdminPassword) state.systemAdminPassword = parsed.systemAdminPassword;
                     if (Array.isArray(parsed.auditLogs)) state.auditLogs = parsed.auditLogs;
                     if (Array.isArray(parsed.supervisorUsers)) state.supervisorUsers = parsed.supervisorUsers;
-                    if (Array.isArray(parsed.constructionProgress) && parsed.constructionProgress.length > 0) state.constructionProgress = normalizeConstructionProgressSnapshot(parsed.constructionProgress);
+                    
                     removeOldProgressAuditEntries();
                     return true;
                 }
@@ -2378,7 +2161,6 @@
                     managerPassword: state.managerPassword,
                     auditLogs: state.auditLogs,
                     supervisorUsers: state.supervisorUsers,
-                    constructionProgress: state.constructionProgress,
                     updatedAt: new Date().toISOString()
                 };
                 const res = await fetch(`${activeCloudDbUrl}.json`, {
@@ -2514,14 +2296,6 @@
             else if (data.adminPassword && data.adminPassword !== state.managerPassword) { state.managerPassword = data.adminPassword; changed = true; }
             if (Array.isArray(data.auditLogs) && JSON.stringify(state.auditLogs) !== JSON.stringify(data.auditLogs)) { state.auditLogs = data.auditLogs; changed = true; }
             if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
-            if (Array.isArray(data.constructionProgress) && data.constructionProgress.length > 0) {
-                const cleanProgress = normalizeConstructionProgressSnapshot(data.constructionProgress);
-                if (JSON.stringify(state.constructionProgress) !== JSON.stringify(cleanProgress) ||
-                    JSON.stringify(data.constructionProgress) !== JSON.stringify(cleanProgress)) {
-                    state.constructionProgress = cleanProgress;
-                    changed = true;
-                }
-            }
             const auditBeforeClean = JSON.stringify(state.auditLogs || []);
             removeOldProgressAuditEntries();
             if (JSON.stringify(state.auditLogs || []) !== auditBeforeClean) changed = true;
@@ -2547,7 +2321,7 @@
                         const cloudData = await res.json();
                         if (cloudData && (cloudData.vehicles || cloudData.bookings)) {
                             const cloudChangedByCleanup = applyCloudPayload(cloudData);
-                            if (cloudChangedByCleanup || !Array.isArray(cloudData.constructionProgress) || cloudData.constructionProgress.length === 0) {
+                            if (cloudChangedByCleanup) {
                                 await pushStateToCloud();
                             }
                             renderAll();
@@ -3866,7 +3640,7 @@ function getSlotRangeText(slots) {
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin || systemAdmin);
             document.getElementById('navTabFleet').classList.add('hidden');
             document.getElementById('navTabHours').classList.add('hidden');
-            document.getElementById('navTabProgress').classList.toggle('hidden', !(systemAdmin || role === 'manager'));
+            
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabAdminRequests').classList.add('hidden');
             document.getElementById('navTabList').classList.toggle('hidden', systemAdmin || role === 'manager' || role === 'admin');
