@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#B92B3A">
+    <meta name="theme-color" content="#9E1422">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="SGC Fleet SPA">
@@ -295,89 +295,7 @@
             /* Ẩn thanh khi đang gõ để không che ô nhập */
             body:has(main input:not([type=checkbox]):not([type=radio]):focus, main textarea:focus) header nav { display: none; }
         }
-
-        .dv-all-chip { display: none; }
-        @media (max-width: 767px) {
-            /* Thanh chọn xe cố định, nằm ngay trên thanh chức năng, vuốt ngang để chọn */
-            #driverQuickVehicleCards {
-                position: fixed; left: 0; right: 0; z-index: 35;
-                bottom: calc(59px + env(safe-area-inset-bottom, 0px));
-                display: flex !important; overflow-x: auto; scroll-snap-type: x proximity;
-                gap: 8px !important; margin: 0 !important; padding: 8px 10px;
-                background: #fff; border-top: 1px solid #E5E7EB; scrollbar-width: none;
-                box-shadow: 0 -4px 12px rgba(17, 24, 39, .08);
-            }
-            #driverQuickVehicleCards::-webkit-scrollbar { display: none; }
-            #driverQuickVehicleCards > button {
-                position: relative; flex: 0 0 auto; width: 116px; height: 62px;
-                scroll-snap-align: center; padding: 6px 8px !important; overflow: hidden;
-            }
-            #driverQuickVehicleCards > button.dv-all-chip { display: block; width: 76px; }
-            #driverQuickVehicleCards .dv-extra { display: none !important; }
-            #driverQuickVehicleCards .dv-count { position: absolute; top: 4px; right: 4px; margin: 0; padding: 1px; }
-            body:has(#tabList:not(.hidden) #driverQuickView:not(.hidden)) { padding-bottom: calc(142px + env(safe-area-inset-bottom, 0px)); }
-            body:has(#tabList:not(.hidden) #driverQuickView:not(.hidden)) #toastContainer { bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; }
-            /* Đã chọn xe: ẩn phần tổng quan để lịch của xe hiện ngay đầu màn hình */
-            #driverQuickView.dv-selected #driverOverviewCard { display: none; }
-        }
 </style>
-
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style id="toon-canvas-theme">
-/* ===== Giao diện hoạt hình 2D trên giấy canvas (xóa khối này để trở về giao diện cũ) ===== */
-:root{--ink:#2B2A33;--paper:#F6EDDA;--sheet:#FFFBF0;--soft:#CDBF9F;--red:#B92B3A;--sun:#FFD35A;}
-html body{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px)!important;color:var(--ink);font-family:'Nunito',system-ui,sans-serif!important;}
-html body .font-display,html body h1,html body h2,html body h3,html body .font-serifbrand{font-family:'Baloo 2','Nunito',sans-serif!important;letter-spacing:.01em!important;}
-html body #accessGate{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px)!important;}
-/* Tờ giấy, nét mực */
-html body .bg-white{background-color:var(--sheet)!important;}
-html body [class~="bg-[#F8F7F5]"]:not(#accessGate){background-color:#F3E8CF!important;}
-html body .border,html body .border-2,html body .border-t,html body .border-b,html body .border-r,html body .border-l{border-color:var(--soft);}
-html body [class~="border-[#E5E7EB]"],html body .border-slate-200,html body .border-slate-100{border-color:var(--soft)!important;}
-html body .rounded-2xl.border,html body .rounded-2xl.shadow-sm,html body .rounded-2xl.shadow-md,html body .rounded-2xl.shadow-2xl{
-  border:2.5px solid var(--ink)!important;box-shadow:5px 5px 0 rgba(43,42,51,.9)!important;border-radius:22px 18px 24px 16px/17px 23px 18px 22px!important;}
-html body .rounded-xl.border{border-width:2px!important;border-radius:14px 11px 15px 10px/11px 14px 10px 13px!important;}
-/* Nút bấm nổi kiểu sticker */
-html body button.rounded-xl,html body button.rounded-lg,html body .btn-spa-primary{
-  border:2px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important;font-family:'Baloo 2','Nunito',sans-serif;transition:transform .12s,box-shadow .12s;}
-html body button.rounded-xl:hover,html body button.rounded-lg:hover,html body .btn-spa-primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)!important;}
-html body button.rounded-xl:active,html body button.rounded-lg:active,html body .btn-spa-primary:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)!important;}
-html body .btn-spa-primary,html body [class~="bg-[#9E1422]"]{background-color:var(--red)!important;}
-html body #monthlyCalendarGrid button,html body #customerCalendarGrid button{border-width:1.5px!important;box-shadow:1.5px 1.5px 0 var(--ink)!important;}
-/* Ô nhập */
-html body input:not([type=checkbox]):not([type=radio]),html body select,html body textarea{
-  border:2px solid var(--ink)!important;border-radius:12px 10px 13px 9px!important;background-color:#FFFEF8!important;}
-html body input:focus,html body select:focus,html body textarea:focus,html body button:focus-visible{outline:3px solid #2F80ED!important;outline-offset:2px;}
-/* Thanh tiêu đề và điều hướng */
-html body header{box-shadow:none!important;border-bottom:3px solid var(--ink);}
-html body header [class~="bg-[#9E1422]"]{background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:14px 14px;}
-html body header nav button.font-extrabold{background:var(--sun)!important;border-radius:14px 14px 0 0;}
-@media (min-width:768px){
-  html body header nav{gap:.5rem!important;padding-top:6px;}
-  html body header nav button{padding-left:14px!important;padding-right:14px!important;border:2px solid transparent;border-bottom:0;}
-  html body header nav button.font-extrabold{border-color:var(--ink)!important;}
-}
-@media (max-width:767px){html body header nav{background:var(--sheet)!important;border-top:3px solid var(--ink)!important;}
-  html body #driverQuickVehicleCards{background:var(--sheet)!important;border-top:2.5px solid var(--ink)!important;}}
-/* Bảng */
-html body thead th{font-family:'Baloo 2','Nunito',sans-serif;background-color:#FFE7A3!important;color:var(--ink)!important;}
-html body .custom-scrollbar::-webkit-scrollbar-thumb{background:#8D826A;border:1px solid var(--ink);}
-/* Bốn thẻ chọn vai trò */
-html body #accessRolePicker>button:nth-child(1){background:#CFE6FF!important;}
-html body #accessRolePicker>button:nth-child(2){background:#CDEFD8!important;}
-html body #accessRolePicker>button:nth-child(3){background:#FFE8A8!important;}
-html body #accessRolePicker>button:nth-child(4){background:#E6DBFA!important;}
-/* Chiếc xe chở cây chạy trên màn hình đăng nhập */
-html body #accessWelcomeBanner::after{content:"";display:block;width:130px;height:70px;margin:10px auto 0;border-bottom:3px solid var(--ink);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg stroke='%232B2A33' stroke-width='2.5' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='22' r='11' fill='%2367C587'/%3E%3Ccircle cx='38' cy='17' r='13' fill='%2343AA6B'/%3E%3Ccircle cx='54' cy='23' r='10' fill='%238FD9A4'/%3E%3Crect x='8' y='30' width='62' height='20' rx='4' fill='%23FFD35A'/%3E%3Cpath d='M70 24h22q5 0 8 6l7 12v8H70z' fill='%23E8535F'/%3E%3Cpath d='M76 29h15l7 11H76z' fill='%23BDE6F7'/%3E%3Ccircle cx='26' cy='52' r='9' fill='%23fff'/%3E%3Ccircle cx='91' cy='52' r='9' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='26' cy='52' r='3' fill='%232B2A33'/%3E%3Ccircle cx='91' cy='52' r='3' fill='%232B2A33'/%3E%3C/svg%3E") center bottom/120px 64px no-repeat;animation:toon-drive 5s ease-in-out infinite alternate;}
-@keyframes toon-drive{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
-@media (prefers-reduced-motion:reduce){html body #accessWelcomeBanner::after{animation:none;}}
-</style>
-<script>
-/* Biểu đồ cùng phong cách nét mực */
-if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.defaults.color = '#2B2A33';
-  Chart.register({ id: 'toonInk', beforeUpdate(c) { c.data.datasets.forEach(d => { if ((d.type || c.config.type) !== 'line') { d.borderColor = '#2B2A33'; d.borderWidth = 2; } }); } }); }
-</script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
 
@@ -523,7 +441,11 @@ if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.d
                     </button>
 
                     <!-- Trạng thái Trưởng phòng (giống nút Đăng nhập trên header SPA) -->
-                    <button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
+                    <button type="button" id="notifBtn" onclick="toggleNotifPanel()" title="Thông báo" aria-label="Thông báo" class="hidden relative p-2 rounded-lg bg-white/12 hover:bg-white/20 text-white">
+<i data-lucide="bell" class="w-4 h-4 text-[#F5C542]"></i>
+<span id="notifCount" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F5C542] text-[#7F0F1B] text-[10px] font-extrabold flex items-center justify-center"></span>
+</button>
+<button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
                         class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/12 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
                         <i data-lucide="user-check" class="w-4 h-4 text-[#F5C542]"></i>
                         <span id="headerAdminStatusText" class="hidden sm:inline">Đăng xuất</span>
@@ -926,12 +848,11 @@ if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.d
         <!-- ===================================================== -->
         <section id="tabList" class="hidden space-y-5 animate-fade-up">
             <div id="driverQuickView" class="hidden space-y-5">
-                <div id="driverQuickVehicleCards" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2"></div>
-                <div id="driverOverviewCard" class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs">
                     <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra cứu nhanh</span>
                     <h2 class="font-display font-extrabold text-lg text-[#111827] mt-1">Chọn mã hiệu xe của bạn</h2>
                     <p class="text-xs text-slate-500 mt-1">Chọn đúng xe để xem toàn bộ lịch chạy đã được duyệt, sắp xếp từ ngày và giờ gần nhất.</p>
-                    
+                    <div id="driverQuickVehicleCards" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 mt-3"></div>
                     <div class="mt-5 pt-4 border-t border-slate-100">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-sm text-[#111827]">Danh sách lịch xe chưa chạy – tất cả xe</h3><p class="text-[11px] text-slate-500 mt-0.5">Hiển thị các chuyến đã được duyệt từ hôm nay, chưa đến giờ khởi hành.</p></div><span id="driverAllUpcomingCount" class="text-xs font-bold text-slate-500">0 chuyến</span></div>
                         <div id="driverAllUpcomingList" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div>
@@ -1607,7 +1528,17 @@ if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.d
     <!-- ========================================================= -->
     <!-- MODAL: XÁC NHẬN HOÀN THÀNH & ĐÁNH GIÁ CHUYẾN XE          -->
     <!-- ========================================================= -->
-    <div id="tripRatingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="notifPanel" class="hidden fixed right-2 sm:right-6 z-[45] w-[min(380px,calc(100vw-16px))] max-h-[70vh] overflow-y-auto bg-white text-slate-800 border border-slate-200 rounded-2xl shadow-2xl" style="top:calc(env(safe-area-inset-top,0px) + 96px)">
+<div class="sticky top-0 bg-white border-b border-slate-200 px-4 py-3 flex justify-between items-center"><b class="text-sm">Thông báo</b><button type="button" onclick="markAllNotifRead()" class="text-xs font-bold text-[#9E1422]">Đánh dấu đã đọc</button></div>
+<div id="notifList"></div></div>
+<div id="confirmPopup" class="hidden fixed inset-0 z-[45] bg-slate-950/60 flex items-center justify-center p-4">
+<div role="dialog" aria-modal="true" class="bg-white text-slate-800 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto p-5 shadow-2xl border-t-4 border-[#9E1422]">
+<h3 class="font-extrabold text-base">Chuyến xe đã kết thúc, vui lòng xác nhận</h3>
+<p class="text-xs text-slate-600 mt-1">Bạn cần xác nhận hoàn thành trước khi đăng ký chuyến mới.</p>
+<div id="confirmPopupList" class="mt-3 space-y-2"></div>
+<button type="button" onclick="document.getElementById('confirmPopup').classList.add('hidden')" class="mt-3 w-full py-2 text-xs font-bold text-slate-500">Để sau</button></div></div>
+<button type="button" id="confirmFab" onclick="showConfirmPopup()" class="hidden fixed left-4 z-30 px-4 py-3 rounded-full bg-[#9E1422] text-white text-xs font-bold shadow-xl" style="bottom:calc(env(safe-area-inset-bottom,0px) + 16px)"></button>
+<div id="tripRatingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
             <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
                 <h3 class="font-display font-extrabold text-base">Xác nhận hoàn thành chuyến xe</h3>
@@ -2352,9 +2283,101 @@ if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.d
             Notification.requestPermission().catch(() => {});
         }
 
+
+        // ----- Trung tâm thông báo (suy ra từ phiếu, đồng bộ theo Firebase) -----
+        let confirmSeenKey = '';
+        function isOwnCustomerBooking(b, user) {
+            if (!b || !user) return false;
+            if (user.role === 'supervisor') return isOwnSupervisorBooking(b, user);
+            return user.role === 'external_customer' && Boolean(b.externalSessionId && b.externalSessionId === user.id);
+        }
+        function getUnconfirmedTrips(user = getActiveUser()) {
+            return state.bookings.filter(b => b && b.status === 'approved' && isOwnCustomerBooking(b, user) && isTripTimeFinished(b));
+        }
+        function getTripStartTime(b) {
+            const idx = (b.slots || []).map(x => Number(typeof x === 'object' && x ? x.index : x)).filter(Number.isFinite);
+            const slot = idx.length ? TIME_SLOTS[Math.min(...idx)] : null;
+            return slot ? new Date(`${b.date}T${slot.start}:00`).getTime() : NaN;
+        }
+        function getTripEndTime(b) {
+            const idx = (b.slots || []).map(x => Number(typeof x === 'object' && x ? x.index : x)).filter(Number.isFinite);
+            const slot = idx.length ? TIME_SLOTS[Math.max(...idx)] : null;
+            return slot ? new Date(`${b.date}T${slot.end}:00`).getTime() : NaN;
+        }
+        function buildNotifications(user) {
+            const list = [], now = Date.now(), role = user.role;
+            const isCustomer = role === 'supervisor' || role === 'external_customer';
+            const isBoss = ['manager', 'admin', 'system_admin'].includes(role);
+            state.bookings.forEach(b => {
+                if (!b || (isCustomer && !isOwnCustomerBooking(b, user))) return;
+                const who = b.requester || 'Khách hàng';
+                const car = (getVehicleById(b.vehicleId) || {}).name || 'Phương tiện';
+                const desc = `${b.dispatchCode || ''} • ${car} • ${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}`;
+                const add = (type, at, title, extra) => {
+                    const t = typeof at === 'number' ? at : Date.parse(at);
+                    if (t && t <= now) list.push({ key: `${type}-${b.id}`, type, id: b.id, at: t, title, text: extra ? `${desc}. ${extra}` : desc });
+                };
+                const running = b.status === 'approved' || b.status === 'completed';
+                if (isCustomer) {
+                    if (b.status === 'pending') add('sent', b.createdAt, 'Đã gửi yêu cầu, đang chờ duyệt');
+                    if (running) add('ok', b.approvedAt, 'Yêu cầu đã được duyệt');
+                    if (b.status === 'rejected') add('no', b.rejectedAt, 'Yêu cầu bị từ chối', b.rejectReason ? 'Lý do: ' + b.rejectReason : '');
+                    if (running) add('start', getTripStartTime(b), 'Chuyến xe đã bắt đầu');
+                    if (b.status === 'approved') add('end', getTripEndTime(b), 'Cần xác nhận hoàn thành chuyến');
+                    if (b.status === 'completed') add('done', b.completedAt, 'Chuyến xe đã hoàn thành');
+                } else if (isBoss) {
+                    if (b.status === 'pending') add('new', b.createdAt, `Yêu cầu chờ duyệt từ ${who}`);
+                    if (b.status === 'cancelled') add('cancel', b.cancelledAt, `${who} đã hủy yêu cầu`, b.cancelReason || '');
+                    if (b.status === 'approved') add('end', getTripEndTime(b), `Chờ ${who} xác nhận hoàn thành`);
+                    if (b.status === 'completed') add('done', b.completedAt, `${who}: chuyến đã hoàn thành`, b.completionRating ? `Đánh giá ${b.completionRating}/10` : '');
+                } else if (role === 'driver') {
+                    if (running) add('ok', b.approvedAt, 'Có chuyến mới được duyệt', b.driverNote || '');
+                    if (running) add('start', getTripStartTime(b), 'Chuyến xe đến giờ chạy');
+                    if (b.status === 'cancelled' && b.approvedAt) add('cancel', b.cancelledAt, 'Chuyến đã bị hủy');
+                }
+            });
+            const since = now - 14 * 86400000;
+            return list.filter(n => n.at >= since || (n.type === 'new') || (n.type === 'end')).sort((a, b) => b.at - a.at).slice(0, 50);
+        }
+        function notifStoreKey() { const u = getActiveUser() || {}; return `sgc-notif-read-${u.role}-${u.id || ''}`; }
+        function getReadNotifs() { try { return new Set(JSON.parse(localStorage.getItem(notifStoreKey()) || '[]')); } catch (e) { return new Set(); } }
+        function saveReadNotifs(set) { try { localStorage.setItem(notifStoreKey(), JSON.stringify([...set].slice(-300))); } catch (e) {} }
+        function toggleNotifPanel() { document.getElementById('notifPanel').classList.toggle('hidden'); refreshNotifications(); }
+        function markAllNotifRead() { const u = getActiveUser(); if (!u) return; const r = getReadNotifs(); buildNotifications(u).forEach(n => r.add(n.key)); saveReadNotifs(r); refreshNotifications(); }
+        function openNotification(key) {
+            const u = getActiveUser(); if (!u) return;
+            const n = buildNotifications(u).find(x => x.key === key); if (!n) return;
+            const r = getReadNotifs(); r.add(key); saveReadNotifs(r);
+            document.getElementById('notifPanel').classList.add('hidden');
+            if (n.type === 'end' && isOwnCustomerBooking(state.bookings.find(b => b.id === n.id), u)) openTripRatingModal(n.id);
+            else if (n.type === 'new' && u.role !== 'system_admin') switchMainTab('approve');
+            else openDetailModal(n.id);
+            refreshNotifications();
+        }
+        function showConfirmPopup() { confirmSeenKey = ''; refreshNotifications(); }
+        function refreshNotifications() {
+            const u = getActiveUser();
+            const el = id => document.getElementById(id);
+            el('notifBtn').classList.toggle('hidden', !u);
+            const pending = u ? getUnconfirmedTrips(u) : [];
+            el('confirmFab').classList.toggle('hidden', !pending.length);
+            el('confirmFab').textContent = `Xác nhận hoàn thành (${pending.length})`;
+            if (!pending.length) { el('confirmPopup').classList.add('hidden'); confirmSeenKey = ''; }
+            if (!u) { el('notifPanel').classList.add('hidden'); return; }
+            const read = getReadNotifs(), list = buildNotifications(u);
+            const unread = list.filter(n => !read.has(n.key)).length;
+            el('notifCount').textContent = unread > 9 ? '9+' : unread;
+            el('notifCount').classList.toggle('hidden', !unread);
+            el('notifList').innerHTML = list.length ? list.map(n => `<button type="button" onclick="openNotification('${escapeHtml(n.key)}')" class="w-full text-left px-4 py-3 border-b border-slate-100 ${read.has(n.key) ? '' : 'bg-amber-50'}"><span class="block text-xs font-bold">${escapeHtml(n.title)}</span><span class="block text-[11px] text-slate-600 mt-0.5">${escapeHtml(n.text)}</span><span class="block text-[10px] text-slate-400 mt-0.5">${new Date(n.at).toLocaleString('vi-VN')}</span></button>`).join('') : '<p class="p-5 text-xs text-slate-500">Chưa có thông báo nào.</p>';
+            const key = pending.map(b => b.id).join();
+            if (pending.length) el('confirmPopupList').innerHTML = pending.map(b => `<div class="border border-slate-200 rounded-xl p-3"><p class="text-xs font-bold">${escapeHtml(b.dispatchCode || '')} • ${escapeHtml((getVehicleById(b.vehicleId) || {}).name || '')}</p><p class="text-[11px] text-slate-600">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)} • ${escapeHtml(b.project || '')}</p><button type="button" onclick="document.getElementById('confirmPopup').classList.add('hidden'); openTripRatingModal('${escapeHtml(b.id)}')" class="mt-2 w-full py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold">Xác nhận hoàn thành</button></div>`).join('');
+            if (pending.length && key !== confirmSeenKey) { confirmSeenKey = key; el('confirmPopup').classList.remove('hidden'); }
+        }
+
         // Nhắc người đăng ký đánh giá ngay sau khi khung giờ chuyến xe kết thúc.
         // Mỗi chuyến chỉ phát một thông báo cho mỗi tài khoản/trình duyệt để tránh làm phiền.
         function checkRequesterTripEndReminders() {
+            refreshNotifications();
             const user = getActiveUser();
             if (!user || !['supervisor', 'external_customer'].includes(user.role)) return;
             const ownedTrips = state.bookings.filter(b => {
@@ -3205,13 +3228,6 @@ function getSlotRangeText(slots) {
             renderDriverScheduleTab();
             // Đưa tài xế thẳng đến lịch của xe vừa chọn, không phải cuộn tìm thủ công.
             requestAnimationFrame(() => {
-                if (window.matchMedia('(max-width: 767px)').matches) {
-                    const bar = document.getElementById('driverQuickVehicleCards');
-                    const chip = bar.querySelector('[data-selected="true"]');
-                    if (chip) bar.scrollTo({ left: chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    return;
-                }
                 const panel = document.getElementById('driverQuickSchedule');
                 if (panel && !panel.classList.contains('hidden')) {
                     panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3231,11 +3247,7 @@ function getSlotRangeText(slots) {
 
             const vehicleGrid = document.getElementById('driverQuickVehicleCards');
             if (vehicleGrid) {
-                const keepScroll = vehicleGrid.scrollLeft;
-                const hasSelected = state.vehicles.some(v => v.id === state.driverFilterVehicle);
-                root.classList.toggle('dv-selected', hasSelected);
-                const allChip = `<button type="button" onclick="selectDriverQuickVehicle('all')" class="dv-all-chip text-center rounded-xl border ${hasSelected ? 'border-[#E5E7EB] bg-white' : 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50'} font-extrabold text-xs text-[#111827]">Tất cả xe</button>`;
-                vehicleGrid.innerHTML = allChip + state.vehicles.map(v => {
+                vehicleGrid.innerHTML = state.vehicles.map(v => {
                     const selected = v.id === state.driverFilterVehicle;
                     const trips = state.bookings.filter(b => b.vehicleId === v.id && b.status === 'completed' && Number(b.completionRating) >= 1);
                     const avg = trips.length ? (trips.reduce((n,b)=>n+Number(b.completionRating),0)/trips.length).toFixed(1) : '—';
@@ -3246,16 +3258,15 @@ function getSlotRangeText(slots) {
                         const startAt = new Date(`${b.date}T${firstSlot?.start || '00:00'}:00`);
                         return startAt > nowForBadge;
                     }).length;
-                    return `<button type="button" data-selected="${selected}" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-2.5 shadow-sm transition">
-                        <div class="dv-extra flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
+                    return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-xl border ${selected ? 'border-[#9E1422] ring-2 ring-[#9E1422]/15 bg-rose-50' : 'border-[#E5E7EB] bg-white hover:border-[#9E1422]/50'} p-2.5 shadow-sm transition">
+                        <div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
                         <div class="font-display font-extrabold text-sm text-[#111827] mt-0.5 leading-tight">${escapeHtml(v.name)}</div>
                         <div class="text-[10px] text-slate-500 mt-0.5 truncate">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
-                        ${isVehicleReady(v) ? '' : '<div class="text-[10px] font-bold text-rose-600">Tạm ngưng</div>'}
-                        ${notStartedCount > 0 ? `<div class="dv-count mt-2 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-extrabold text-white shadow-sm"><span class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-rose-700 px-1">${notStartedCount}</span><span class="dv-extra"> chuyến chưa chạy</span></div>` : `<div class="dv-extra mt-2 text-[10px] font-semibold text-slate-400">Không có chuyến sắp chạy</div>`}
-                        <div class="dv-extra flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
+                        ${isVehicleReady(v) ? '' : '<div class="mt-1 text-[10px] font-bold text-rose-600">Không sẵn sàng điều động</div>'}
+                        ${notStartedCount > 0 ? `<div class="mt-2 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-extrabold text-white shadow-sm"><span class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-rose-700 px-1">${notStartedCount}</span> chuyến chưa chạy</div>` : `<div class="mt-2 text-[10px] font-semibold text-slate-400">Không có chuyến sắp chạy</div>`}
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
                     </button>`;
                 }).join('');
-                vehicleGrid.scrollLeft = keepScroll;
                 lucide.createIcons({root:vehicleGrid});
             }
             // Lịch chưa khởi hành của tất cả xe, không phụ thuộc xe đang chọn.
@@ -3780,7 +3791,7 @@ function getSlotRangeText(slots) {
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phê duyệt thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho tài xế.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Tài xế' }); }
-        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
+        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); refreshNotifications(); }
         function applyRoleAccess() {
             const u = getActiveUser(), role = u?.role,
             _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver', isExt = role === 'external_customer';
@@ -4082,6 +4093,7 @@ function openRejectModal(id) {
         }
 
         async function deleteOwnApprovedBooking(id) {
+            if (getUnconfirmedTrips().some(b => b.id === id)) { showToast('Chuyến đã kết thúc, vui lòng xác nhận hoàn thành thay vì xóa.', 'error'); return; }
             const user = getActiveUser();
             const booking = state.bookings.find(item => item.id === id);
             if (!booking || booking.status !== 'approved' || !isOwnSupervisorBooking(booking, user)) {
@@ -4165,7 +4177,7 @@ function openRejectModal(id) {
         function openTripRatingModal(bookingId) {
             const b = state.bookings.find(x => x.id === bookingId);
             const user = getActiveUser();
-            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b)) {
+            if (!b || b.status !== 'approved' || !isOwnCustomerBooking(b, user) || !isTripTimeFinished(b)) {
                 showToast('Chỉ người đăng ký mới được xác nhận sau khi chuyến xe đã kết thúc theo lịch.', 'error');
                 return;
             }
@@ -4213,7 +4225,7 @@ function openRejectModal(id) {
                 showToast(saved ? `Admin đã xác nhận hoàn thành chuyến ${b.dispatchCode || ''} và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
                 return;
             }
-            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
+            if (!b || b.status !== 'approved' || !isOwnCustomerBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
                 showToast('Không thể hoàn thành chuyến. Vui lòng kiểm tra quyền và điểm đánh giá.', 'error');
                 return;
             }
@@ -5228,6 +5240,7 @@ function openRejectModal(id) {
         }
 
         function renderAll() {
+            refreshNotifications();
             populateVehicleDropdowns();
             updateHeroStats();
             renderMonthlyCalendar();
@@ -6172,6 +6185,12 @@ function openRejectModal(id) {
                     renderDailyTimeGrid();
                     showToast('Thời gian đã chọn không còn hợp lệ. Vui lòng chọn lại ngày và khung giờ.', 'error');
                     scrollToMatrix(); return;
+                }
+                if (getUnconfirmedTrips().length) {
+                    bookingReviewConfirmed = false;
+                    showToast('Bạn còn chuyến chưa xác nhận hoàn thành. Hãy xác nhận trước khi đăng ký chuyến mới.', 'error');
+                    showConfirmPopup();
+                    return;
                 }
                 if (!bookingReviewConfirmed) {
                     openBookingReview();
