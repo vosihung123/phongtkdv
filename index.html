@@ -494,7 +494,7 @@
                     <button type="button" id="navTabHours" onclick="switchMainTab('hours')"
                         class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i>
-                        <span>Giờ Xe Chạy &amp; Thống Kê</span>
+                        <span>Báo cáo</span>
                     </button>
                     <button type="button" id="navTabProgress" class="hidden"></button>
                     <button type="button" id="navTabAdminRequests" onclick="switchMainTab('adminRequests')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
@@ -1208,7 +1208,18 @@
             <div class="flex flex-wrap items-center justify-between gap-2"><div id="hoursRangeLabel" class="text-xs font-bold text-slate-500"></div><button type="button" onclick="resetVehicleHoursFilters()" class="px-3 py-2 rounded-lg border border-[#E5E7EB] text-xs font-bold text-slate-600 hover:text-[#9E1422]">Đặt lại bộ lọc</button></div>
             <div id="hoursSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
           </div>
-          <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex gap-1 p-1 rounded-xl bg-[#F8F7F5]" role="group" aria-label="Kiểu thống kê">
+<button type="button" data-report="vehicle" onclick="setReportView('vehicle')" class="px-3 py-2 rounded-lg text-xs font-bold">Theo xe</button>
+<button type="button" data-report="project" onclick="setReportView('project')" class="px-3 py-2 rounded-lg text-xs font-bold">Theo dự án</button>
+<button type="button" data-report="day" onclick="setReportView('day')" class="px-3 py-2 rounded-lg text-xs font-bold">Theo ngày</button>
+</div>
+<button type="button" onclick="exportReportXLSX()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Xuất Excel (3 bảng)</button>
+</div>
+<div id="reportTable" class="overflow-x-auto"></div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Biến động giờ xe chạy</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh số giờ khai thác theo mốc thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursTrendChart"></canvas></div></div>
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><h3 class="font-display font-extrabold text-base text-[#111827]">Cơ cấu giờ chạy theo từng xe riêng biệt</h3><p class="text-xs text-slate-500 mt-1 mb-3">Tổng giờ của từng phương tiện riêng lẻ; không gộp xe tải, xe bồn hoặc các xe cùng loại.</p><div class="relative h-72"><canvas id="hoursTypeChart"></canvas></div></div>
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs xl:col-span-2"><h3 class="font-display font-extrabold text-base text-[#111827]">Giờ xe chạy theo dự án</h3><p class="text-xs text-slate-500 mt-1 mb-3">So sánh mức độ sử dụng đội xe giữa các dự án trong khoảng thời gian đã chọn.</p><div class="relative h-72"><canvas id="hoursProjectChart"></canvas></div></div>
@@ -3798,7 +3809,7 @@ function getSlotRangeText(slots) {
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin || systemAdmin);
             document.getElementById('navTabFleet').classList.add('hidden');
-            document.getElementById('navTabHours').classList.add('hidden');
+            document.getElementById('navTabHours').classList.toggle('hidden', !admin);
             
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabAdminRequests').classList.add('hidden');
@@ -4722,6 +4733,45 @@ function openRejectModal(id) {
             renderVehicleHoursTab();
         }
 
+        // ----- Báo cáo giờ xe: theo xe, dự án, ngày -----
+        let reportView = 'vehicle', reportTrips = [];
+        function buildReportRows(view, trips) {
+            const map = new Map();
+            trips.forEach(b => {
+                const v = getVehicleById(b.vehicleId);
+                const key = view === 'vehicle' ? b.vehicleId : view === 'project' ? (String(b.project || '').trim() || 'Chưa phân dự án') : b.date;
+                const name = view === 'vehicle' ? (v ? `${v.name}${v.plate ? ' • ' + v.plate : ''}` : 'Xe không xác định') : view === 'day' ? formatDisplayDate(b.date) : key;
+                const r = map.get(key) || { key, name, trips: 0, hours: 0 };
+                r.trips += 1; r.hours += getHoursBookingSlots(b).length * 0.5;
+                map.set(key, r);
+            });
+            return [...map.values()].sort((a, b) => view === 'day' ? a.key.localeCompare(b.key) : b.hours - a.hours);
+        }
+        const REPORT_LABELS = { vehicle: 'Xe', project: 'Dự án', day: 'Ngày' };
+        function setReportView(view) { reportView = view; renderReportTable(); }
+        function renderReportTable() {
+            document.querySelectorAll('[data-report]').forEach(btn => {
+                const on = btn.dataset.report === reportView;
+                btn.classList.toggle('bg-[#9E1422]', on); btn.classList.toggle('text-white', on); btn.setAttribute('aria-pressed', on);
+            });
+            const rows = buildReportRows(reportView, reportTrips);
+            const total = rows.reduce((n, r) => n + r.hours, 0), count = rows.reduce((n, r) => n + r.trips, 0);
+            const line = (name, trips, hours, share, cls) => `<tr class="border-b border-[#E5E7EB] ${cls}"><td class="py-2.5 pr-3">${name}</td><td class="py-2.5 px-2 text-right">${trips}</td><td class="py-2.5 px-2 text-right font-bold">${hours}</td><td class="py-2.5 pl-2 text-right text-slate-500">${share}%</td></tr>`;
+            document.getElementById('reportTable').innerHTML = rows.length
+                ? `<table class="w-full text-sm"><thead><tr class="text-xs text-slate-500 border-b border-[#E5E7EB]"><th class="py-2 pr-3 text-left">${REPORT_LABELS[reportView]}</th><th class="py-2 px-2 text-right">Số chuyến</th><th class="py-2 px-2 text-right">Số giờ</th><th class="py-2 pl-2 text-right">Tỷ trọng</th></tr></thead><tbody>${rows.map(r => line(escapeHtml(r.name), r.trips, r.hours, total ? (r.hours / total * 100).toFixed(1) : 0, '')).join('')}${line('Tổng cộng', count, total, total ? 100 : 0, 'font-extrabold')}</tbody></table>`
+                : '<p class="py-6 text-center text-sm text-slate-500">Không có chuyến đã hoàn thành trong khoảng ngày này. Hãy đổi bộ lọc.</p>';
+        }
+        function exportReportXLSX() {
+            if (typeof XLSX === 'undefined') { showToast('Chưa tải được thư viện Excel, hãy thử lại.', 'error'); return; }
+            const from = document.getElementById('hoursFromDate').value, to = document.getElementById('hoursToDate').value;
+            const wb = XLSX.utils.book_new();
+            Object.entries(REPORT_LABELS).forEach(([view, label]) => {
+                const rows = buildReportRows(view, reportTrips).map(r => [r.name, r.trips, r.hours]);
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([[label, 'Số chuyến', 'Số giờ'], ...rows]), 'Theo ' + label.toLowerCase());
+            });
+            XLSX.writeFile(wb, `SGC_Bao_cao_gio_xe_${from}_${to}.xlsx`);
+        }
+
         function renderVehicleHoursTab() {
             const sel = document.getElementById('hoursVehicle');
             if (!sel) return;
@@ -4740,6 +4790,7 @@ function openRejectModal(id) {
             const selectedVehicle = sel.value, selectedProject = projectSel.value;
             const vehicles = new Map(state.vehicles.map(v=>[v.id,v]));
             const approved = state.bookings.filter(b => b.status === 'completed' && b.completionRating >= 1 && b.date >= start && b.date <= end && (selectedVehicle === 'all' || b.vehicleId === selectedVehicle) && (selectedProject === 'all' || String(b.project || '').trim() === selectedProject));
+            reportTrips = approved; renderReportTable();
             const totalSlots = approved.reduce((n,b)=>n+getHoursBookingSlots(b).length,0), totalHours = totalSlots*0.5;
             const activeVehicles = new Set(approved.map(b=>b.vehicleId)).size;
             document.getElementById('hoursRangeLabel').textContent = `${formatDisplayDate(start)} – ${formatDisplayDate(end)} • Chuyến đã hoàn thành và có đánh giá${selectedProject !== 'all' ? ' • Dự án: '+selectedProject : ''}`;
