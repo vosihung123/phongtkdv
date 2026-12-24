@@ -268,7 +268,34 @@
             background: #EDE9FE;
             border-color: #7C3AED;
         }
-    </style>
+    
+        /* Điện thoại: đưa thanh chức năng xuống cuối màn hình để thao tác một tay */
+        .mobile-only-action { display: none; }
+        @media (max-width: 767px) {
+            header nav {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+                gap: 0 !important; align-items: stretch !important;
+                background: #fff; border-top: 1px solid #E5E7EB;
+                box-shadow: 0 -4px 14px rgba(17, 24, 39, .08);
+                padding: 0 4px env(safe-area-inset-bottom, 0px) !important;
+            }
+            header nav button:not(.hidden) {
+                position: relative; display: flex !important; flex: 1 1 0; min-width: 64px;
+                flex-direction: column; justify-content: center; align-items: center;
+                min-height: 58px !important; padding: 6px 4px !important; gap: 3px !important;
+                white-space: normal !important; text-align: center; line-height: 1.2;
+                border-bottom: 0 !important; border-top: 3px solid transparent !important;
+            }
+            header nav button.font-extrabold { color: #9E1422 !important; border-top-color: #9E1422 !important; background: #FDF2F3; }
+            header nav button svg, header nav button i { width: 20px !important; height: 20px !important; flex: 0 0 auto; }
+            #pendingBadgeCount:not(.hidden), #adminRequestsPendingBadge:not(.hidden) { position: absolute; top: 2px; left: calc(50% + 6px); }
+            #headerAdminStatusBtn, #cloudSyncBtn { display: none !important; }
+            body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+            #toastContainer { bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+            /* Ẩn thanh khi đang gõ để không che ô nhập */
+            body:has(main input:not([type=checkbox]):not([type=radio]):focus, main textarea:focus) header nav { display: none; }
+        }
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
 
@@ -445,7 +472,7 @@
                     <button type="button" id="navTabApprove" onclick="switchMainTab('approve')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Duyệt Lịch (Quản Lý Phòng TKDV)</span>
+                        <span>Duyệt Lịch<span class="hidden md:inline"> (Quản Lý Phòng TKDV)</span></span>
                         <span id="pendingBadgeCount" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
                     </button>
 
@@ -472,6 +499,12 @@
                     </button>
                     <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings" class="w-4 h-4"></i><span>Admin</span>
+                    </button>
+                    <button type="button" onclick="manualCloudRefresh()" class="mobile-only-action shrink-0 py-3.5 text-xs font-semibold text-[#4B5563] items-center transition cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>Làm mới</span>
+                    </button>
+                    <button type="button" id="mobileLogoutBtn" onclick="if (confirm('Đăng xuất khỏi hệ thống?')) logoutCurrentUser()" class="mobile-only-action shrink-0 py-3.5 text-xs font-semibold text-[#4B5563] items-center transition cursor-pointer">
+                        <i data-lucide="log-out" class="w-4 h-4"></i><span>Đăng xuất</span>
                     </button>
                 </nav>
             </div>
@@ -785,6 +818,14 @@
                                 Mục đích sử dụng <span class="text-[#9E1422]">*</span>
                             </label>
                             <textarea id="inputPurpose" rows="2" required placeholder="Nhập chi tiết hàng hóa, cây xanh, vật tư cần vận chuyển hoặc công việc tưới cây, cẩu hàng..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="inputDriverNote" class="block text-xs font-bold text-[#111827] mb-1.5">
+                                Ghi chú cho tài xế <span class="font-medium text-slate-500">(không bắt buộc)</span>
+                            </label>
+                            <textarea id="inputDriverNote" rows="2" maxlength="300" placeholder="VD: Đến sớm 15 phút, vào bằng cổng số 2, gọi trước khi đến..."
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition"></textarea>
                         </div>
 
@@ -1399,6 +1440,7 @@
                         <div><div class="text-[10px] text-slate-500">Địa điểm đi</div><div id="bookingReviewFrom" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
                         <div><div class="text-[10px] text-slate-500">Địa điểm đến</div><div id="bookingReviewTo" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
                         <div class="sm:col-span-2"><div class="text-[10px] text-slate-500">Mục đích sử dụng / Nội dung yêu cầu</div><div id="bookingReviewPurpose" class="text-sm text-slate-900 mt-1 whitespace-pre-wrap break-words">--</div></div>
+                        <div class="sm:col-span-2"><div class="text-[10px] text-slate-500">Ghi chú cho tài xế</div><div id="bookingReviewDriverNote" class="text-sm text-slate-900 mt-1 whitespace-pre-wrap break-words">--</div></div>
                     </div>
                 </div>
                 <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5 text-xs text-amber-800">Sau khi xác nhận, yêu cầu sẽ được gửi đến bộ phận phụ trách để xem xét và phê duyệt.</div>
@@ -1920,6 +1962,7 @@
             setBookingReviewValue('bookingReviewFrom', document.getElementById('inputFrom').value.trim());
             setBookingReviewValue('bookingReviewTo', document.getElementById('inputTo').value.trim());
             setBookingReviewValue('bookingReviewPurpose', document.getElementById('inputPurpose').value.trim());
+            setBookingReviewValue('bookingReviewDriverNote', document.getElementById('inputDriverNote').value.trim() || 'Không có');
             const modal = document.getElementById('bookingReviewModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -3134,7 +3177,7 @@ function getSlotRangeText(slots) {
             if (globalCount) globalCount.textContent = `${allNotStarted.length} chuyến`;
             if (globalList) globalList.innerHTML = allNotStarted.length ? allNotStarted.map(b => {
                 const v = getVehicleById(b.vehicleId) || {};
-                return `<article class="rounded-xl border border-amber-200 bg-amber-50/70 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-xs text-[#9E1422]">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</b><span class="rounded-full bg-white px-2 py-1 text-[10px] font-extrabold text-amber-800">Chưa khởi hành</span></div><div class="mt-1 text-xs font-extrabold text-slate-900">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="mt-1 text-xs font-bold text-slate-700">${escapeHtml(v.name || 'Chưa phân xe')} • ${escapeHtml(v.plate || 'Chưa có biển số')}</div><div class="mt-1 text-[11px] text-slate-600">Tài xế: ${escapeHtml(v.driver || 'Chưa cập nhật')} • Người đặt: ${escapeHtml(b.requester || '—')}</div><div class="mt-1 text-[11px] text-slate-600">${escapeHtml(b.fromLocation || '—')} ⇄ ${escapeHtml(b.toLocation || '—')}</div></article>`;
+                return `<article class="rounded-xl border border-amber-200 bg-amber-50/70 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-xs text-[#9E1422]">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</b><span class="rounded-full bg-white px-2 py-1 text-[10px] font-extrabold text-amber-800">Chưa khởi hành</span></div><div class="mt-1 text-xs font-extrabold text-slate-900">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="mt-1 text-xs font-bold text-slate-700">${escapeHtml(v.name || 'Chưa phân xe')} • ${escapeHtml(v.plate || 'Chưa có biển số')}</div><div class="mt-1 text-[11px] text-slate-600">Tài xế: ${escapeHtml(v.driver || 'Chưa cập nhật')} • Người đặt: ${escapeHtml(b.requester || '—')}</div><div class="mt-1 text-[11px] text-slate-600">${escapeHtml(b.fromLocation || '—')} ⇄ ${escapeHtml(b.toLocation || '—')}</div>${driverNoteHtml(b)}</article>`;
             }).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400">Không có lịch xe chưa chạy từ hôm nay.</div>';
 
             const vehicle = state.vehicles.find(v => v.id === state.driverFilterVehicle);
@@ -3163,7 +3206,7 @@ function getSlotRangeText(slots) {
                 const phone = String(b.requesterPhone || '').replace(/[^\d+]/g,'');
                 return `<div class="rounded-xl border border-rose-200 bg-white p-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold text-xs text-rose-900">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</span><span class="text-[10px] font-bold text-rose-700">Chưa đánh giá</span></div><div class="text-xs font-bold text-slate-800 mt-1">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="text-[11px] text-slate-600 mt-1">Người đặt: <b>${escapeHtml(b.requester || 'Chưa cập nhật')}</b> • ${escapeHtml(b.requesterPhone || 'Chưa có SĐT')}</div>${phone ? `<a href="tel:${phone}" class="inline-flex items-center gap-1 mt-2 rounded-lg bg-rose-700 px-2.5 py-1.5 text-[11px] font-bold text-white"><i data-lucide="phone" class="w-3 h-3"></i> Liên hệ người đặt</a>` : ''}</div>`;
             }).join('');
-            document.getElementById('driverQuickNextTrip').textContent = upcoming ? `${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}` : 'Không có chuyến sắp tới';
+            document.getElementById('driverQuickNextTrip').innerHTML = upcoming ? `${escapeHtml(formatDisplayDate(upcoming.date))} • ${escapeHtml(getSlotRangeText(upcoming.slots))}${driverNoteHtml(upcoming)}` : 'Không có chuyến sắp tới';
             document.getElementById('driverQuickNextCountdown').textContent = upcoming ? (tripStart(upcoming)>now ? `Còn ${Math.max(0,Math.floor((tripStart(upcoming)-now)/60000))} phút nữa khởi hành` : 'Chuyến xe đang chạy • cập nhật theo thời gian thực') : 'Lịch sẽ tự cập nhật khi có chuyến mới được duyệt';
 
             const contactCard = b => {
@@ -3185,6 +3228,7 @@ function getSlotRangeText(slots) {
                     <div class="mt-1.5 text-sm font-extrabold ${completed?'text-slate-500':'text-slate-900'}">${formatDisplayDate(b.date)} <span class="font-semibold">• ${getSlotRangeText(b.slots)}</span></div>
                     <div class="grid grid-cols-2 gap-2 mt-2 text-xs"><div class="rounded-lg ${detailTone} p-2 min-w-0"><div class="text-[10px] opacity-70">Điểm đi</div><div class="font-semibold mt-0.5 break-words">${escapeHtml(b.fromLocation||'—')}</div></div><div class="rounded-lg ${detailTone} p-2 min-w-0"><div class="text-[10px] opacity-70">Điểm đến</div><div class="font-semibold mt-0.5 break-words">${escapeHtml(b.toLocation||'—')}</div></div></div>
                     <div class="mt-2 text-[11px] leading-5 ${completed?'text-slate-500':'text-slate-600'}"><b>Dự án:</b> ${escapeHtml(b.project||'—')} <span class="mx-1 opacity-50">|</span> <b>Mục đích:</b> ${escapeHtml(b.purpose||'—')}</div>
+                    ${driverNoteHtml(b, completed)}
                     <div class="mt-2 rounded-lg ${completed?'bg-slate-200/70 border-slate-200':'bg-white/90 border-slate-200'} border px-3 py-2 flex flex-wrap items-center justify-between gap-2"><div class="min-w-0"><div class="text-[10px] uppercase tracking-wide font-bold opacity-70">Người đặt xe</div><div class="text-xs font-bold mt-0.5">${escapeHtml(b.requester || 'Chưa cập nhật')}</div><div class="text-[11px] opacity-80">${escapeHtml(b.requesterPhone || 'Chưa có số điện thoại')}</div></div>${b.requesterPhone ? `<a href="tel:${String(b.requesterPhone).replace(/[^\d+]/g,'')}" class="shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold ${completed?'bg-slate-300 text-slate-600':'bg-sky-700 text-white'}"><i data-lucide="phone" class="w-3 h-3"></i> Gọi</a>` : ''}</div>
                     ${completed ? `<div class="mt-2 text-[11px] font-bold text-slate-500">★ Đánh giá khách hàng: ${Number(b.completionRating)||'—'}/10</div>` : ''}
                 </article>`;
@@ -3245,6 +3289,14 @@ function getSlotRangeText(slots) {
             const niceDate = selected ? formatDisplayDate(selected) : 'Ngày đã chọn';
             detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}${b.status==='approved' && isSystemAdmin()?`<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Admin xác nhận hoàn thành</button>`:''}${b.status==='approved' && isOwnSupervisorBooking(b,getActiveUser()) && isTripTimeFinished(b)?`<button type="button" onclick="openTripRatingModal('${b.id}')" class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#9E1422] px-3 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#7f101b]"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Xác nhận hoàn thành &amp; đánh giá</button>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
             lucide.createIcons({ root: detail });
+        }
+
+        // Khối ghi chú nổi bật cho tài xế; trả về rỗng nếu phiếu không có ghi chú
+        function driverNoteHtml(b, muted = false) {
+            const note = String(b?.driverNote || '').trim();
+            if (!note) return '';
+            const tone = muted ? 'border-slate-300 bg-slate-200 text-slate-600' : 'border-yellow-500 bg-yellow-200 text-slate-900 shadow-sm';
+            return `<div class="mt-2 rounded-lg border-2 ${tone} px-3 py-2 text-left"><div class="text-[11px] font-extrabold">⚠️ Ghi chú cho tài xế</div><div class="mt-0.5 text-sm font-bold leading-snug whitespace-pre-wrap break-words">${escapeHtml(note)}</div></div>`;
         }
 
         function renderDriverScheduleTab() {
@@ -3356,7 +3408,7 @@ function getSlotRangeText(slots) {
                     .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots))[0];
 
                 document.getElementById('bannerNextTrip').innerHTML = upcoming
-                    ? `${formatDisplayDate(upcoming.date)} (${getSlotRangeText(upcoming.slots)})<br><span class="text-[#F5C542]">${escapeHtml(upcoming.fromLocation)} ⇄ ${escapeHtml(upcoming.toLocation)}</span>`
+                    ? `${formatDisplayDate(upcoming.date)} (${getSlotRangeText(upcoming.slots)})<br><span class="text-[#F5C542]">${escapeHtml(upcoming.fromLocation)} ⇄ ${escapeHtml(upcoming.toLocation)}</span>${driverNoteHtml(upcoming)}`
                     : 'Chưa có chuyến đăng ký mới từ hôm nay';
 
                 banner.classList.remove('hidden');
@@ -3521,6 +3573,7 @@ function getSlotRangeText(slots) {
                                 <td class="px-3.5 py-3">
                                     <div class="font-bold text-[#111827]">${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
                                     <div class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(b.purpose)}</div>
+                                    ${driverNoteHtml(b)}
                                 </td>
                                 <td class="px-3.5 py-3">
                                     <div class="font-bold text-[#111827]">${escapeHtml(b.requester)}</div>
@@ -3648,6 +3701,7 @@ function getSlotRangeText(slots) {
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : 'Lịch xe chạy';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
+            document.getElementById('mobileLogoutBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver || isExt);
             ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); const lock = role === 'supervisor'; if (el.readOnly && !lock) el.value = ''; el.readOnly = lock; el.classList.toggle('opacity-75', lock); el.classList.toggle('cursor-not-allowed', lock); });
@@ -4744,6 +4798,7 @@ function openRejectModal(id) {
                         <div><b>Dự án:</b> ${escapeHtml(b.project || '—')}</div>
                         <div><b>Hành trình:</b> ${escapeHtml(b.fromLocation || '')} ⇄ ${escapeHtml(b.toLocation || '')}</div>
                         ${b.purpose ? `<div class="line-clamp-2"><b>Mục đích:</b> ${escapeHtml(b.purpose)}</div>` : ''}
+                        ${driverNoteHtml(b)}
                     </div>
                     ${ended ? '<div class="text-[11px] font-bold text-amber-800">⚠ Chuyến đã kết thúc theo lịch – chờ xác nhận hoàn thành.</div>' : ''}
                     ${b.status === 'completed' ? `<div class="text-[11px] font-bold text-sky-700">★ Đánh giá ${Number(b.completionRating) || '—'}/10${b.completionAdminNote ? ' • ' + escapeHtml(b.completionAdminNote) : ''}</div>` : ''}
@@ -6051,6 +6106,7 @@ function openRejectModal(id) {
                         fromLocation: document.getElementById('inputFrom').value.trim(),
                         toLocation: document.getElementById('inputTo').value.trim(),
                         purpose: document.getElementById('inputPurpose').value.trim(),
+                    driverNote: document.getElementById('inputDriverNote').value.trim(),
                         isExceptionBooking: getActiveUser()?.role === 'system_admin',
                         isExternalCustomer: getActiveUser()?.role === 'external_customer',
                         externalSessionId: getActiveUser()?.role === 'external_customer' ? getActiveUser().id : '',
