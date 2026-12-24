@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#9E1422">
+    <meta name="theme-color" content="#B92B3A">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="SGC Fleet SPA">
@@ -321,6 +321,63 @@
             #driverQuickView.dv-selected #driverOverviewCard { display: none; }
         }
 </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="toon-canvas-theme">
+/* ===== Giao diện hoạt hình 2D trên giấy canvas (xóa khối này để trở về giao diện cũ) ===== */
+:root{--ink:#2B2A33;--paper:#F6EDDA;--sheet:#FFFBF0;--soft:#CDBF9F;--red:#B92B3A;--sun:#FFD35A;}
+html body{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px)!important;color:var(--ink);font-family:'Nunito',system-ui,sans-serif!important;}
+html body .font-display,html body h1,html body h2,html body h3,html body .font-serifbrand{font-family:'Baloo 2','Nunito',sans-serif!important;letter-spacing:.01em!important;}
+html body #accessGate{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,95,60,.05) 0 1px,transparent 1px 4px)!important;}
+/* Tờ giấy, nét mực */
+html body .bg-white{background-color:var(--sheet)!important;}
+html body [class~="bg-[#F8F7F5]"]:not(#accessGate){background-color:#F3E8CF!important;}
+html body .border,html body .border-2,html body .border-t,html body .border-b,html body .border-r,html body .border-l{border-color:var(--soft);}
+html body [class~="border-[#E5E7EB]"],html body .border-slate-200,html body .border-slate-100{border-color:var(--soft)!important;}
+html body .rounded-2xl.border,html body .rounded-2xl.shadow-sm,html body .rounded-2xl.shadow-md,html body .rounded-2xl.shadow-2xl{
+  border:2.5px solid var(--ink)!important;box-shadow:5px 5px 0 rgba(43,42,51,.9)!important;border-radius:22px 18px 24px 16px/17px 23px 18px 22px!important;}
+html body .rounded-xl.border{border-width:2px!important;border-radius:14px 11px 15px 10px/11px 14px 10px 13px!important;}
+/* Nút bấm nổi kiểu sticker */
+html body button.rounded-xl,html body button.rounded-lg,html body .btn-spa-primary{
+  border:2px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important;font-family:'Baloo 2','Nunito',sans-serif;transition:transform .12s,box-shadow .12s;}
+html body button.rounded-xl:hover,html body button.rounded-lg:hover,html body .btn-spa-primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)!important;}
+html body button.rounded-xl:active,html body button.rounded-lg:active,html body .btn-spa-primary:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)!important;}
+html body .btn-spa-primary,html body [class~="bg-[#9E1422]"]{background-color:var(--red)!important;}
+html body #monthlyCalendarGrid button,html body #customerCalendarGrid button{border-width:1.5px!important;box-shadow:1.5px 1.5px 0 var(--ink)!important;}
+/* Ô nhập */
+html body input:not([type=checkbox]):not([type=radio]),html body select,html body textarea{
+  border:2px solid var(--ink)!important;border-radius:12px 10px 13px 9px!important;background-color:#FFFEF8!important;}
+html body input:focus,html body select:focus,html body textarea:focus,html body button:focus-visible{outline:3px solid #2F80ED!important;outline-offset:2px;}
+/* Thanh tiêu đề và điều hướng */
+html body header{box-shadow:none!important;border-bottom:3px solid var(--ink);}
+html body header [class~="bg-[#9E1422]"]{background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:14px 14px;}
+html body header nav button.font-extrabold{background:var(--sun)!important;border-radius:14px 14px 0 0;}
+@media (min-width:768px){
+  html body header nav{gap:.5rem!important;padding-top:6px;}
+  html body header nav button{padding-left:14px!important;padding-right:14px!important;border:2px solid transparent;border-bottom:0;}
+  html body header nav button.font-extrabold{border-color:var(--ink)!important;}
+}
+@media (max-width:767px){html body header nav{background:var(--sheet)!important;border-top:3px solid var(--ink)!important;}
+  html body #driverQuickVehicleCards{background:var(--sheet)!important;border-top:2.5px solid var(--ink)!important;}}
+/* Bảng */
+html body thead th{font-family:'Baloo 2','Nunito',sans-serif;background-color:#FFE7A3!important;color:var(--ink)!important;}
+html body .custom-scrollbar::-webkit-scrollbar-thumb{background:#8D826A;border:1px solid var(--ink);}
+/* Bốn thẻ chọn vai trò */
+html body #accessRolePicker>button:nth-child(1){background:#CFE6FF!important;}
+html body #accessRolePicker>button:nth-child(2){background:#CDEFD8!important;}
+html body #accessRolePicker>button:nth-child(3){background:#FFE8A8!important;}
+html body #accessRolePicker>button:nth-child(4){background:#E6DBFA!important;}
+/* Chiếc xe chở cây chạy trên màn hình đăng nhập */
+html body #accessWelcomeBanner::after{content:"";display:block;width:130px;height:70px;margin:10px auto 0;border-bottom:3px solid var(--ink);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg stroke='%232B2A33' stroke-width='2.5' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='22' r='11' fill='%2367C587'/%3E%3Ccircle cx='38' cy='17' r='13' fill='%2343AA6B'/%3E%3Ccircle cx='54' cy='23' r='10' fill='%238FD9A4'/%3E%3Crect x='8' y='30' width='62' height='20' rx='4' fill='%23FFD35A'/%3E%3Cpath d='M70 24h22q5 0 8 6l7 12v8H70z' fill='%23E8535F'/%3E%3Cpath d='M76 29h15l7 11H76z' fill='%23BDE6F7'/%3E%3Ccircle cx='26' cy='52' r='9' fill='%23fff'/%3E%3Ccircle cx='91' cy='52' r='9' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='26' cy='52' r='3' fill='%232B2A33'/%3E%3Ccircle cx='91' cy='52' r='3' fill='%232B2A33'/%3E%3C/svg%3E") center bottom/120px 64px no-repeat;animation:toon-drive 5s ease-in-out infinite alternate;}
+@keyframes toon-drive{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){html body #accessWelcomeBanner::after{animation:none;}}
+</style>
+<script>
+/* Biểu đồ cùng phong cách nét mực */
+if (window.Chart) { Chart.defaults.font.family = "'Nunito', sans-serif"; Chart.defaults.color = '#2B2A33';
+  Chart.register({ id: 'toonInk', beforeUpdate(c) { c.data.datasets.forEach(d => { if ((d.type || c.config.type) !== 'line') { d.borderColor = '#2B2A33'; d.borderWidth = 2; } }); } }); }
+</script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
 
